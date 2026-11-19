@@ -1,0 +1,69 @@
+.preview-built,.preview-what,.preview-scenarios{position:relative;overflow:hidden;isolation:isolate;color:#0b1735!important}
+.preview-built,.preview-scenarios{background:#f6f8fc!important}
+.preview-built:after,.preview-what:after,.preview-scenarios:after{content:"";position:absolute;right:-10%;top:6%;width:min(730px,55vw);height:80%;background:url('/assets/videos/revanta-hub/revanta-mark.webp') center/contain no-repeat;opacity:.055;pointer-events:none;z-index:-1}
+.preview-built>div,.preview-what>div,.preview-scenarios>div{max-width:1440px!important}
+.preview-built h2,.preview-what h2,.preview-scenarios h2{font-weight:650!important;letter-spacing:-.035em!important;color:#0b1735!important}
+.preview-built h2:before,.preview-what h2:before,.preview-scenarios h2:before{content:"";display:block;background:#3158e8;width:36px;height:3px;margin-bottom:22px}
+.preview-built-lead{font-size:17px;line-height:1.6;color:#66738a;margin-top:14px;max-width:550px}
+.preview-built [role=tablist]{display:flex;gap:8px!important;flex-wrap:wrap}.preview-built [role=tab]{min-height:46px;border-radius:6px!important;font-size:14px!important;padding:11px 18px!important}.preview-built [role=tabpanel]{display:block!important;max-width:100%;border:1px solid #dbe3f0!important;box-shadow:0 12px 38px rgba(13,30,70,.04);border-radius:12px!important;background:#fff!important;padding:30px 34px!important}.preview-built [role=tabpanel] h3{font-size:25px!important;font-weight:600!important;letter-spacing:-.03em}.preview-built [role=tabpanel] p{font-size:16px!important;line-height:1.6!important;max-width:680px!important}.preview-built [role=tabpanel] ul{display:none!important}.preview-built [role=tabpanel] a{font-size:14px!important}
+.preview-what{background:#eef3fb!important}.preview-what-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(40px,6vw,90px)}
+.preview-what h2{font-size:clamp(34px,3.3vw,48px);line-height:1.08;max-width:510px}.preview-what .preview-lead{margin-top:20px;max-width:440px;color:#637089;font-size:16px;line-height:1.6}.preview-kicker{display:block;margin-bottom:18px;color:#3158d8;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.preview-features{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;margin-top:26px;max-width:490px}.preview-features a{display:flex;align-items:center;gap:11px;min-height:46px;padding:4px 8px 4px 0;color:#1a2848;font-size:15px;font-weight:500;transition:color .2s}.preview-features a:hover{color:#3158e8}.preview-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:8px;background:#dce7fb;color:#3158e8}.preview-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.preview-arrow{margin-left:auto;font-size:14px;color:#8493ae}
+.preview-laptop{padding:0 12px 20px;position:relative}.preview-laptop-screen{padding:8px 8px 12px;background:#111d38;border:1px solid #60738f;border-radius:14px 14px 5px 5px;box-shadow:0 24px 50px rgba(15,38,75,.18)}.preview-laptop-screen img{width:100%;height:auto;display:block;border-radius:5px}.preview-laptop-base{height:13px;margin:0 -12px;border-radius:2px 2px 35px 35px;background:linear-gradient(#c8d2e0,#8d9bb0 55%,#ced7e4);box-shadow:0 10px 16px rgba(19,37,75,.14)}.preview-laptop-base:after{content:"";display:block;width:18%;height:4px;background:#9daabd;border-radius:0 0 5px 5px;margin:auto}
+.preview-scenarios .preview-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:42px}.preview-video-card{background:#fff;border:1px solid #dfe5ef;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px rgba(24,47,87,.04);transition:box-shadow .25s,transform .25s}.preview-video-card:hover{box-shadow:0 16px 34px rgba(24,47,87,.1)}
+.preview-media{position:relative;overflow:hidden;background:#101d3c;aspect-ratio:1904/936}.preview-media video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}.preview-video-toggle{position:absolute;bottom:15px;left:15px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(8,19,44,.8);color:white;display:grid;place-items:center;cursor:pointer;opacity:.88;font-size:13px;transition:opacity .2s,background .2s}.preview-video-toggle:hover{opacity:1;background:#3158e8}.preview-progress{position:absolute;bottom:0;left:0;height:3px;background:#345cf0;width:0;pointer-events:none}.preview-video-copy{padding:22px 25px 25px}.preview-video-copy span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3155d8;font-weight:700}.preview-video-copy h3{font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.025em;margin:9px 0;color:#101a34}.preview-video-copy p{font-size:14px;line-height:1.5;color:#66738a}
+.preview-video-toggle:focus-visible,.preview-built button:focus-visible,.preview-features a:focus-visible{outline:3px solid #365de7;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.will-reveal{opacity:0;transform:translateY(14px);transition:opacity .48s ease,transform .48s ease,box-shadow .25s}.will-reveal.is-visible{opacity:1;transform:none}.preview-video-card:nth-child(2n){transition-delay:60ms}}
+@media(max-width:800px){.preview-what-grid{grid-template-columns:1fr;gap:35px}.preview-laptop{max-width:680px}.preview-built:after,.preview-what:after,.preview-scenarios:after{width:75vw;right:-20%;opacity:.04}}
+@media(max-width:640px){.preview-built [role=tabpanel]{padding:25px!important}.preview-built [role=tabpanel] h3{font-size:22px!important}.preview-features{grid-template-columns:1fr 1fr;gap:5px}.preview-features a{font-size:14px}.preview-scenarios .preview-videos{grid-template-columns:1fr;gap:18px}.preview-video-copy{padding:19px 21px 22px}}
+
+.preview-built > div > div:first-child > ul[hidden]{display:none!important}
+/* Restore the original editorial scenario rows and show each recording in full. */
+.preview-scenarios .preview-videos{display:flex;flex-direction:column;gap:clamp(48px,6vw,86px)}
+.preview-video-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4vw,64px);overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none}
+.preview-video-card:hover{box-shadow:none}
+.preview-video-card.is-reverse .preview-video-frame{order:2}
+.preview-video-frame{min-width:0;overflow:hidden;border:1px solid #dae2ef;border-radius:14px;background:white;box-shadow:0 22px 55px rgba(22,41,76,.12)}
+.preview-browser-bar{height:38px;padding:0 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #e7ebf1;background:#f3f5f9}
+.preview-browser-bar span{width:7px;height:7px;border-radius:50%;background:#b6c0d0}
+.preview-browser-bar small{margin-left:8px;color:#8995a8;font-size:11px;letter-spacing:.01em}
+.preview-media{aspect-ratio:1904/936;background:#101d3c}
+.preview-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.preview-video-copy{padding:20px 0;max-width:460px}.preview-video-copy span{font-size:11px}.preview-video-copy h3{font-size:clamp(26px,2.7vw,36px);line-height:1.12;margin:12px 0 14px}.preview-video-copy p{font-size:16px;line-height:1.6;max-width:390px}
+@media(max-width:760px){.preview-video-card{grid-template-columns:1fr;gap:18px}.preview-video-card.is-reverse .preview-video-frame{order:0}.preview-video-copy{padding:0}.preview-video-copy h3{font-size:26px}.preview-scenarios .preview-videos{gap:46px}}
+.preview-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0;border-top:1px solid #dce3ef}
+.preview-steps li{padding:10px 0;border-bottom:1px solid #dce3ef;color:#536078;font-size:14px;line-height:1.45}
+/* Scenario rows: one unified surface, with action steps as a compact visual module. */
+.preview-scenarios .preview-videos{gap:24px;margin-top:48px}
+.preview-video-card{gap:clamp(24px,4vw,58px);padding:clamp(18px,2.3vw,32px);background:#fff;border:1px solid #e2e8f1;border-radius:18px;box-shadow:0 8px 28px rgba(16,32,67,.045)}
+.preview-video-card:hover{box-shadow:0 16px 40px rgba(16,32,67,.08)}
+.preview-video-frame{border:1px solid #d9e1ed;border-radius:10px;box-shadow:0 12px 30px rgba(16,32,67,.12)}
+.preview-media video{transform-origin:0 0;will-change:transform;object-fit:contain}
+.preview-video-copy{max-width:none;padding:4px 0}.preview-video-copy>span{display:inline-flex;align-items:center;border-radius:4px;padding:6px 9px;background:#eaf0ff;color:#3155d8;font-size:10px;letter-spacing:.09em}
+.preview-video-copy h3{font-size:clamp(27px,2.4vw,34px);margin:16px 0 12px}.preview-video-copy p{font-size:15px;line-height:1.58;color:#657187;max-width:470px}
+.preview-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 0;padding:0;border:0;list-style:none}
+.preview-steps li{display:flex;align-items:flex-start;gap:10px;min-height:58px;margin:0;padding:12px;border:1px solid #edf0f6;border-radius:7px;background:#f7f9fd;color:#526078;font-size:13px;line-height:1.42}
+.preview-step-mark{flex:none;margin-top:7px;width:12px;height:2px;border-radius:2px;background:#3b60e8}
+.preview-video-toggle{box-shadow:0 3px 12px rgba(0,0,0,.16);transition:opacity .2s,background .2s}.preview-video-card:has(video:not(:focus)) .preview-video-toggle{opacity:.72}
+@media(max-width:760px){.preview-video-card{padding:16px;gap:22px;border-radius:14px}.preview-video-copy{padding:0 3px 5px}.preview-video-copy h3{font-size:26px}.preview-steps{margin-top:18px}.preview-steps li{min-height:54px;padding:10px;font-size:12px}}
+@media(max-width:390px){.preview-steps{grid-template-columns:1fr}.preview-steps li{min-height:0}}
+.preview-video-copy .preview-steps li span:not(.preview-step-mark){display:block;padding:0;background:transparent;color:#526078;font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none}
+@media(max-width:760px){.preview-video-copy .preview-steps li span:not(.preview-step-mark){font-size:12px}}
+/* Capability list: compact line icons, rather than decorative bars. */
+.preview-steps{gap:10px 20px}
+.preview-steps li{min-height:0;align-items:flex-start;gap:10px;border:0;border-radius:0;background:none;padding:7px 0}
+.preview-steps .preview-step-mark{display:grid;place-items:center;flex:none;margin:1px 0 0;width:21px;height:21px;border-radius:50%;background:#e8efff;color:#3158df}
+.preview-step-mark svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.preview-video-copy .preview-steps li span:not(.preview-step-mark){font-size:14px;line-height:1.45;color:#526078}
+@media(max-width:760px){.preview-steps{gap:5px 16px}.preview-video-copy .preview-steps li span:not(.preview-step-mark){font-size:13px}}
+/* Benefits: the original copy in a consistent, lighter card treatment. */
+.preview-benefits{position:relative;overflow:hidden;isolation:isolate;background:#f6f8fc!important;color:#0b1735!important}
+.preview-benefits:after{content:"";position:absolute;right:-12%;top:-20%;width:min(650px,55vw);height:140%;background:url('/assets/videos/revanta-hub/revanta-mark.webp') center/contain no-repeat;opacity:.045;pointer-events:none;z-index:-1}
+.preview-benefits>div{max-width:1440px!important}.preview-benefits h2{font-weight:650!important;letter-spacing:-.035em!important;color:#0b1735!important}.preview-benefits h2:before{content:"";display:block;width:36px;height:3px;background:#3158e8;margin-bottom:22px}
+.preview-benefit-card{min-height:100%;padding:30px!important;border:1px solid #e1e8f3!important;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 8px 28px rgba(16,32,67,.035);transition:border-color .2s,box-shadow .2s}
+.preview-benefit-card:hover{border-color:#c8d5f0!important;box-shadow:0 14px 32px rgba(16,32,67,.075)}
+.preview-benefit-icon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:25px;border-radius:12px;background:#e9efff;color:#3158df}
+.preview-benefit-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.preview-benefit-card h3{font-size:22px!important;font-weight:600!important;letter-spacing:-.025em;line-height:1.2}.preview-benefit-card p{font-size:15px!important;line-height:1.65!important;color:#67748a!important;margin-top:12px!important}
+@media(max-width:640px){.preview-benefit-card{padding:24px!important}.preview-benefit-icon{width:42px;height:42px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.preview-benefit-card{transition:none}}

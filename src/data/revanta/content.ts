@@ -588,7 +588,7 @@ const loyalty: RevantaPageContent = {
   },
   eyebrow: 'Revanta Loyalty',
   h1: 'Sports CRM with one fan profile and a loyalty program you control',
-  lead: 'Tickets, visits, merch and rewards land on one profile, so the club can see who comes, who buys and who quietly stopped — and act on it before renewal time.',
+  lead: 'Tickets, visits, merch and loyalty points land on one profile, so the club can see who comes, who buys and who quietly stopped — and act on it before renewal time.',
   heroImage: `${REVANTA_IMAGES}/loyalty-hero.webp`,
   heroAlt: 'Fans in the stands at a hockey game',
   audience: {
