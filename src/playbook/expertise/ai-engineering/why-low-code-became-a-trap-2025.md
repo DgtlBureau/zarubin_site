@@ -238,4 +238,4 @@ The keyboard did not disappear. The job description expanded.
 
 ---
 
-**The BrightByte** helps companies navigate the transition from low-code constraints to scalable, AI-assisted development. Whether you need to migrate an existing application or build something new the right way, our team combines deep technical expertise with practical experience in modern AI tooling. Contact us to discuss your project.
+**The BrightByte** helps companies navigate the transition from low-code constraints to scalable, AI-assisted development. Whether you need to migrate an existing application or build something new the right way, our team combines deep technical expertise with practical experience in modern AI tooling. See how we run [custom software development](/custom-software-development) projects, or contact us to discuss yours.

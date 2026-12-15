@@ -14,6 +14,11 @@ export const footerLinks: IFooters[] = [
     id: 1,
     title: 'Directions',
     links: [
+      { name: 'Managed IT Services', link: '/managed-it' },
+      {
+        name: 'Custom Software Development',
+        link: '/custom-software-development',
+      },
       {
         name: 'CRM Development',
         link: '/playbook/expertise/The-best-CRM',

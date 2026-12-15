@@ -9,9 +9,15 @@ import { useAfterLoadIdle } from '@/src/utils/useAfterLoadIdle';
 import useMediaQuery from '@/src/utils/useMediaQuery';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MobileMenu } from '../MobileMenu/MobileMenu';
-import { MainList } from '../NavList/MainList';
+import {
+  MainList,
+  SERVICES_BUTTON_ID,
+  SERVICES_PANEL_ID,
+} from '../NavList/MainList';
+import { PhoneLink } from '../Services/PhoneLink';
+import { ServicesSubMenu } from '../Services/ServicesSubMenu';
 import { Container } from '../shared/Container/Container';
 
 enum Hide {
@@ -27,7 +33,7 @@ const DynamicRevantaMenu = dynamic(() =>
   loadRevantaMenu().then((mod) => mod.RevantaSubMenu),
 );
 
-export type SubmenuKind = 'expertise' | 'revanta';
+export type SubmenuKind = 'expertise' | 'revanta' | 'services';
 
 const DynamicExpertiseMenu = dynamic(() =>
   loadExpertiseMenu().then((mod) => mod.ExpertiseSubMenu),
@@ -61,11 +67,41 @@ export const Header = ({
   const pathname = usePathname();
 
   const isBonusePage = pathname === Hide.BONUSES;
+  const showPhone = pathname.startsWith('/managed-it');
 
   const handleChangeActiveMenu = (isActive: boolean, kind?: SubmenuKind) => {
     if (kind) setSubmenuKind(kind);
     if (isActive) setMegaMenuMounted(true);
     setActiveSubmenu(isActive);
+  };
+
+  const servicesOpen = activeSubmenu && submenuKind === 'services';
+  const servicesPanelRef = useRef<HTMLDivElement>(null);
+  // Set when Services was opened from the keyboard: focus then moves into the
+  // panel, which follows the rest of the header in DOM order.
+  const focusServicesPanel = useRef(false);
+
+  const handleServicesToggle = (open: boolean, byKeyboard: boolean) => {
+    focusServicesPanel.current = open && byKeyboard;
+    handleChangeActiveMenu(open, 'services');
+  };
+
+  useEffect(() => {
+    if (!servicesOpen || !focusServicesPanel.current) return;
+    focusServicesPanel.current = false;
+    servicesPanelRef.current?.querySelector('a')?.focus();
+  }, [servicesOpen]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Escape' || !activeSubmenu) return;
+    handleChangeActiveMenu(false);
+    if (servicesOpen) document.getElementById(SERVICES_BUTTON_ID)?.focus();
+  };
+
+  // Keyboard focus that leaves the header closes the open panel
+  const handleBlur = (e: React.FocusEvent<HTMLElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    handleChangeActiveMenu(false);
   };
 
   const isMobile = useMediaQuery('<laptop-big');
@@ -94,6 +130,8 @@ export const Header = ({
     <header
       onMouseLeave={() => handleChangeActiveMenu(false)}
       onFocus={() => setMegaMenuMounted(true)}
+      onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
       className={`${isBonusePage ? 'absolute' : 'sticky'} top-0 z-50 mx-auto h-[100px] w-full border-b transition-colors duration-300 ${
         isBonusePage || transparent
           ? 'border-transparent bg-transparent'
@@ -109,8 +147,19 @@ export const Header = ({
                 list={menuListLayer}
                 activeSubmenu={activeSubmenu}
                 onMenuItemHover={handleChangeActiveMenu}
+                servicesOpen={servicesOpen}
+                onServicesToggle={handleServicesToggle}
               />
             </nav>
+            {/* Local IT buyers call first: 8 of 9 managed IT providers in
+                Orange County keep the phone in the header. Shown only on the
+                managed IT page, the rest of the site is unchanged. */}
+            {showPhone && (
+              <PhoneLink
+                place='header'
+                className='mr-[14px] font-inter text-[14px] font-semibold text-white underline-offset-4 hover:underline laptop-big:hidden desktop:mr-[24px] desktop:block desktop:text-[16px]'
+              />
+            )}
             <ContactUsBtn />
             {isMobile && (
               <>
@@ -137,7 +186,25 @@ export const Header = ({
               : 'pointer-events-none -translate-y-4 opacity-0'
           } ${isMobile ? 'hidden' : 'visible'}`}
         >
+          {/* Always in the HTML, so crawlers and visitors without JS get the
+              links; hidden from sight and from the tab order while closed. */}
+          <div
+            id={SERVICES_PANEL_ID}
+            ref={servicesPanelRef}
+            className={
+              submenuKind === 'services'
+                ? // The delay applies to closing only: on opening the links must
+                  // be focusable at once
+                  servicesOpen
+                  ? 'visible'
+                  : 'invisible transition-[visibility] duration-300'
+                : 'hidden'
+            }
+          >
+            <ServicesSubMenu onClick={() => handleChangeActiveMenu(false)} />
+          </div>
           {megaMenuMounted &&
+            submenuKind !== 'services' &&
             (submenuKind === 'revanta' ? (
               <DynamicRevantaMenu
                 onClick={() => handleChangeActiveMenu(false)}

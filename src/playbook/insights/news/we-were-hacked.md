@@ -78,3 +78,5 @@ The incident was a wake-up call. It wasn't just about rebooting the server. We h
 This was a close call. Without **Firebase** and quick thinking, we could have lost even more. Our product and data were at risk, but we've come out stronger, more secure and with a renewed focus on **data protection**.
 
 It's not just about having great features and a smooth user experience - security is everything. We learnt our lesson the hard way, but now we're better prepared.
+
+Backups, patching and access control are now part of our [managed IT services for businesses in Orange County](/managed-it).

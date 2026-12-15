@@ -1,4 +1,16 @@
+import { COMPANY } from '../data/company';
 import { BASE_URL } from './alias';
+import { localAreaServed } from './serviceSchema';
+
+// Street address is published only in the Google Business Profile; the site
+// and the markup name the city, state and ZIP code.
+const postalAddress = {
+  '@type': 'PostalAddress',
+  addressLocality: COMPANY.city,
+  addressRegion: COMPANY.region,
+  postalCode: COMPANY.postalCode,
+  addressCountry: COMPANY.country,
+};
 
 export function generateOrganizationSchema() {
   return {
@@ -18,12 +30,9 @@ export function generateOrganizationSchema() {
       name: 'Vitaliy Zarubin',
       url: 'https://www.linkedin.com/in/vitaliy-zarubin-397844102/',
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Los Angeles',
-      addressRegion: 'CA',
-      addressCountry: 'US',
-    },
+    address: postalAddress,
+    telephone: COMPANY.phone,
+    email: COMPANY.email,
     sameAs: [
       'https://www.linkedin.com/in/vitaliy-zarubin-397844102/',
       'https://www.linkedin.com/company/thebrightbyte/',
@@ -69,6 +78,8 @@ export function generateOrganizationSchema() {
       'Multi-Agent System Development',
       'MCP Server Infrastructure',
       'AI Agent Security Audit',
+      'Managed IT Services',
+      'Custom Software Development',
     ],
     brand: [
       {
@@ -119,24 +130,42 @@ export function generateLocalBusinessSchema() {
     logo: `${BASE_URL}/assets/images/icons/favicon.svg`,
     image: `${BASE_URL}/assets/images/icons/favicon.svg`,
     description:
-      'Fan loyalty, ticketing, CRM, mobile apps and AI agents for sports clubs, leagues and entertainment venues. Integrations and automation since 2018.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Los Angeles',
-      addressRegion: 'CA',
-      addressCountry: 'US',
-    },
+      'Fan loyalty, ticketing, CRM, mobile apps and AI agents for sports clubs, leagues and entertainment venues. Managed IT services and custom software development for businesses in Irvine and Orange County, California. Software team since 2018.',
+    address: postalAddress,
+    telephone: COMPANY.phone,
+    email: COMPANY.email,
     priceRange: '$$$',
     openingHours: 'Mo-Fr 09:00-18:00',
     areaServed: [
+      ...localAreaServed(),
       { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'United Kingdom' },
       { '@type': 'Place', name: 'European Union' },
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Sports Software and AI Services',
+      name: 'Sports Software, AI and Local IT Services',
       itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Managed IT Services',
+            url: `${BASE_URL}/managed-it`,
+            description:
+              'Fixed-fee IT support for small and mid-sized businesses in Irvine and Orange County: email, accounts, devices, network, security and backups.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom Software Development',
+            url: `${BASE_URL}/custom-software-development`,
+            description:
+              'Web and mobile applications, integrations and AI features built for your business by a team based in Irvine, California.',
+          },
+        },
         {
           '@type': 'Offer',
           itemOffered: {

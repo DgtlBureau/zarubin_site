@@ -50,3 +50,5 @@ When you pay for a development team, you're not just paying for code, you're pay
 ## Conclusion
 
 Ultimately, custom development is about flexibility, scalability and long-term benefits. You're not just paying for an application; you're paying for the opportunity to build a product that works exactly the way your business needs it to. When it comes to complex projects like a taxi app, off-the-shelf solutions will always fall short compared to custom-built ones. So if you care about your business, think about how custom development can meet your current needs and lay the foundation for future growth.
+
+If you are choosing a contractor, see how we run [custom software development](/custom-software-development) projects: the scope stage, the prototype and the payment models.

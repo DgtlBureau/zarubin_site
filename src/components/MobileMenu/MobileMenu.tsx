@@ -56,8 +56,27 @@ export const MobileMenu = ({
             {menuListLayer.map((item) => (
               <li key={item.id} className='flex flex-col'>
                 <div className='w-100 flex items-center justify-between gap-[10px]'>
-                  {item.name.toLowerCase() !==
-                  `${MenuItems.PLAYBOOK.toLowerCase()}` ? (
+                  {item.children ? (
+                    <div className='flex flex-col gap-[14px]'>
+                      <span
+                        className={`${styles.menuLink} ${styles.dark} font-inter`}
+                      >
+                        {item.name}
+                      </span>
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.link}
+                          prefetch={false}
+                          href={child.link}
+                          onClick={onClick}
+                          className='pl-[16px] font-inter text-[18px] leading-[1.2] text-white/75'
+                        >
+                          {child.name}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : item.name.toLowerCase() !==
+                    `${MenuItems.PLAYBOOK.toLowerCase()}` ? (
                     item.isExternal ? (
                       <a
                         href={item.link}

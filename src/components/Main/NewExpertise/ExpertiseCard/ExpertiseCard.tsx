@@ -1,6 +1,7 @@
 import { GenerateIcon } from '@/src/utils/generateIcon/GenerateIgon';
 import { CARD_GRID_COLUMNS, coverSizes, withBox } from '@/src/utils/imageSizes';
 import Image from 'next/image';
+import Link from 'next/link';
 
 // Faded background photo; the card is taller than the photos' ratio, so
 // cover never draws them wider than the card.
@@ -15,17 +16,18 @@ interface IExpertiseCard {
     logo: string;
     description: string;
     image: string | undefined | null;
+    /** Site path without the leading slash; makes the whole card a link. */
+    link?: string | undefined;
   };
   idx: number;
 }
 
 export const ExpertiseCard = ({ data, idx }: IExpertiseCard) => {
-  const { logo, title, description } = data;
+  const { logo, title, description, link } = data;
+  const className = `relative flex flex-col items-start gap-[24px] rounded-[8px] p-[24px] tablet:p-[28px] ${idx % 2 === 0 ? 'gradientR' : 'gradientL'}`;
 
-  return (
-    <div
-      className={`relative flex flex-col items-start gap-[24px] rounded-[8px] p-[24px] tablet:p-[28px] ${idx % 2 === 0 ? 'gradientR' : 'gradientL'}`}
-    >
+  const content = (
+    <>
       {data.image && (
         <Image
           fill
@@ -47,7 +49,20 @@ export const ExpertiseCard = ({ data, idx }: IExpertiseCard) => {
             {description}
           </p>
         )}
+        {link && (
+          <span className='font-inter text-[13px] font-semibold text-main-blue tablet:text-[14px]'>
+            Learn more &rarr;
+          </span>
+        )}
       </div>
-    </div>
+    </>
+  );
+
+  return link ? (
+    <Link href={`/${link}`} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 };

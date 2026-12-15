@@ -5,4 +5,5 @@ export enum MenuItems {
   CAREER = 'Career',
   COMPARISON = 'Comparison',
   REVANTA_SPORTS = 'Revanta Sports',
+  SERVICES = 'Services',
 }

@@ -4,12 +4,21 @@ import classNames from 'classnames';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useRef } from 'react';
+import type { SubmenuKind } from '../Header/Header';
+
+export const SERVICES_BUTTON_ID = 'services-menu-button';
+export const SERVICES_PANEL_ID = 'services-submenu';
 
 interface Props {
   list: List[];
   dark?: boolean;
   activeSubmenu: boolean;
-  onMenuItemHover: (isActive: boolean, kind?: 'expertise' | 'revanta') => void;
+  onMenuItemHover: (isActive: boolean, kind?: SubmenuKind) => void;
+  /** True while the Services dropdown is the open panel. */
+  servicesOpen?: boolean;
+  /** Opens or closes Services from a click, tap or key press. */
+  onServicesToggle?: (open: boolean, byKeyboard: boolean) => void;
 }
 
 interface List {
@@ -18,6 +27,7 @@ interface List {
   link: string;
   isHighlighted?: boolean;
   isExternal?: boolean;
+  children?: { name: string; link: string }[];
 }
 
 export const MainList = ({
@@ -25,8 +35,12 @@ export const MainList = ({
   dark = true,
   activeSubmenu,
   onMenuItemHover,
+  servicesOpen = false,
+  onServicesToggle,
 }: Props) => {
   const pathname = usePathname();
+  // Pointer type of the press that precedes a click; empty for the keyboard
+  const pointerRef = useRef('');
 
   return (
     <ul className='hidden justify-center gap-[44px] laptop-big:flex'>
@@ -35,10 +49,23 @@ export const MainList = ({
           onMouseEnter={
             item.name === MenuItems.REVANTA_SPORTS
               ? () => onMenuItemHover(true, 'revanta')
-              : item.name.toLowerCase() ===
-                  `${MenuItems.PLAYBOOK.toLowerCase()}`
-                ? () => onMenuItemHover(true, 'expertise')
-                : () => onMenuItemHover(false)
+              : item.children
+                ? undefined
+                : item.name.toLowerCase() ===
+                    `${MenuItems.PLAYBOOK.toLowerCase()}`
+                  ? () => onMenuItemHover(true, 'expertise')
+                  : () => onMenuItemHover(false)
+          }
+          // Hover opens Services for the mouse only: a tap also fires
+          // mouseenter and would open the panel right before the click
+          // toggles it closed.
+          onPointerEnter={
+            item.children
+              ? (e) => {
+                  if (e.pointerType === 'mouse')
+                    onMenuItemHover(true, 'services');
+                }
+              : undefined
           }
           key={item.id}
           className='flex items-center justify-center gap-[10px]'
@@ -65,6 +92,39 @@ export const MainList = ({
                 className='object-contain opacity-0 drop-shadow-[0_0_10px_rgba(59,91,246,0.6)] transition-opacity duration-200 group-hover:opacity-100'
               />
             </Link>
+          ) : item.children ? (
+            // A label that opens the dropdown; the pages are its children
+            <button
+              id={SERVICES_BUTTON_ID}
+              type='button'
+              aria-expanded={servicesOpen}
+              aria-controls={SERVICES_PANEL_ID}
+              onPointerDown={(e) => {
+                pointerRef.current = e.pointerType;
+              }}
+              onClick={() => {
+                const pointer = pointerRef.current;
+                pointerRef.current = '';
+                // The mouse has already opened the panel by hover, so a click
+                // keeps it open; a tap or a key press toggles it.
+                onServicesToggle?.(
+                  pointer === 'mouse' ? true : !servicesOpen,
+                  pointer === '',
+                );
+              }}
+              className={classNames(
+                `group relative border-b-[2px] border-transparent font-inter leading-[1.87]`,
+                dark ? 'text-[18px] text-white' : 'text-[16px] text-[black]',
+                {
+                  '!border-main-blue': item.children.some((child) =>
+                    pathname.startsWith(child.link),
+                  ),
+                },
+              )}
+            >
+              {item.name}
+              <div className='absolute h-[2px] w-0 bg-main-blue transition-all duration-200 group-hover:w-full' />
+            </button>
           ) : item.isHighlighted ? (
             item.isExternal ? (
               <a

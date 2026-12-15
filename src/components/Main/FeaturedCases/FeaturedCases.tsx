@@ -8,7 +8,7 @@ import { FeaturedCaseCard, FeaturedCaseData } from './FeaturedCaseCard';
  * Featured cases data for the main page.
  * Regfo, PersoniWay, JediPay - AI & compliance projects that prove our positioning.
  */
-const FEATURED_CASES: FeaturedCaseData[] = [
+export const FEATURED_CASES: FeaturedCaseData[] = [
   {
     slug: 'regfo',
     name: 'Regfo',

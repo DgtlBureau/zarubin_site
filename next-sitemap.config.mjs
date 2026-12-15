@@ -14,6 +14,8 @@ const config = {
     const staticPages = [
       '/',
       '/comparison',
+      '/managed-it',
+      '/custom-software-development',
       '/playbook',
       '/playbook/expertise',
       '/playbook/insights',
@@ -122,6 +124,7 @@ const config = {
     '/solutions',
     '/404',
     '/test',
+    '/thank-you',
   ],
   robotsTxtOptions: {
     policies: [

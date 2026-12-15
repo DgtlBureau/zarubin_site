@@ -43,7 +43,7 @@ export const NewExpertise = ({ data }: IData) => {
             <ExpertiseCard data={item} key={idx} idx={idx} />
           ))}
           <div
-            className={`expertise-item flex flex-1 flex-col items-start gap-[57px] rounded-[5px] p-[30px] tablet:col-span-2 tablet:min-h-[186px] desktop:order-first`}
+            className={`expertise-item flex flex-1 flex-col items-start gap-[57px] rounded-[5px] p-[30px] tablet:col-span-2 tablet:min-h-[186px] desktop:order-first desktop:col-span-3`}
           >
             <div
               className={`z-20 mt-auto flex w-full flex-col gap-[20px] tablet:flex-row tablet:justify-between tablet:gap-0 laptop:items-end`}
