@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/src/lib/utils';
+import { trackLead } from '@/src/utils/analytics';
 import { sendEmail } from '@/src/utils/sendEmail';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -68,7 +69,7 @@ export const LeadForm = ({
 
       if (!res.ok) throw new Error(`Telegram request failed: ${res.status}`);
 
-      window.umami?.track('lead', {
+      trackLead({
         page: window.location.pathname,
         newsletter: newsletter ? 'yes' : 'no',
       });
