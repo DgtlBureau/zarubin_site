@@ -14,7 +14,8 @@ import {
 } from './types';
 
 // City and industry pages under /managed-it. Rules (instructions/SEO.md,
-// section 9): one page per city and one per industry, no industry-by-city
+// section 9): the hub /managed-it is about Orange County, Irvine has its own
+// page; one page per city and one per industry, no industry-by-city
 // pages; every page has its own lead, blocks and questions; nothing here
 // claims an office outside Irvine, clients, response times or certificates.
 //
@@ -75,6 +76,133 @@ const link = (slug: LocalSlug, label: string) => ({
 });
 
 export const managedItCityPages: CityPage[] = [
+  {
+    kind: 'city',
+    slug: 'irvine',
+    name: 'Irvine',
+    city: 'Irvine',
+    teaser:
+      'IT support for professional firms, finance offices and wholesalers in the city where we are based.',
+    title: `Managed IT Services Irvine, CA | ${price}/User | The BrightByte`,
+    pageName: 'Managed IT Services in Irvine, CA',
+    description: `Managed IT services and IT support from a company based in Irvine: help desk, Microsoft 365, network, security and backups from ${perUser}.`,
+    keywords: [
+      'managed IT services Irvine',
+      'IT support Irvine',
+      'IT support Irvine CA',
+      'IT services Irvine',
+      'IT company Irvine',
+      'managed service provider Irvine',
+      'outsourced IT Irvine',
+      'Microsoft 365 support Irvine',
+    ],
+    hero: cityHero({
+      eyebrow: 'Irvine, CA',
+      h1: 'Managed IT services and IT support in Irvine, CA',
+      lead: 'The BrightByte is an IT company based in Irvine. For a fixed monthly fee we run the help desk, Microsoft 365 or Google Workspace, computers, network, security and backups of companies with 10 to 99 people. Our own developers connect your business systems and build the software you cannot buy ready-made.',
+      facts: [`From ${perUser}`, 'Based in Irvine', 'Software team since 2018'],
+    }),
+    glanceTitle: 'IT support in Irvine in short',
+    glance: [
+      {
+        label: 'Service',
+        value: 'Managed IT services under a monthly contract',
+      },
+      {
+        label: 'Who it is for',
+        value:
+          'Professional firms, finance offices and wholesalers in Irvine with 10 to 99 people',
+      },
+      { label: 'Price', value: `From ${perUser}` },
+      { label: 'Where we are', value: 'Irvine, California' },
+      {
+        label: 'How we work',
+        value: 'Remote help desk, and planned visits for work on site',
+      },
+      {
+        label: 'What else we do',
+        value: 'Custom software and integrations, built by our own team',
+      },
+    ],
+    audience: {
+      title: 'Who the service is for in Irvine',
+      intro:
+        'Professional firms such as law, engineering and consulting offices are the largest group of mid-sized employers in Irvine. Wholesalers and finance companies are the next largest after restaurants.',
+      cards: [
+        {
+          title: 'Law, engineering and consulting firms',
+          text: 'The work of these firms is in email and shared files. We manage accounts and access rights to client folders, protect email and test that the files can be restored from a backup.',
+        },
+        {
+          title: 'Finance and insurance offices',
+          text: 'When a bank, a carrier or a large client sends a security questionnaire, we fill in the technical part with you and fix the gaps it reveals.',
+        },
+        {
+          title: 'Wholesalers and distributors',
+          text: 'We support the office in Irvine and the warehouse wherever it is in Orange County, and our developers connect incoming orders with your ERP.',
+          link: link(
+            'wholesale-logistics',
+            'IT support for distributors and logistics',
+          ),
+        },
+      ],
+    },
+    coverage: {
+      title: 'How we work with companies in Irvine',
+      text: [
+        'Irvine has two large business districts, the Irvine Business Complex next to John Wayne Airport and the Irvine Spectrum in the south of the city. We serve companies in both and in the rest of Irvine.',
+        'Your staff send requests to a remote help desk. We come to you for a network installation, a set of new workstations or a move to another building, and we agree the date in advance.',
+        'We also build custom software. If two of your systems do not exchange data, our developers connect them as a separate project with a fixed price.',
+      ],
+      listTitle: 'Parts of Irvine we cover',
+      items: [
+        'Irvine Business Complex, next to John Wayne Airport',
+        'Irvine Spectrum',
+        'The rest of the city',
+      ],
+    },
+    cta: {
+      title: 'Get a monthly IT price for your company in Irvine',
+      text: 'Tell us how many people work at your company and which systems they use. We talk for 30 minutes free of charge, review your setup and send a fixed monthly price.',
+      button: CITY_CTA,
+    },
+    faq: [
+      {
+        question: 'Is The BrightByte located in Irvine?',
+        answer:
+          'Yes. The BrightByte is based in Irvine, California, and offers managed IT services to companies in Irvine and the rest of Orange County. Part of the engineering team works from our offices in Europe.',
+      },
+      {
+        question: 'How much do managed IT services cost in Irvine?',
+        answer: `The BrightByte charges from ${perUser}, so a company with 25 people starts at ${monthly(25)} a month before software licenses. We name the exact price after we review your setup.`,
+      },
+      {
+        question: 'Do you come to the Irvine Spectrum and the airport area?',
+        answer:
+          'Yes. We plan on-site visits to the Irvine Spectrum, the Irvine Business Complex near John Wayne Airport and other parts of the city. Visits are billed separately from the monthly price.',
+      },
+      {
+        question: 'Can you handle IT for new hires?',
+        answer:
+          'Yes. Employee onboarding and offboarding are part of the monthly price. We create the accounts and access a new person needs and remove them when someone leaves.',
+      },
+      {
+        question: 'Can the same company support our IT and build software?',
+        answer:
+          'Yes. The BrightByte has built custom software since 2018. IT support is paid monthly, and each development project gets its own fixed price before the work starts.',
+      },
+    ],
+    related: ['santa-ana', 'orange', 'anaheim', 'wholesale-logistics'],
+    relatedTitle: 'Nearby cities and industries',
+    form: {
+      title: CITY_CTA,
+      subtitle:
+        'Tell us how many people work at your company and which systems they use every day. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
+      needPlaceholder:
+        'For example: 25 people in Irvine, Microsoft 365, two new hires a month',
+      submit: CITY_CTA,
+    },
+  },
   {
     kind: 'city',
     slug: 'anaheim',
@@ -336,7 +464,7 @@ export const managedItCityPages: CityPage[] = [
           'Yes. For an office that keeps client files we set up protected email, sign-in with a second factor, access rights to folders and backups with test restores.',
       },
     ],
-    related: ['orange', 'anaheim', 'manufacturing', 'wholesale-logistics'],
+    related: ['irvine', 'orange', 'anaheim', 'manufacturing'],
     relatedTitle: 'Nearby cities and industries',
     form: {
       title: CITY_CTA,
@@ -993,7 +1121,7 @@ export const managedItIndustryPages: IndustryPage[] = [
         answer: `The price starts at ${perUser}, so a company with 40 people starts at ${monthly(40)} a month before software licenses. We name the exact price after we review your setup.`,
       },
     ],
-    related: ['fullerton', 'anaheim', 'santa-ana', 'manufacturing'],
+    related: ['irvine', 'fullerton', 'anaheim', 'manufacturing'],
     relatedTitle: 'Cities we serve and related industries',
     form: {
       title: 'Tell us about your warehouse and your systems',

@@ -9,7 +9,7 @@
 | Название | The BrightByte |
 | Адрес | Irvine, CA 92618. Улицу владелец вводит в профиле сам; в репозитории её нет, потому что он публичный |
 | Телефон | +1 (305) 528-2091 |
-| Сайт | https://thebrightbyte.com/managed-it |
+| Сайт | https://thebrightbyte.com/managed-it/irvine (страница города, где находится компания) |
 | Email | access@thebrightbyte.com |
 | Зона обслуживания | Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton, Orange County |
 | Часы работы | нужно заполнить, на сайте пока не указаны |

@@ -29,27 +29,26 @@ const price = MANAGED_IT_PRICE;
 export const managedItMeta: ServiceMeta = {
   slug: 'managed-it',
   serviceName: 'Managed IT',
-  title: 'Managed IT Services Irvine, CA | $55/User | The BrightByte',
-  pageName: 'Managed IT Services in Irvine, CA',
-  description: `Managed IT services and IT support for businesses in Irvine and Orange County: help desk, Microsoft 365, network and security from ${price} per user per month.`,
+  title: `Managed IT Services Orange County, ${price}/User | The BrightByte`,
+  pageName: 'Managed IT Services in Orange County, CA',
+  description: `Managed IT services and IT support for small and mid-sized businesses in Orange County: help desk, Microsoft 365 and security from ${price} per user per month.`,
   keywords: [
-    'managed IT services Irvine',
-    'IT support Irvine',
     'managed IT services Orange County',
     'IT support Orange County',
-    'managed service provider Irvine',
+    'IT services Orange County',
+    'IT company Orange County',
     'managed service provider Orange County',
     'small business IT support Orange County',
     'co-managed IT Orange County',
-    'Microsoft 365 support Irvine',
+    'Microsoft 365 support Orange County',
     'The BrightByte',
   ],
 };
 
 export const managedItHero: ServiceHeroContent = {
-  eyebrow: 'Managed IT services, Irvine, CA',
-  h1: 'Managed IT services and IT support in Irvine and Orange County',
-  lead: 'We take over the day-to-day IT of your company for a fixed monthly fee: help desk, Microsoft 365 or Google Workspace, computers, network, security and backups. We are based in Irvine and work with small and mid-sized businesses across Orange County.',
+  eyebrow: 'Managed IT services, Orange County, CA',
+  h1: 'Managed IT services and IT support in Orange County, CA',
+  lead: 'The BrightByte takes over the day-to-day IT of your company for a fixed monthly fee: help desk, Microsoft 365 or Google Workspace, computers, network, security and backups. We are based in Irvine and work with small and mid-sized businesses across Orange County.',
   facts: [
     `From ${price} per user per month`,
     'Based in Irvine',

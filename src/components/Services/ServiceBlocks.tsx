@@ -279,7 +279,12 @@ export const LinkCards = ({
   links: PageLink[];
   onTint?: boolean;
 }) => (
-  <ul className='grid grid-cols-1 gap-[16px] tablet:grid-cols-2 tablet:gap-[20px] desktop:grid-cols-4'>
+  <ul
+    className={cn(
+      'grid grid-cols-1 gap-[16px] tablet:grid-cols-2 tablet:gap-[20px]',
+      links.length === 5 ? 'desktop:grid-cols-5' : 'desktop:grid-cols-4',
+    )}
+  >
     {links.map((link) => (
       <li key={link.href}>
         <Link

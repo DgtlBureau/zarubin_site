@@ -6,6 +6,7 @@ export const MANAGED_IT_LOCAL_SLUGS = [
   'construction',
   'wholesale-logistics',
   'manufacturing',
+  'irvine',
   'anaheim',
   'santa-ana',
   'orange',

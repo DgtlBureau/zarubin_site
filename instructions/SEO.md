@@ -136,7 +136,7 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 
 | Страница | Главная фраза | Дополнительные фразы |
 |---|---|---|
-| `/managed-it` | managed IT services Irvine | IT support Orange County, managed service provider Irvine |
+| `/managed-it` | managed IT services Orange County | IT support Orange County, managed service provider Orange County |
 | `/custom-software-development` | custom software development Irvine | software development company Orange County |
 
 Правила кластера:
@@ -145,7 +145,7 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 - На сайте адрес пишется как «Irvine, CA, USA» без улицы. Улица указана только в Google Business Profile.
 - Тексты страниц лежат в `src/data/services/`. Часы поддержки и время реакции в цифрах не подтверждены, вместо них в `managedItSla` стоит текст про SLA.
 - Слово MSP в title и H1 не используем. Фраза managed service provider стоит в тексте и в FAQ.
-- С 14.12.2026 у `/managed-it` есть четыре страницы городов и три страницы отраслей, правила для них в разделе «Страницы городов и отраслей» ниже.
+- С 14.12.2026 у `/managed-it` есть пять страниц городов и три страницы отраслей, правила для них в разделе «Страницы городов и отраслей» ниже.
 - Заявки с этих страниц приходят с пометкой Service и адресом страницы. События: `lead` и `phone-click` в Umami, `generate_lead` и `phone_click` в GA4.
 - Компания на страницах описана как «based in Irvine» с «offices in Europe». Слово «office» про Irvine не используем: адрес жилой.
 - Часы поддержки и время реакции в цифрах не заданы. По решению владельца от 14.12.2026 в блоке цены и в FAQ написано, что они закрепляются в service level agreement (SLA), который входит в договор.
@@ -186,10 +186,11 @@ Managed IT, по убыванию приоритета:
 
 ### Страницы городов и отраслей
 
-Добавлено 14.12.2026. Семь страниц под `/managed-it`, тексты в `src/data/services/managedItLocal.ts`, список адресов в `src/data/services/managedItLocalSlugs.ts`, шаблон в `src/components/Services/ManagedItLocalPage.tsx`, маршрут `app/managed-it/[slug]`. Новая страница добавляется в оба файла данных, иначе сборка остановится с ошибкой; в sitemap адреса попадают из списка.
+Добавлено 14.12.2026. Восемь страниц под `/managed-it`, тексты в `src/data/services/managedItLocal.ts`, список адресов в `src/data/services/managedItLocalSlugs.ts`, шаблон в `src/components/Services/ManagedItLocalPage.tsx`, маршрут `app/managed-it/[slug]`. Новая страница добавляется в оба файла данных, иначе сборка остановится с ошибкой; в sitemap адреса попадают из списка.
 
 | Страница | Главная фраза |
 |---|---|
+| `/managed-it/irvine` | managed IT services Irvine |
 | `/managed-it/anaheim` | managed IT services Anaheim |
 | `/managed-it/santa-ana` | IT support Santa Ana |
 | `/managed-it/orange` | managed IT services city of Orange CA |
@@ -201,12 +202,13 @@ Managed IT, по убыванию приоритета:
 Правила:
 
 - Пересечений «отрасль × город» нет. У конкурента BRITECITY такая страница закрыта `noindex`, а одинаковые страницы с подменой города Google относит к дорвеям.
+- `/managed-it` отвечает за запросы про Orange County, `/managed-it/irvine` за запросы про Irvine. До 14.12.2026 обе роли были у основной страницы. Фразы «managed IT services Irvine» и «IT support Irvine» в title и H1 основной страницы не возвращать, иначе страницы спорят друг с другом.
 - В шапку страницы не выносим. В меню остаётся одна ссылка на `/managed-it`, а оттуда ведёт блок «IT support by industry and by city». Каждая страница ссылается на `/managed-it` хлебными крошками и на три-четыре соседние страницы.
 - У каждой страницы свои title, H1, description, вводный абзац, блоки и вопросы. Общими остаются только цена, шаги подключения и форма. Попарное сходство текстов проверяется перед выкладкой.
 - Страница города прямо говорит «based in Irvine» и расстояние по дороге в милях. Времени в пути, офиса в городе, местных клиентов и времени реакции на страницах нет.
 - На странице города Orange в title стоит «City of Orange», а в H1 и в первом абзаце «Orange, California», иначе запрос сливается с Orange County и страница спорит с `/managed-it` за запросы про округ.
 - Первое предложение каждой страницы и первый ответ в FAQ называют компанию по имени, чтобы ИИ-поисковик мог процитировать их без потери подлежащего.
-- Числа компаний на отраслевых страницах взяты из BLS QCEW за 2025 год по округу Orange (файл `06059.csv`). Состав работодателей с 10–99 сотрудниками в городах посчитан по Census ZIP Code Business Patterns за 2022 год. Районы городов взяты из статей Wikipedia и страницы города Orange про коридор Katella Avenue, расстояния из маршрутизатора OpenStreetMap.
+- Числа компаний на отраслевых страницах взяты из BLS QCEW за 2025 год по округу Orange (файл `06059.csv`). Состав работодателей с 10–99 сотрудниками в городах посчитан по Census ZIP Code Business Patterns за 2022 год. Районы городов взяты из статей Wikipedia, страницы города Orange про коридор Katella Avenue и бюджета города Irvine (Irvine Business Complex у аэропорта John Wayne, Irvine Spectrum на юге), расстояния из маршрутизатора OpenStreetMap.
 - Названия программ (Procore, Sage 300, NetSuite, Epicor и другие) взяты со страниц конкурентов. Владелец не подтверждал, что команда работала с каждой из них, поэтому тексты обещают установку, доступы и связь с вендором, а настройку логики внутри программ не обещают.
 - Кнопка на страницах городов называется «Get your monthly IT price», на отраслевых «Book a free 30-minute call». Под кнопкой стоит строка про бесплатный звонок и цену после обзора.
 
