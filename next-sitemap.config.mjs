@@ -79,7 +79,27 @@ const config = {
       ),
     ];
 
+    // City and industry pages of managed IT, slugs from the plain list
+    const managedItLocal = fs.readFileSync(
+      path.join(process.cwd(), 'src/data/services/managedItLocalSlugs.ts'),
+      'utf8',
+    );
+    const slugList = managedItLocal.match(
+      /MANAGED_IT_LOCAL_SLUGS = \[([^\]]*)\]/,
+    );
+    const managedItLocalPages = [
+      ...(slugList?.[1] ?? '').matchAll(/'([a-z0-9-]+)'/g),
+    ].map(([, slug]) => `/managed-it/${slug}`);
+    if (managedItLocalPages.length === 0) {
+      throw new Error('No managed IT local pages found for the sitemap');
+    }
+
     const allPaths = [
+      ...managedItLocalPages.map((loc) => ({
+        loc,
+        changefreq: 'weekly',
+        priority: 0.8,
+      })),
       ...revantaPages.map((loc) => ({
         loc,
         changefreq: 'weekly',

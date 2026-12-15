@@ -6,6 +6,7 @@ import {
   managedItMeta,
   managedItScope,
 } from '@/src/data/services/managedIt';
+import { MANAGED_IT_HUB } from '@/src/data/services/managedItLocal';
 import { generateLocalBusinessSchema } from '@/src/utils/organizationSchema';
 import { Seo } from '@/src/utils/Seo/Seo';
 import { generateServicePageSchemas } from '@/src/utils/serviceSchema';
@@ -24,7 +25,7 @@ export default function ManagedIt() {
   const schemas = [
     generateLocalBusinessSchema(),
     ...generateServicePageSchemas({
-      meta: managedItMeta,
+      meta: { ...managedItMeta, crumb: MANAGED_IT_HUB.label },
       serviceType: 'Managed IT services',
       offers: managedItScope.map((item) => item.title),
       faq: managedItFaq,

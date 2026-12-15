@@ -1,5 +1,6 @@
 'use client';
 
+import { MANAGED_IT_LOCAL_SLUGS } from '@/src/data/services/managedItLocalSlugs';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Container } from '../shared/Container/Container';
@@ -8,9 +9,13 @@ import { PhoneLink } from './PhoneLink';
 // Shown after a service lead form is sent (/thank-you?service=<slug>).
 // The steps repeat what the service pages promise, nothing more.
 
-const NEXT_STEPS: Record<string, { back: string; steps: string[] }> = {
+const NEXT_STEPS: Record<
+  string,
+  { back: string; steps: string[]; subPages?: readonly string[] }
+> = {
   'managed-it': {
     back: '/managed-it',
+    subPages: MANAGED_IT_LOCAL_SLUGS,
     steps: [
       'We read your request and call or write back to agree on a time.',
       'On a free 30-minute call you describe the company and its IT.',
@@ -39,19 +44,24 @@ export const ThankYou = () => {
   // Read on the client: the page is statically exported and has no server
   // access to the query string.
   const [service, setService] = useState('');
+  const [sub, setSub] = useState('');
   useEffect(() => {
-    setService(
-      new URLSearchParams(window.location.search).get('service') ?? '',
-    );
+    const query = new URLSearchParams(window.location.search);
+    setService(query.get('service') ?? '');
+    setSub(query.get('page') ?? '');
   }, []);
 
   // Own keys only: ?service=constructor must not reach Object.prototype
-  const { back, steps } = Object.prototype.hasOwnProperty.call(
-    NEXT_STEPS,
-    service,
-  )
-    ? NEXT_STEPS[service]
-    : DEFAULT_STEPS;
+  const entry: { back: string; steps: string[]; subPages?: readonly string[] } =
+    Object.prototype.hasOwnProperty.call(NEXT_STEPS, service)
+      ? NEXT_STEPS[service]
+      : DEFAULT_STEPS;
+  const { steps } = entry;
+  // Back to the city or industry page the form was sent from, if the
+  // service has such a page; any other value leads to the service page
+  const back = entry.subPages?.includes(sub)
+    ? `${entry.back}/${sub}`
+    : entry.back;
 
   return (
     <section className='bg-white py-[64px] text-text-dark tablet:py-[110px]'>

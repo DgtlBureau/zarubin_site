@@ -22,5 +22,7 @@ export const COMPANY = {
     'Tustin',
     'Santa Ana',
     'Anaheim',
+    'Orange',
+    'Fullerton',
   ],
 } as const;

@@ -22,14 +22,11 @@ import {
   ServiceBlock,
   ServiceHero,
   Steps,
+  TEXT,
+  TEXT_LINK,
   Testimonials,
 } from './ServiceBlocks';
 import { ServiceLeadForm } from './ServiceLeadForm';
-
-const TEXT =
-  'font-inter text-[16px] leading-[1.6] text-text-dark/70 tablet:text-[17px]';
-const LINK =
-  'font-inter text-[16px] font-semibold text-main-blue underline-offset-4 hover:underline';
 
 // Non-sports cases in the order of the brief: field service, fintech, biotech.
 const CASE_ORDER = ['personiway', 'jedipay', 'regfo'];
@@ -66,7 +63,7 @@ export const CustomSoftwarePage = () => (
           />
         ))}
       </div>
-      <Link href='/cases' className={`mt-[24px] inline-block ${LINK}`}>
+      <Link href='/cases' className={`mt-[24px] inline-block ${TEXT_LINK}`}>
         All cases &rarr;
       </Link>
     </ServiceBlock>
@@ -101,7 +98,7 @@ export const CustomSoftwarePage = () => (
       <p className={`max-w-[820px] ${TEXT}`}>{customSoftwareLocal.text}</p>
       <Link
         href={customSoftwareLocal.link.href}
-        className={`mt-[16px] inline-block ${LINK}`}
+        className={`mt-[16px] inline-block ${TEXT_LINK}`}
       >
         {customSoftwareLocal.link.label} &rarr;
       </Link>

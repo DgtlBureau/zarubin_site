@@ -1,15 +1,37 @@
 import { COMPANY } from '../data/company';
-import { ServiceFaq, ServiceMeta } from '../data/services/types';
+import { ServiceFaq } from '../data/services/types';
 import { BASE_URL } from './alias';
+
+// The state is part of the name: "Orange" alone reads as the county
+const cityArea = (name: string) => ({
+  '@type': 'City',
+  name: `${name}, California`,
+});
 
 /** Orange County cities and the county itself, for `areaServed`. */
 export const localAreaServed = () => [
-  ...COMPANY.serviceCities.map((name) => ({ '@type': 'City', name })),
+  ...COMPANY.serviceCities.map(cityArea),
   { '@type': 'AdministrativeArea', name: `${COMPANY.county}, California` },
 ];
 
+/** What the schemas need to know about a page. */
+interface SchemaPage {
+  /** Path without the leading slash: `managed-it` or `managed-it/anaheim`. */
+  slug: string;
+  pageName: string;
+  /** Short name of the page in breadcrumbs; `pageName` by default. */
+  crumb?: string;
+  description: string;
+}
+
 interface ServiceSchemaInput {
-  meta: ServiceMeta;
+  meta: SchemaPage;
+  /** Parent page for the breadcrumbs of a city or industry page. */
+  parent?: SchemaPage;
+  /** One city instead of the whole service area, for a city page. */
+  city?: string;
+  /** Kind of business the page is written for, for an industry page. */
+  audience?: string;
   /** schema.org serviceType, in plain words. */
   serviceType: string;
   /** Names of what the service includes, for the offer catalog. */
@@ -22,6 +44,9 @@ interface ServiceSchemaInput {
 /** Service + BreadcrumbList + FAQPage for one service page. */
 export function generateServicePageSchemas({
   meta,
+  parent,
+  city,
+  audience,
   serviceType,
   offers,
   faq,
@@ -38,7 +63,18 @@ export function generateServicePageSchemas({
     description: meta.description,
     url,
     provider: { '@id': `${BASE_URL}/#service` },
-    areaServed: localAreaServed(),
+    areaServed: city
+      ? [
+          cityArea(city),
+          {
+            '@type': 'AdministrativeArea',
+            name: `${COMPANY.county}, California`,
+          },
+        ]
+      : localAreaServed(),
+    ...(audience && {
+      audience: { '@type': 'BusinessAudience', name: audience },
+    }),
     ...(priceFrom && {
       offers: {
         '@type': 'Offer',
@@ -62,18 +98,26 @@ export function generateServicePageSchemas({
     },
   };
 
+  const trail = [
+    { name: 'Home', item: BASE_URL },
+    ...(parent
+      ? [
+          {
+            name: parent.crumb ?? parent.pageName,
+            item: `${BASE_URL}/${parent.slug}`,
+          },
+        ]
+      : []),
+    { name: meta.crumb ?? meta.pageName, item: url },
+  ];
   const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: meta.pageName,
-        item: url,
-      },
-    ],
+    itemListElement: trail.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      ...crumb,
+    })),
   };
 
   const faqPage = {

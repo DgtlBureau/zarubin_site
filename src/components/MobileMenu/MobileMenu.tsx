@@ -138,11 +138,11 @@ export const MobileMenu = ({
           </div>
           <ExpertiseSubmenuArticles data={data} onClick={onClick} />
           <div className='mt-[40px]'>
-            <ContactWrapper onClick={onClick} />
+            <ContactWrapper />
           </div>
         </div>
         <div className='mt-[auto] pb-[40px]'>
-          <ContactWrapper onClick={onClick} />
+          <ContactWrapper />
         </div>
       </div>
     </div>

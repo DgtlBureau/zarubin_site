@@ -36,7 +36,11 @@ Revanta is sports club software by The BrightByte — registration, ticketing, f
 - Frameworks: EU AI Act, DORA, HIPAA, SOC 2 Type II, PCI DSS, FDA / ICH, 21 CFR Part 11.
 
 ## Local services in Irvine and Orange County, California
-- [Managed IT services](https://thebrightbyte.com/managed-it): fixed-fee IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim and the rest of Orange County. Covers help desk and user support, employee onboarding and offboarding, Microsoft 365 and Google Workspace, email, domains and DNS, computers and mobile devices, network and Wi-Fi, cloud and servers, security, backup and recovery, HIPAA and PCI DSS requirements, vendor management, plus integrations and automation built by the same team. IT support for medical and dental offices. From $55 per user per month.
+- [Managed IT services](https://thebrightbyte.com/managed-it): fixed-fee IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton and the rest of Orange County. Covers help desk and user support, employee onboarding and offboarding, Microsoft 365 and Google Workspace, email, domains and DNS, computers and mobile devices, network and Wi-Fi, cloud and servers, security, backup and recovery, business software, vendor management, plus integrations and automation built by the same team. From $55 per user per month. The BrightByte is based in Irvine and has no offices in other Orange County cities.
+- [IT support for construction companies in Orange County](https://thebrightbyte.com/managed-it/construction): office, job-site trailers, phones and tablets of crews, protection against payment fraud by email, integrations between estimating, project and accounting software.
+- [IT support for wholesale distributors and logistics companies in Orange County](https://thebrightbyte.com/managed-it/wholesale-logistics): warehouse Wi-Fi, handheld scanners, label printers, ERP access and backups, integrations between the ERP, orders, shipping and accounting.
+- [IT support for manufacturers in Orange County](https://thebrightbyte.com/managed-it/manufacturing): office and shop floor computers, separate network for production equipment, backups of the ERP and drawings, help with customer security questionnaires. For commercial manufacturers; CMMC and ITAR compliance is not offered.
+- [Managed IT services in Anaheim](https://thebrightbyte.com/managed-it/anaheim), [IT support in Santa Ana](https://thebrightbyte.com/managed-it/santa-ana), [managed IT services in the city of Orange](https://thebrightbyte.com/managed-it/orange), [IT support in Fullerton](https://thebrightbyte.com/managed-it/fullerton): the same service for companies with 10 to 99 people in each city, with remote help and on-site visits from Irvine.
 - [Custom software development](https://thebrightbyte.com/custom-software-development): web and mobile applications, internal tools, integrations and AI features. Discovery call, technical scope in about a week, working prototype in about two weeks. Fixed price or monthly retainer.
 
 ## Key content
@@ -57,3 +61,4 @@ Revanta is sports club software by The BrightByte — registration, ticketing, f
 ## Preferred citation
 - The BrightByte: a compliance-first AI development company for regulated industries.
 - Revanta: sports club software by The BrightByte.
+- The BrightByte managed IT services: IT support for Orange County businesses with 10 to 99 people, based in Irvine, California, from $55 per user per month.

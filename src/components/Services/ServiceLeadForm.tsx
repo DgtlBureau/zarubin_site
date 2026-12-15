@@ -1,6 +1,7 @@
 'use client';
 
 import { COMPANY } from '@/src/data/company';
+import { REQUEST_ID } from '@/src/data/services/anchors';
 import { ServiceFormContent, ServiceSlug } from '@/src/data/services/types';
 import { trackLead } from '@/src/utils/analytics';
 import Link from 'next/link';
@@ -16,6 +17,8 @@ interface Props {
   slug: ServiceSlug;
   serviceName: string;
   content: ServiceFormContent;
+  /** Slug of a city or industry page under the service page. */
+  subPage?: string;
 }
 
 const FIELD =
@@ -23,7 +26,12 @@ const FIELD =
 
 const initial = { name: '', company: '', email: '', phone: '', need: '' };
 
-export const ServiceLeadForm = ({ slug, serviceName, content }: Props) => {
+export const ServiceLeadForm = ({
+  slug,
+  serviceName,
+  content,
+  subPage,
+}: Props) => {
   const router = useRouter();
   const [values, setValues] = useState(initial);
   const [website, setWebsite] = useState(''); // honeypot, humans never see it
@@ -37,7 +45,9 @@ export const ServiceLeadForm = ({ slug, serviceName, content }: Props) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const thanks = `/thank-you?service=${slug}`;
+    // A city or industry page adds its own slug, so the thank-you page can
+    // send the visitor back to it
+    const thanks = `/thank-you?service=${slug}${subPage ? `&page=${subPage}` : ''}`;
     if (website) {
       router.push(thanks);
       return;
@@ -73,7 +83,7 @@ export const ServiceLeadForm = ({ slug, serviceName, content }: Props) => {
   const sending = state === 'sending';
 
   return (
-    <section id='request' className='w-full scroll-mt-[100px] bg-white'>
+    <section id={REQUEST_ID} className='w-full scroll-mt-[100px] bg-white'>
       <div className='mx-auto w-full max-w-[1480px] px-[16px] py-[56px] tablet:px-[40px] tablet:py-[80px]'>
         <div
           className='relative w-full overflow-hidden rounded-[24px] shadow-[0_30px_80px_-50px_rgba(1,18,57,0.6)] desktop:mx-auto desktop:max-w-[1400px]'
@@ -122,7 +132,11 @@ export const ServiceLeadForm = ({ slug, serviceName, content }: Props) => {
                   autoComplete='off'
                 />
               </div>
-              <input type='hidden' name='page' value={`/${slug}`} />
+              <input
+                type='hidden'
+                name='page'
+                value={subPage ? `/${slug}/${subPage}` : `/${slug}`}
+              />
 
               <label className='sr-only' htmlFor='service-form-name'>
                 Full name

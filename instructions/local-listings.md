@@ -11,7 +11,7 @@
 | Телефон | +1 (305) 528-2091 |
 | Сайт | https://thebrightbyte.com/managed-it |
 | Email | access@thebrightbyte.com |
-| Зона обслуживания | Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange County |
+| Зона обслуживания | Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton, Orange County |
 | Часы работы | нужно заполнить, на сайте пока не указаны |
 
 На сайте улица не показана, только «Irvine, CA, USA» и индекс 92618 в разметке. Если адрес жилой и клиенты туда не приходят, правила Google требуют скрыть улицу в профиле и оставить зону обслуживания. Профиль с показанным жилым адресом Google может заблокировать при проверке.
@@ -24,7 +24,7 @@
 
 Описание, до 750 знаков:
 
-> The BrightByte provides managed IT services and custom software development for small and mid-sized businesses in Irvine and across Orange County. For a monthly fee per user we run your everyday IT: help desk, Microsoft 365 and Google Workspace, email and domains, computers and devices, network and Wi-Fi, security, backups, cloud and servers. We also work with HIPAA and PCI DSS requirements. Our team has built software since 2018, so we connect business systems and automate manual work as part of the service: CRM with accounting, website forms with the CRM, point of sale with reporting. Managed IT starts at $55 per user per month. Call us or send a request on the website to set up a free 30-minute call.
+> The BrightByte provides managed IT services and custom software development for small and mid-sized businesses in Irvine and across Orange County. For a monthly fee per user we run your everyday IT: help desk, Microsoft 365 and Google Workspace, email and domains, computers and devices, network and Wi-Fi, security, backups, cloud and servers. We work with contractors, distributors and manufacturers. Our team has built software since 2018, so we connect business systems and automate manual work as part of the service: CRM with accounting, website forms with the CRM, point of sale with reporting. Managed IT starts at $55 per user per month. Call us or send a request on the website to set up a free 30-minute call.
 
 Услуги для раздела Services:
 
@@ -39,8 +39,9 @@
 - Data backup and recovery
 - Cloud and server management
 - Business phone system (VoIP) support
-- HIPAA and PCI DSS compliance support
-- IT support for medical and dental offices
+- IT support for construction companies
+- IT support for distributors and warehouses
+- IT support for manufacturers
 - System integrations and workflow automation
 - Custom software development
 - Web and mobile app development

@@ -1,7 +1,6 @@
 'use client';
 
 import { BurgerIcon } from '@/src/ui-kit/BurgerIcon/BurgerIcon';
-import { ContactUsBtn } from '@/src/ui-kit/LeagueLink/ContactUsBtn';
 import { Logo } from '@/src/ui-kit/LogoIcon/Logo';
 import { menuListLayer } from '@/src/utils/menuListLayer';
 import { HeaderMenuData } from '@/src/utils/types';
@@ -152,15 +151,14 @@ export const Header = ({
               />
             </nav>
             {/* Local IT buyers call first: 8 of 9 managed IT providers in
-                Orange County keep the phone in the header. Shown only on the
-                managed IT page, the rest of the site is unchanged. */}
+                Orange County keep the phone in the header. Shown on the
+                managed IT pages only. */}
             {showPhone && (
               <PhoneLink
                 place='header'
-                className='mr-[14px] font-inter text-[14px] font-semibold text-white underline-offset-4 hover:underline laptop-big:hidden desktop:mr-[24px] desktop:block desktop:text-[16px]'
+                className='mr-[14px] font-inter text-[14px] font-semibold text-white underline-offset-4 hover:underline laptop-big:mr-0 desktop:text-[16px]'
               />
             )}
-            <ContactUsBtn />
             {isMobile && (
               <>
                 <MobileMenu

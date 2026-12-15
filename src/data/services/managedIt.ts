@@ -9,18 +9,22 @@ import {
 } from './types';
 
 // Content of /managed-it. Confirmed by the owner (14.12.2026): price from
-// $55 per user per month, based in Irvine with offices in Europe, HIPAA and
-// PCI DSS experience. The service groups and the split into "included" and
-// "billed separately" follow what large and local managed IT providers
-// publish; the owner asked to model them that way and has to confirm the
-// split. Support hours and response time are not confirmed and are hidden
-// (see `managedItSla`).
+// $55 per user per month, based in Irvine with offices in Europe. The service
+// groups and the split into "included" and "billed separately" follow what
+// large and local managed IT providers publish; the owner asked to model them
+// that way and has to confirm the split. Support hours and response time are
+// not set in numbers; the page says they are written into an SLA (see
+// `managedItSla`). The owner decided not to
+// take medical and dental offices because of regulation, so the page does not
+// offer HIPAA work. City and industry pages are in `managedItLocal.ts`.
 
 const cities = COMPANY.serviceCities.join(', ');
 
 // Starting price in USD per user per month, confirmed by the owner.
 export const MANAGED_IT_PRICE_FROM = 55;
-const price = `$${MANAGED_IT_PRICE_FROM}`;
+/** The starting price as shown on the pages. */
+export const MANAGED_IT_PRICE = `$${MANAGED_IT_PRICE_FROM}`;
+const price = MANAGED_IT_PRICE;
 
 export const managedItMeta: ServiceMeta = {
   slug: 'managed-it',
@@ -38,8 +42,6 @@ export const managedItMeta: ServiceMeta = {
     'small business IT support Orange County',
     'co-managed IT Orange County',
     'Microsoft 365 support Irvine',
-    'HIPAA IT support Orange County',
-    'IT support for dental offices Orange County',
     'The BrightByte',
   ],
 };
@@ -66,18 +68,19 @@ export const managedItAudience: ServiceCard[] = [
     text: 'One administrator cannot cover vacations, security and every project at once. We take routine support or the specific areas you hand to us.',
   },
   {
-    title: 'Offices that handle patient or card data',
-    text: 'Your IT has to meet HIPAA or PCI DSS. We set up the technical controls these standards require and document them.',
+    title: 'Companies with a warehouse, a shop floor or job sites',
+    text: 'Part of your team works away from a desk. We support their computers, tablets and connections together with the office.',
   },
 ];
 
 export const managedItIntegrations = {
   title: 'Integrations and automation from the same team',
+  listTitle: 'What we connect',
   text: [
     'The BrightByte has built custom software since 2018, so the team that supports your computers can also connect your business systems. You do not need a separate contractor for that, and we quote each integration as a fixed-price project.',
     'We link the CRM with accounting, send data from website forms and the phone system to the CRM, and replace manual copying between spreadsheets with scripts and small services.',
   ],
-  examples: [
+  items: [
     'CRM and accounting',
     'Website forms, phone system and CRM',
     'Point of sale and reporting',
@@ -195,13 +198,13 @@ export const managedItScope: ServiceCard[] = [
     ],
   },
   {
-    title: 'HIPAA and PCI DSS',
-    text: 'We set up the technical controls for offices that handle patient or card data.',
+    title: 'Business software',
+    text: 'We keep the programs your work depends on running.',
     items: [
-      'Access control for every user',
-      'Encryption of devices and email',
-      'Audit logs',
-      'Help with documentation',
+      'Accounting and ERP software',
+      'Installation, updates and licenses',
+      'User access and permissions',
+      'Contact with the software vendor',
     ],
   },
   {
@@ -215,23 +218,6 @@ export const managedItScope: ServiceCard[] = [
     ],
   },
 ];
-
-// Block for the first niche the owner chose: medical and dental offices.
-export const managedItHealthcare = {
-  title: 'IT support for medical and dental offices in Orange County',
-  text: [
-    'A practice that keeps patient records has to meet the HIPAA Security Rule, and most of its requirements are IT work. Our team has worked on HIPAA and PCI DSS projects, and we apply the same controls to office IT.',
-    'We also talk to the vendor of your practice management software, so your front desk does not have to.',
-  ],
-  listTitle: 'What we set up for a practice',
-  items: [
-    'A separate account and access rights for every employee',
-    'Encryption of laptops, phones and email',
-    'Audit logs on computers and accounts',
-    'Backups with test restores',
-    'Help with the documentation an audit asks for',
-  ],
-};
 
 export const managedItOnboarding: ServiceStep[] = [
   {
@@ -253,19 +239,18 @@ export const managedItOnboarding: ServiceStep[] = [
   },
 ];
 
-// Hidden until the owner gives numbers: the block renders only when both
-// `hours` and `response` are filled.
+// The owner has not set numbers and asked (14.12.2026) to name the service
+// level agreement without them, the way local providers do.
 export const managedItSla = {
   title: 'Support hours and response time',
-  hours: null as string | null,
-  response: null as string | null,
+  text: 'Both are written into a service level agreement (SLA) that is part of your contract. We agree them with you before you sign.',
 };
 
 export const managedItPricing = {
   title: 'Price',
   price,
   unit: 'per user per month, starting price',
-  text: 'The final monthly price depends on the number of users and on your setup. We put it in the quote after the audit and write it into the agreement.',
+  text: 'The final monthly price depends on the number of users and on your setup. We put it in the quote after we review your setup and write it into the agreement.',
   includedTitle: 'Included in the monthly price',
   included: [
     'Remote help desk for every user',
@@ -282,7 +267,6 @@ export const managedItPricing = {
     'Projects such as migrations and office moves',
     'On-site visits',
     'Custom integrations and development',
-    'Compliance projects such as HIPAA documentation',
   ],
 };
 
@@ -312,12 +296,17 @@ export const managedItFaq: ServiceFaq[] = [
   },
   {
     question: 'How much do managed IT services cost?',
-    answer: `Managed IT services start at ${price} per user per month. We name the exact monthly price after the audit and write it into the agreement.`,
+    answer: `Managed IT services start at ${price} per user per month. We name the exact monthly price after we review your setup and write it into the agreement.`,
   },
   {
     question: 'What does the monthly price include?',
     answer:
       'It includes the remote help desk, Microsoft 365 or Google Workspace administration, employee onboarding and offboarding, monitoring and updates of computers, backup monitoring and contact with your vendors. Licenses, hardware, projects, on-site visits and custom integrations are billed separately.',
+  },
+  {
+    question: 'What are your support hours and response times?',
+    answer:
+      'They are set in a service level agreement (SLA) that is part of your contract. We agree the hours and the response time for each priority with you before you sign.',
   },
   {
     question: 'We already have an IT person. Do you offer co-managed IT?',
@@ -328,11 +317,6 @@ export const managedItFaq: ServiceFaq[] = [
     question: 'Do you support both Microsoft 365 and Google Workspace?',
     answer:
       'Yes. We administer users, licenses, mailboxes and shared files on either platform and migrate companies from one to the other.',
-  },
-  {
-    question: 'Do you support medical and dental offices under HIPAA?',
-    answer:
-      'Yes. We set up access control, encryption, logging and backups the way HIPAA requires, and help you prepare the documentation. For offices that take card payments we do the same for PCI DSS.',
   },
   {
     question:
