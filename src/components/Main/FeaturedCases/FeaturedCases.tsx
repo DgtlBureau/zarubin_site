@@ -23,16 +23,16 @@ export const FEATURED_CASES: FeaturedCaseData[] = [
     name: 'PersoniWay',
     title: 'AI Field Service & Ticketing',
     description:
-      'AI assistant for field technicians with schema recognition, audio calls and job tracking.',
+      'AI assistant for field technicians that reads wiring diagrams, with audio calls and job tracking.',
     tags: ['AI Agents', 'RAG Systems'],
     bannerImage: '/assets/images/case/banner/personiway.webp',
   },
   {
     slug: 'jedipay',
     name: 'JediPay',
-    title: 'PCI-Compliant Payment Gateway',
+    title: 'Payment Gateway & Virtual Cards',
     description:
-      'PCI DSS compliant gateway with virtual cards, instant P2P transfers and fraud detection.',
+      'Payment gateway with virtual cards, instant P2P transfers and fraud detection, designed for PCI DSS requirements.',
     tags: ['FinTech', 'PCI DSS'],
     bannerImage: '/assets/images/case/banner/jedipay.webp',
   },

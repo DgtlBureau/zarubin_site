@@ -144,6 +144,8 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 | `/managed-it` | managed IT services Orange County | IT support Orange County, managed service provider Orange County |
 | `/custom-software-development` | custom software development Irvine | software development company Orange County |
 
+Title и H1 страниц услуг с 16.12.2026 пишем спокойно: одна поисковая фраза, без цены и без перечисления вариантов. Остальные формулировки стоят в тексте там, где они нужны по смыслу.
+
 Правила кластера:
 
 - Название, адрес и телефон берутся из `src/data/company.ts` и совпадают в футере, JSON-LD, `llms.txt` и карточках Google и Yelp. Тексты карточек лежат в `instructions/local-listings.md`.

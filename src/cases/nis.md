@@ -21,7 +21,7 @@ infrastructure using AI tools.
 
 ## Problem
 
-The lack of business processes led to the company missing deadlines, experiencing employee turnover due to unmet tasks, and a lack of transparency in business processes.There was insufficient user awareness, a lack of notifications about upcoming matches, no internal team comments, no announcements of club events, etc.
+The lack of business processes led to the company missing deadlines, experiencing employee turnover due to unmet tasks, and a lack of transparency in business processes.
 
 ## Scope of Work
 

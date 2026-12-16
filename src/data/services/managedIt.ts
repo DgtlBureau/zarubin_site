@@ -29,9 +29,9 @@ const price = MANAGED_IT_PRICE;
 export const managedItMeta: ServiceMeta = {
   slug: 'managed-it',
   serviceName: 'Managed IT',
-  title: `Managed IT Services Orange County, ${price}/User | The BrightByte`,
+  title: 'Managed IT Services in Orange County | The BrightByte',
   pageName: 'Managed IT Services in Orange County, CA',
-  description: `Managed IT services and IT support for small and mid-sized businesses in Orange County from ${price} per user per month, from The BrightByte in Irvine.`,
+  description: `The BrightByte runs the help desk, Microsoft 365, computer updates and backups for Orange County businesses. A fixed monthly fee from ${price} per user.`,
   keywords: [
     'managed IT services Orange County',
     'IT support Orange County',
@@ -47,8 +47,8 @@ export const managedItMeta: ServiceMeta = {
 
 export const managedItHero: ServiceHeroContent = {
   eyebrow: 'Managed IT services, Orange County, CA',
-  h1: 'Managed IT services and IT support in Orange County, CA',
-  lead: 'The BrightByte provides managed IT services and IT support to small and mid-sized businesses across Orange County from Irvine, where we are based. For a fixed monthly fee we run the help desk, administer Microsoft 365 or Google Workspace, set up and remove employee access, keep computers updated and monitor backups. We also set up office networks and security, and our own developers connect your business systems.',
+  h1: 'Managed IT for Orange County businesses',
+  lead: 'The BrightByte is a managed IT provider based in Irvine. For a fixed monthly fee we run the help desk, Microsoft 365 or Google Workspace, computer updates and backups for small and mid-sized businesses across Orange County. We also set up office networks and security, and our own developers connect the business systems you already use.',
   facts: [
     `From ${price} per user per month`,
     'Based in Irvine',
@@ -242,7 +242,7 @@ export const managedItOnboarding: ServiceStep[] = [
 // level agreement without them, the way local providers do.
 export const managedItSla = {
   title: 'Support hours and response time',
-  text: 'Both are written into a service level agreement (SLA) that is part of your contract. We agree them with you before you sign.',
+  text: 'Both are written into a service level agreement (SLA) that is part of your contract. We agree on them with you before you sign.',
 };
 
 export const managedItPricing = {
@@ -305,7 +305,7 @@ export const managedItFaq: ServiceFaq[] = [
   {
     question: 'How fast do you respond, and do you offer 24/7 support?',
     answer:
-      'The BrightByte agrees support hours and response times with you and writes them into a service level agreement (SLA) before you sign. Each priority of request has its own response time. Support around the clock is not included by default, so tell us on the first call which hours your company works.',
+      'The BrightByte agrees on support hours and response times with you and writes them into a service level agreement (SLA) before you sign. Each priority of request has its own response time. Support around the clock is not included by default, so tell us on the first call which hours your company works.',
   },
   {
     question: 'How do we switch to you from our current IT provider?',

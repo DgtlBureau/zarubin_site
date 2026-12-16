@@ -17,10 +17,10 @@ import {
 export const customSoftwareMeta: ServiceMeta = {
   slug: 'custom-software-development',
   serviceName: 'Custom software development',
-  title: 'Custom Software Development in Irvine, CA | The BrightByte',
+  title: 'Custom Software Company in Irvine, CA | The BrightByte',
   pageName: 'Custom Software Development in Irvine, CA',
   description:
-    'Custom software development in Irvine and Orange County: web and mobile apps, integrations, tools that replace spreadsheets and AI features, since 2018.',
+    'The BrightByte builds internal tools, web and mobile apps, integrations and AI features for companies in Irvine and Orange County. Since 2018.',
   keywords: [
     'custom software development Irvine',
     'custom software development Orange County',
@@ -35,8 +35,8 @@ export const customSoftwareMeta: ServiceMeta = {
 
 export const customSoftwareHero: ServiceHeroContent = {
   eyebrow: 'Custom software development, Irvine, CA',
-  h1: 'Custom software development company in Irvine and Orange County',
-  lead: 'The BrightByte is a custom software development company based in Irvine, CA, working for companies in Orange County and in other states. We design and build web and mobile applications, integrations and AI features for companies whose work no longer fits off-the-shelf tools. Our team has built software since 2018, and you see a working prototype about two weeks after the technical scope.',
+  h1: 'Custom software for Orange County companies',
+  lead: 'The BrightByte designs and builds web and mobile apps, integrations and AI features for companies whose work no longer fits off-the-shelf tools. We are based in Irvine and have built software since 2018. You see a working prototype about two weeks after the technical scope.',
   facts: [
     'Prototype about 2 weeks after the scope',
     'Based in Irvine',
