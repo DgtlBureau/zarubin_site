@@ -31,7 +31,7 @@ export const managedItMeta: ServiceMeta = {
   serviceName: 'Managed IT',
   title: `Managed IT Services Orange County, ${price}/User | The BrightByte`,
   pageName: 'Managed IT Services in Orange County, CA',
-  description: `Managed IT services and IT support for small and mid-sized businesses in Orange County: help desk, Microsoft 365 and security from ${price} per user per month.`,
+  description: `Managed IT services and IT support for small and mid-sized businesses in Orange County from ${price} per user per month, from The BrightByte in Irvine.`,
   keywords: [
     'managed IT services Orange County',
     'IT support Orange County',
@@ -48,7 +48,7 @@ export const managedItMeta: ServiceMeta = {
 export const managedItHero: ServiceHeroContent = {
   eyebrow: 'Managed IT services, Orange County, CA',
   h1: 'Managed IT services and IT support in Orange County, CA',
-  lead: 'The BrightByte takes over the day-to-day IT of your company for a fixed monthly fee: help desk, Microsoft 365 or Google Workspace, computers, network, security and backups. We are based in Irvine and work with small and mid-sized businesses across Orange County.',
+  lead: 'The BrightByte provides managed IT services and IT support to small and mid-sized businesses across Orange County from Irvine, where we are based. For a fixed monthly fee we run the help desk, administer Microsoft 365 or Google Workspace, set up and remove employee access, keep computers updated and monitor backups. We also set up office networks and security, and our own developers connect your business systems.',
   facts: [
     `From ${price} per user per month`,
     'Based in Irvine',
@@ -283,7 +283,7 @@ export const managedItDelivery = {
 };
 
 export const managedItTestimonials = {
-  title: 'What clients say about our team',
+  title: 'Reviews from our software clients',
   note: 'Both reviews come from software projects, where we built AI assistants for field service work.',
   ids: [1, 2],
 };
@@ -291,26 +291,36 @@ export const managedItTestimonials = {
 export const managedItFaq: ServiceFaq[] = [
   {
     question: 'Which cities do you serve?',
-    answer: `We serve ${cities} and the rest of ${COMPANY.county}. Most support is remote, so distance matters only for on-site visits.`,
+    answer: `The BrightByte serves ${cities} and the rest of ${COMPANY.county}. Most support is remote, so distance matters only for on-site visits.`,
   },
   {
     question: 'How much do managed IT services cost?',
-    answer: `Managed IT services start at ${price} per user per month. We name the exact monthly price after we review your setup and write it into the agreement.`,
+    answer: `Managed IT services from The BrightByte start at ${price} per user per month. Software licenses, hardware, projects and on-site visits are billed separately. We name the exact monthly price after we review your setup and write it into the agreement.`,
   },
   {
     question: 'What does the monthly price include?',
     answer:
-      'It includes the remote help desk, Microsoft 365 or Google Workspace administration, employee onboarding and offboarding, monitoring and updates of computers, backup monitoring and contact with your vendors. Licenses, hardware, projects, on-site visits and custom integrations are billed separately.',
+      'The monthly price from The BrightByte includes the remote help desk, Microsoft 365 or Google Workspace administration, employee onboarding and offboarding, monitoring and updates of computers, backup monitoring with test restores, and contact with your technology vendors. Software licenses, hardware, projects, on-site visits and custom integrations are billed separately. We also set up networks and handle security, and your quote lists which of that work the monthly price covers for your company.',
   },
   {
-    question: 'What are your support hours and response times?',
+    question: 'How fast do you respond, and do you offer 24/7 support?',
     answer:
-      'They are set in a service level agreement (SLA) that is part of your contract. We agree the hours and the response time for each priority with you before you sign.',
+      'The BrightByte agrees support hours and response times with you and writes them into a service level agreement (SLA) before you sign. Each priority of request has its own response time. Support around the clock is not included by default, so tell us on the first call which hours your company works.',
+  },
+  {
+    question: 'How do we switch to you from our current IT provider?',
+    answer:
+      'Switching to The BrightByte starts with a free 30-minute call and an audit of your accounts, devices, network, backups and security. After you accept the quote, we collect access and documentation from your current provider, set up monitoring and backups, and tell your staff how to reach support.',
+  },
+  {
+    question: 'Who owns our domain, accounts and passwords if we leave?',
+    answer:
+      "Your company owns them, and The BrightByte keeps them registered in your company's name. This covers the domain, the Microsoft 365 or Google Workspace account and the administrator access. If you stop working with us, all of them stay with you, and we hand over the documentation.",
   },
   {
     question: 'We already have an IT person. Do you offer co-managed IT?',
     answer:
-      'Yes. We can take routine support, or specific areas such as security, backups or integrations, and leave the rest with your administrator.',
+      'Yes, The BrightByte offers co-managed IT to Orange County companies that already have an IT person. We can take routine support or the specific areas you hand to us, such as security, backups or integrations. Your administrator keeps the rest.',
   },
   {
     question: 'Do you support both Microsoft 365 and Google Workspace?',

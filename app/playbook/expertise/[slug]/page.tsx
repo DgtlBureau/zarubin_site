@@ -4,6 +4,7 @@ import {
   hasFaqSection,
   validFaqItems,
 } from '@/src/components/ArticleFaq/ArticleFaq';
+import { JsonLd } from '@/src/components/Services/JsonLd';
 import { Featured } from '@/src/components/Featured/Featured';
 import { getArticleDates } from '@/src/lib/articleDates/articleDates.mjs';
 import { articleMarkdownOptions } from '@/src/components/shared/MarkdownImage/MarkdownImage';
@@ -20,6 +21,10 @@ import {
   SEO_TITLE_SIZE,
   SITE_NAME,
 } from '@/src/utils/alias';
+import {
+  generateBreadcrumbSchema,
+  playbookTrail,
+} from '@/src/utils/breadcrumbSchema';
 import { cleanMetaTitle } from '@/src/utils/cleanMetaTitle';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import { MenuItems } from '@/src/utils/enums';
@@ -103,8 +108,7 @@ export async function generateMetadata(props: {
 
   const cleanTitle = cleanMetaTitle(post.data.title);
   const slug = params.slug || '';
-  const { tag, image } = post.data;
-  const keywords = tag.split(',');
+  const { image } = post.data;
 
   const title = contentTrimming(cleanTitle, SEO_TITLE_SIZE);
   const description = contentTrimming(
@@ -124,7 +128,7 @@ export async function generateMetadata(props: {
       type: 'article',
       locale: 'en_US',
       siteName: SITE_NAME,
-      ...openGraphImage(image),
+      ...openGraphImage(image, cleanTitle),
       title,
       description,
       url: `${BASE_URL}/${MenuItems.PLAYBOOK.toLowerCase()}/expertise/${slug}`,
@@ -132,7 +136,6 @@ export async function generateMetadata(props: {
       publishedTime: published ?? undefined,
       authors: post.data.authorImage ? [post.data.authorImage] : null,
     },
-    keywords,
   };
 }
 
@@ -287,6 +290,14 @@ export default async function ExpertisePostPage(props: {
           dangerouslySetInnerHTML={{ __html: faqSchemaJson }}
         />
       )}
+      <JsonLd
+        schemas={[
+          generateBreadcrumbSchema([
+            ...playbookTrail('expertise'),
+            { name: title, item: articleUrl },
+          ]),
+        ]}
+      />
     </div>
   );
 }

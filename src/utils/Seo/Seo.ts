@@ -3,27 +3,25 @@ import {
   DEFAULT_SEO_ALTERNATES_TITLE,
   SITE_NAME,
 } from '@/src/utils/alias';
-import { openGraphImage } from '@/src/utils/openGraphParams';
+import { openGraphImage, ShareImage } from '@/src/utils/openGraphParams';
 import { Metadata } from 'next';
-import { pageMetadata } from '../pageMetadata';
 
 type IOgType = 'website' | 'article' | 'book' | 'profile';
 
 interface ISeo {
   title: string;
   description: string;
-  keywords?: string[];
   alternatesTitle?: string;
   ogType?: IOgType;
   ogSiteName?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  /** A prepared share image; `ogImage` and `ogImageAlt` win over it. */
+  shareImage?: ShareImage;
   canonicalPath?: string;
   rssPath?: string;
   ogUrlPath?: string;
 }
-
-const defaultKeywords = pageMetadata.main.keywords;
 
 export function Seo({
   title,
@@ -32,10 +30,10 @@ export function Seo({
   canonicalPath,
   rssPath,
   ogType = 'website',
-  keywords,
   ogSiteName,
   ogImage,
   ogImageAlt,
+  shareImage,
   ogUrlPath,
 }: ISeo): Metadata {
   return {
@@ -62,12 +60,13 @@ export function Seo({
       type: ogType,
       locale: 'en_US',
       siteName: ogSiteName || SITE_NAME,
-      ...openGraphImage(ogImage, ogImageAlt),
+      ...openGraphImage(
+        ogImage ?? shareImage?.url,
+        ogImageAlt ?? shareImage?.alt,
+      ),
       title,
       description,
       url: `${BASE_URL}/${ogUrlPath || ''}`,
     },
-
-    keywords: keywords || defaultKeywords,
   };
 }

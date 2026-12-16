@@ -115,7 +115,49 @@
   font-display: swap;
 }
 
+/* Fallback shown until Unbounded loads: Arial Bold (or its metric twins
+   Arimo and Liberation Sans) scaled to Unbounded's average glyph width, with
+   Unbounded's ascent and descent (995/245 per 1000 em), so the swap does not
+   reflow headings. size-adjust = Unbounded width / Arial Bold width measured
+   over sample text per weight; overrides = Unbounded metric / size-adjust. */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 125.4%;
+  ascent-override: 79.3%;
+  descent-override: 19.5%;
+  line-gap-override: 0%;
+}
 
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 126.7%;
+  ascent-override: 78.6%;
+  descent-override: 19.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 900;
+  font-style: normal;
+  size-adjust: 129.9%;
+  ascent-override: 76.6%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
 
 @layer components {
   body {

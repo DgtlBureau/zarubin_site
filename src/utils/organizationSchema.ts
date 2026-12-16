@@ -142,7 +142,7 @@ export function generateLocalBusinessSchema() {
             name: 'Managed IT Services',
             url: `${BASE_URL}/managed-it`,
             description:
-              'Fixed-fee IT support for small and mid-sized businesses in Irvine and Orange County: email, accounts, devices, network, security and backups.',
+              'IT support for small and mid-sized businesses in Irvine and Orange County. The fixed monthly fee covers the help desk, Microsoft 365 or Google Workspace, computer updates and backup monitoring.',
           },
         },
         {

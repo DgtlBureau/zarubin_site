@@ -64,44 +64,68 @@ type SectionData = {
   rows: RowData[];
 };
 
+// Rows for The BrightByte use only facts published on the service pages
+// (/custom-software-development, /managed-it). The other two columns describe
+// the usual way each option works; they are not measured figures.
 const comparisonData: SectionData[] = [
   {
-    title: 'Discovery & Strategy',
+    title: 'Start and first result',
     rows: [
       {
-        task: 'Requirement Analysis',
-        inhouse: { text: 'Deep domain knowledge', type: 'positive' },
-        brightbyte: { text: 'Full process audit in week one', type: 'positive' },
-        bigfour: { text: 'Comprehensive but prolonged', type: 'neutral' },
+        task: 'First step',
+        inhouse: { text: 'Hire the team before work starts', type: 'negative' },
+        brightbyte: {
+          text: 'Free 30-minute call, then a technical scope in about a week',
+          type: 'positive',
+        },
+        bigfour: {
+          text: 'A discovery phase under its own contract',
+          type: 'neutral',
+        },
       },
       {
-        task: 'Technical Architecture',
-        inhouse: { text: 'Limited by team expertise', type: 'neutral' },
-        brightbyte: { text: '50+ projects across fintech, sports, healthcare', type: 'positive' },
-        bigfour: { text: 'Enterprise-grade complexity', type: 'neutral' },
+        task: 'Working prototype',
+        inhouse: { text: 'After hiring and onboarding', type: 'neutral' },
+        brightbyte: {
+          text: 'About 2 weeks after the technical scope, on your real data',
+          type: 'positive',
+        },
+        bigfour: { text: 'After the discovery phase', type: 'neutral' },
       },
       {
-        task: 'Strategic Consulting',
-        inhouse: { text: 'Internal perspective only', type: 'neutral' },
-        brightbyte: { text: 'Patterns from 50+ production deployments', type: 'positive' },
-        bigfour: { text: 'Premium advisory services', type: 'positive' },
+        task: 'Experience',
+        inhouse: { text: 'Depends on the people you hire', type: 'neutral' },
+        brightbyte: {
+          text: 'Software since 2018 for field service, payments, biotech and sports',
+          type: 'positive',
+        },
+        bigfour: {
+          text: 'Large teams across many industries',
+          type: 'positive',
+        },
       },
     ],
   },
   {
-    title: 'Design Excellence',
+    title: 'Price and payment',
     rows: [
       {
-        task: 'UX Research & Design',
-        inhouse: { text: 'Resource-constrained', type: 'neutral' },
-        brightbyte: { text: 'UI ships with the prototype', type: 'positive' },
-        bigfour: { text: 'Process-heavy approach', type: 'neutral' },
+        task: 'How you pay',
+        inhouse: { text: 'Salaries and benefits every month', type: 'neutral' },
+        brightbyte: {
+          text: 'Fixed price for a defined scope, or a monthly retainer',
+          type: 'positive',
+        },
+        bigfour: { text: 'Rates of a large firm', type: 'neutral' },
       },
       {
-        task: 'Visual Identity',
-        inhouse: { text: 'Consistency challenges', type: 'neutral' },
-        brightbyte: { text: 'Design system included', type: 'neutral' },
-        bigfour: { text: 'Corporate standards', type: 'neutral' },
+        task: 'When you know the price',
+        inhouse: { text: 'When the hires are made', type: 'neutral' },
+        brightbyte: {
+          text: 'After the technical scope, before development starts',
+          type: 'positive',
+        },
+        bigfour: { text: 'In the proposal after discovery', type: 'neutral' },
       },
     ],
   },
@@ -109,179 +133,65 @@ const comparisonData: SectionData[] = [
     title: 'Engineering',
     rows: [
       {
-        task: 'Code Quality',
-        inhouse: { text: 'Varies by talent', type: 'neutral' },
-        brightbyte: { text: 'Code review on every PR', type: 'positive' },
-        bigfour: { text: 'Rigorous but slower', type: 'positive' },
+        task: 'Technologies',
+        inhouse: { text: 'What the team already knows', type: 'neutral' },
+        brightbyte: {
+          text: 'Python, FastAPI, React, Next.js, Flutter, Claude API',
+          type: 'positive',
+        },
+        bigfour: {
+          text: 'Their preferred enterprise platforms',
+          type: 'neutral',
+        },
       },
       {
-        task: 'Technology Stack',
-        inhouse: { text: 'Legacy constraints', type: 'negative' },
-        brightbyte: { text: 'Python, TypeScript, Next.js, FastAPI', type: 'positive' },
-        bigfour: { text: 'Enterprise ecosystems', type: 'neutral' },
+        task: 'Integrations',
+        inhouse: { text: 'Built by the same team', type: 'neutral' },
+        brightbyte: {
+          text: 'CRM, accounting, payments and ticketing connected through their APIs',
+          type: 'positive',
+        },
+        bigfour: { text: 'Often a separate workstream', type: 'neutral' },
       },
       {
-        task: 'System Integration',
-        inhouse: { text: 'Internal systems focus', type: 'neutral' },
-        brightbyte: { text: 'API-first integration', type: 'positive' },
-        bigfour: { text: 'Complex implementations', type: 'neutral' },
+        task: 'Unfinished project from another team',
+        inhouse: {
+          text: "The team has to learn someone else's code",
+          type: 'neutral',
+        },
+        brightbyte: {
+          text: 'We review the code, fix what blocks the release and continue',
+          type: 'positive',
+        },
+        bigfour: {
+          text: 'Usually starts with a new assessment',
+          type: 'neutral',
+        },
       },
     ],
   },
   {
-    title: 'Integrations & AI',
+    title: 'After launch',
     rows: [
       {
-        task: 'Ticketing, CRM and Payment Integrations',
-        inhouse: { text: 'Figured out after launch', type: 'negative' },
+        task: 'Support',
+        inhouse: { text: 'The team stays with you', type: 'positive' },
         brightbyte: {
-          text: 'Mapped in week one, built before the first release',
+          text: 'Code and documentation handed over, or a monthly retainer',
           type: 'positive',
         },
-        bigfour: { text: 'Thorough but 6-month process', type: 'neutral' },
+        bigfour: { text: 'A separate support contract', type: 'neutral' },
       },
       {
-        task: 'AI Model Selection',
-        inhouse: { text: 'Whatever the team knows', type: 'neutral' },
+        task: 'IT support for your office',
+        inhouse: { text: 'A separate hire or vendor', type: 'neutral' },
         brightbyte: {
-          text: 'Model selected per task, no vendor lock-in',
+          text: 'Managed IT services from the same company in Orange County',
           type: 'positive',
         },
-        bigfour: { text: 'Vendor-locked enterprise stack', type: 'negative' },
-      },
-      {
-        task: 'Match Day Load',
-        inhouse: { text: 'Rarely tested before the season', type: 'negative' },
-        brightbyte: {
-          text: 'Load-tested for the hour before kickoff',
-          type: 'positive',
-        },
-        bigfour: { text: 'Documented but generic', type: 'neutral' },
-      },
-      {
-        task: 'Data Encryption & Isolation',
-        inhouse: { text: 'Depends on team security skills', type: 'neutral' },
-        brightbyte: {
-          text: 'AES-256, tenant isolation, zero shared pipelines',
-          type: 'positive',
-        },
-        bigfour: { text: 'Enterprise-grade but 6-month setup', type: 'neutral' },
-      },
-      {
-        task: 'AI Hallucination Prevention',
-        inhouse: { text: 'Often discovered in production', type: 'negative' },
-        brightbyte: {
-          text: 'Structured validation, confidence scoring, human escalation',
-          type: 'positive',
-        },
-        bigfour: { text: 'Documented procedures', type: 'neutral' },
-      },
-      {
-        task: 'Fan Data and Payments',
-        inhouse: { text: 'Requires a separate security review', type: 'negative' },
-        brightbyte: {
-          text: 'GDPR and PCI DSS handled in the architecture',
-          type: 'positive',
-        },
-        bigfour: { text: 'Deep but expensive', type: 'positive' },
+        bigfour: { text: 'Usually a separate vendor', type: 'neutral' },
       },
     ],
-  },
-  {
-    title: 'Quality Assurance',
-    rows: [
-      {
-        task: 'Testing Coverage',
-        inhouse: { text: 'Often deprioritized', type: 'negative' },
-        brightbyte: { text: 'Automated + manual QA', type: 'positive' },
-        bigfour: { text: 'Extensive protocols', type: 'positive' },
-      },
-      {
-        task: 'CI/CD & Automation',
-        inhouse: { text: 'Setup overhead', type: 'neutral' },
-        brightbyte: { text: 'Built-in from day one', type: 'positive' },
-        bigfour: { text: 'Enterprise pipelines', type: 'positive' },
-      },
-    ],
-  },
-  {
-    title: 'Delivery & Support',
-    rows: [
-      {
-        task: 'Time to Market',
-        inhouse: { text: 'Hiring bottlenecks', type: 'negative' },
-        brightbyte: { text: '2 weeks to working prototype', type: 'positive' },
-        bigfour: { text: 'Methodical rollout', type: 'neutral' },
-      },
-      {
-        task: 'Ongoing Partnership',
-        inhouse: { text: 'Always available', type: 'positive' },
-        brightbyte: { text: 'Same engineer from prototype to production', type: 'positive' },
-        bigfour: { text: 'Retainer-based', type: 'neutral' },
-      },
-      {
-        task: 'Scalability',
-        inhouse: { text: 'Recruitment dependent', type: 'negative' },
-        brightbyte: { text: 'Scale from 1 to 5 engineers per sprint', type: 'neutral' },
-        bigfour: { text: 'Resource availability', type: 'neutral' },
-      },
-    ],
-  },
-  {
-    title: 'Project Governance',
-    rows: [
-      {
-        task: 'Agile Execution',
-        inhouse: { text: 'Culture dependent', type: 'neutral' },
-        brightbyte: { text: '2-week sprint cycles', type: 'positive' },
-        bigfour: { text: 'Structured frameworks', type: 'neutral' },
-      },
-      {
-        task: 'Transparency',
-        inhouse: { text: 'Full visibility', type: 'positive' },
-        brightbyte: { text: 'Weekly demo, shared repo access', type: 'positive' },
-        bigfour: { text: 'Formal reporting', type: 'neutral' },
-      },
-      {
-        task: 'Risk Management',
-        inhouse: { text: 'Single point of failure', type: 'negative' },
-        brightbyte: { text: 'Fixed scope, weekly risk review', type: 'positive' },
-        bigfour: { text: 'Comprehensive coverage', type: 'positive' },
-      },
-    ],
-  },
-];
-
-const summaryData: RowData[] = [
-  {
-    task: 'Overall Excellence',
-    inhouse: { text: 'Team dependent', type: 'neutral' },
-    brightbyte: { text: 'Senior engineers, small team', type: 'neutral' },
-    bigfour: { text: 'Premium tier', type: 'positive' },
-  },
-  {
-    task: 'Speed to Value',
-    inhouse: { text: 'Slow ramp-up', type: 'negative' },
-    brightbyte: { text: 'Working prototype in 2 weeks', type: 'positive' },
-    bigfour: { text: 'Extended timelines', type: 'negative' },
-  },
-  {
-    task: 'Monthly Investment',
-    inhouse: { text: '$15-25k+ (salaries)', type: 'negative' },
-    brightbyte: { text: '$8-15k (flexible)', type: 'positive' },
-    bigfour: { text: '$50-100k+', type: 'negative' },
-  },
-  {
-    task: 'ROI Timeline',
-    inhouse: { text: '12-18 months', type: 'negative' },
-    brightbyte: { text: '3-6 months', type: 'positive' },
-    bigfour: { text: '18-24 months', type: 'negative' },
-  },
-  {
-    task: 'Strategic Value',
-    inhouse: { text: 'Operational focus', type: 'neutral' },
-    brightbyte: { text: 'Sports experience since 2018, prototype in 2 weeks', type: 'positive' },
-    bigfour: { text: 'Transformation expertise', type: 'positive' },
   },
 ];
 
@@ -307,28 +217,19 @@ const TableHeader = () => (
       </th>
       <th className='w-[25%] bg-main-blue/10 px-4 pb-5 pt-3 text-center tablet:px-5'>
         <div className='flex flex-col items-center gap-2'>
-          <span className='whitespace-nowrap rounded-full bg-main-blue px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-white tablet:text-[11px]'>
-            Best Value
-          </span>
           <span className='font-inter text-[14px] font-bold leading-[1.2] text-main-blue tablet:text-[16px] desktop:text-[18px]'>
             The BrightByte
           </span>
         </div>
       </th>
       <th className='w-[25%] px-4 py-5 text-left font-inter text-[14px] font-semibold leading-[1.2] text-white/60 tablet:px-5 tablet:text-[16px] desktop:text-[18px]'>
-        Big 4 Consultancy
+        Large Consultancy
       </th>
     </tr>
   </thead>
 );
 
-const TableRow = ({
-  row,
-  isEven,
-}: {
-  row: RowData;
-  isEven: boolean;
-}) => (
+const TableRow = ({ row, isEven }: { row: RowData; isEven: boolean }) => (
   <tr className={isEven ? 'bg-white/[0.03]' : ''}>
     <td className='w-[25%] px-4 py-4 font-inter text-[12px] font-semibold leading-[1.3] text-white tablet:px-5 tablet:text-[14px] desktop:text-[16px]'>
       {row.task}
@@ -363,67 +264,36 @@ const TableRow = ({
 const SectionTable = ({ section }: { section: SectionData }) => (
   <div className='mb-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm'>
     <div className='border-b border-white/10 bg-white/[0.03] px-4 py-4 tablet:px-5'>
-      <h3 className='font-unbound text-[16px] font-bold text-white tablet:text-[18px] desktop:text-[20px]'>
+      <h2 className='font-unbound text-[16px] font-bold text-white tablet:text-[18px] desktop:text-[20px]'>
         {section.title}
-      </h3>
+      </h2>
     </div>
-    <div className='overflow-x-auto'>
-      <table className='w-full min-w-[700px]'>
-        <tbody>
-          {section.rows.map((row, idx) => (
-            <TableRow key={row.task} row={row} isEven={idx % 2 === 1} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className='w-full'>
+      <tbody>
+        {section.rows.map((row, idx) => (
+          <TableRow key={row.task} row={row} isEven={idx % 2 === 1} />
+        ))}
+      </tbody>
+    </table>
   </div>
 );
 
 export default function Table() {
   return (
-    <div className='py-8'>
-      {/* Main Header */}
-      <div className='mb-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]'>
-        <div className='overflow-x-auto'>
-          <table className='w-full min-w-[700px]'>
+    // One scroll area, so the header and the rows move together on a phone
+    <div className='w-full overflow-x-auto py-8'>
+      <div className='min-w-[700px]'>
+        {/* Main Header */}
+        <div className='mb-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]'>
+          <table className='w-full'>
             <TableHeader />
           </table>
         </div>
-      </div>
 
-      {/* Comparison Sections */}
-      {comparisonData.map((section) => (
-        <SectionTable key={section.title} section={section} />
-      ))}
-
-      {/* Summary Section */}
-      <div className='mt-10 overflow-hidden rounded-2xl border-2 border-main-blue/30 bg-gradient-to-b from-main-blue/10 to-transparent'>
-        <div className='border-b border-main-blue/20 bg-main-blue/10 px-4 py-4 tablet:px-5'>
-          <h3 className='font-unbound text-[18px] font-bold text-white tablet:text-[20px] desktop:text-[24px]'>
-            The Bottom Line
-          </h3>
-        </div>
-        <div className='overflow-x-auto'>
-          <table className='w-full min-w-[700px]'>
-            <tbody>
-              {summaryData.map((row, idx) => (
-                <TableRow key={row.task} row={row} isEven={idx % 2 === 1} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Client's Choice Badge */}
-        <div className='border-t border-main-blue/20 bg-main-blue/5 py-6'>
-          <div className='flex flex-col items-center gap-2'>
-            <span className='rounded-full bg-main-blue px-6 py-2 font-inter text-[16px] font-bold text-white tablet:text-[18px] desktop:text-[20px]'>
-              Client&apos;s Choice
-            </span>
-            <span className='font-inter text-[14px] text-white/60'>
-              Enterprise quality. Startup agility. Smart investment.
-            </span>
-          </div>
-        </div>
+        {/* Comparison Sections */}
+        {comparisonData.map((section) => (
+          <SectionTable key={section.title} section={section} />
+        ))}
       </div>
     </div>
   );

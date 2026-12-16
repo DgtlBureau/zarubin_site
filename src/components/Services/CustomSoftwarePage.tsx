@@ -1,6 +1,7 @@
 import {
   customSoftwareCases,
   customSoftwareFaq,
+  customSoftwareFocus,
   customSoftwareForm,
   customSoftwareHero,
   customSoftwareIndustries,
@@ -18,6 +19,7 @@ import {
   LocalContacts,
   ServiceBlock,
   ServiceHero,
+  Split,
   Steps,
   TEXT,
   TEXT_LINK,
@@ -34,10 +36,24 @@ export const CustomSoftwarePage = () => (
       <CardGrid cards={customSoftwareTasks} />
     </ServiceBlock>
 
+    {customSoftwareFocus.map((focus) => (
+      <ServiceBlock
+        key={focus.id}
+        id={focus.id}
+        title={focus.title}
+        tinted={focus.tinted}
+      >
+        <Split content={focus}>
+          <Link href={focus.caseLink.href} className={`mt-[8px] ${TEXT_LINK}`}>
+            {focus.caseLink.label} &rarr;
+          </Link>
+        </Split>
+      </ServiceBlock>
+    ))}
+
     <ServiceBlock
       title='How we work and how long it takes'
       intro='You see a working prototype before you commit to the full project.'
-      tinted
     >
       <Steps steps={customSoftwareProcess} />
     </ServiceBlock>
@@ -45,6 +61,7 @@ export const CustomSoftwarePage = () => (
     <ServiceBlock
       title={customSoftwareCases.title}
       intro={customSoftwareCases.text}
+      tinted
     >
       <SoftwareCases />
       <Link href='/cases' className={`mt-[24px] inline-block ${TEXT_LINK}`}>
@@ -52,8 +69,8 @@ export const CustomSoftwarePage = () => (
       </Link>
     </ServiceBlock>
 
-    <ServiceBlock title={customSoftwareIndustries.title} tinted>
-      <CardGrid onTint columns={4} cards={customSoftwareIndustries.cards} />
+    <ServiceBlock title={customSoftwareIndustries.title}>
+      <CardGrid columns={4} cards={customSoftwareIndustries.cards} />
       <h3 className='mt-[32px] font-inter text-[13px] font-semibold uppercase tracking-[0.1em] text-text-dark/60'>
         {customSoftwareIndustries.stackTitle}
       </h3>
@@ -61,7 +78,7 @@ export const CustomSoftwarePage = () => (
         {customSoftwareIndustries.stack.map((item) => (
           <li
             key={item}
-            className='rounded-full border border-text-dark/15 bg-white px-[16px] py-[7px] font-inter text-[15px] text-text-dark'
+            className='rounded-full border border-text-dark/15 bg-card-bg px-[16px] py-[7px] font-inter text-[15px] text-text-dark'
           >
             {item}
           </li>
@@ -69,16 +86,16 @@ export const CustomSoftwarePage = () => (
       </ul>
     </ServiceBlock>
 
-    <ServiceBlock title={customSoftwarePayment.title}>
-      <CardGrid columns={2} cards={customSoftwarePayment.models} />
+    <ServiceBlock title={customSoftwarePayment.title} tinted>
+      <CardGrid onTint columns={2} cards={customSoftwarePayment.models} />
       <p className={`mt-[24px] ${TEXT}`}>{customSoftwarePayment.note}</p>
     </ServiceBlock>
 
-    <ServiceBlock title={customSoftwareTestimonials.title} tinted>
+    <ServiceBlock title={customSoftwareTestimonials.title}>
       <Testimonials ids={customSoftwareTestimonials.ids} />
     </ServiceBlock>
 
-    <ServiceBlock title={customSoftwareLocal.title}>
+    <ServiceBlock title={customSoftwareLocal.title} tinted>
       <p className={`max-w-[820px] ${TEXT}`}>{customSoftwareLocal.text}</p>
       <Link
         href={customSoftwareLocal.link.href}
@@ -88,7 +105,7 @@ export const CustomSoftwarePage = () => (
       </Link>
     </ServiceBlock>
 
-    <ServiceBlock title='Questions and answers' tinted>
+    <ServiceBlock title='Questions and answers'>
       <Faq items={customSoftwareFaq} />
       <div className='mt-[28px]'>
         <LocalContacts />

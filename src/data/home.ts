@@ -33,12 +33,12 @@ export interface HomeServiceCard {
 export const homeHero = {
   eyebrow: 'IT and software company in Irvine, CA',
   h1: 'IT support and custom software for Orange County businesses',
-  lead: 'The BrightByte runs day-to-day IT for small and mid-sized companies and builds software for work that standard tools do not cover. You can hire us for one service or for both.',
+  lead: 'The BrightByte is an IT and software company based in Irvine, CA. We provide managed IT services and IT support to small and mid-sized businesses in Orange County and build custom software for work that standard tools do not cover. You can hire us for one service or for both.',
   cards: [
     {
       service: managedItMeta.slug,
       title: 'Managed IT services',
-      text: 'We take over the help desk, Microsoft 365 or Google Workspace, computers, network, security and backups for a monthly fee.',
+      text: 'For a fixed monthly fee we run the help desk and Microsoft 365 or Google Workspace, keep computers updated and monitor backups. We also set up office networks and security.',
       fact: `From ${MANAGED_IT_PRICE} per user per month`,
       cta: 'Get an IT quote',
       link: { href: `/${managedItMeta.slug}`, label: 'What is included' },
@@ -67,7 +67,7 @@ export const homeOneCompany = {
 export const homeManagedIt = {
   title: 'What our IT support covers',
   intro:
-    'One monthly contract covers the systems an office depends on every day.',
+    'We take care of the systems an office depends on every day. The managed IT page lists what the monthly fee includes and what is billed separately.',
   cards: [
     {
       title: 'Help desk for your staff',
@@ -163,7 +163,7 @@ export const homeIndustries = {
       href: '/cases/jedipay',
       name: 'Fintech and payments',
       teaser:
-        'A payment gateway with virtual cards and fraud detection, built under PCI DSS.',
+        'A payment gateway with virtual cards and fraud detection, designed for PCI DSS requirements.',
     },
     {
       href: '/revanta',
@@ -175,7 +175,7 @@ export const homeIndustries = {
 };
 
 export const homeTestimonials = {
-  title: 'What clients say about our team',
+  title: 'Reviews from our software clients',
   note: 'These reviews come from software projects.',
   ids: [1, 2, 4],
 };

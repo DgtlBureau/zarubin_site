@@ -6,14 +6,15 @@ import {
   customSoftwareTasks,
 } from '@/src/data/services/customSoftware';
 import { generateLocalBusinessSchema } from '@/src/utils/organizationSchema';
+import { SHARE_IMAGES } from '@/src/utils/openGraphParams';
 import { Seo } from '@/src/utils/Seo/Seo';
 import { generateServicePageSchemas } from '@/src/utils/serviceSchema';
 
 export async function generateMetadata() {
   return Seo({
+    shareImage: SHARE_IMAGES.customSoftware,
     title: customSoftwareMeta.title,
     description: customSoftwareMeta.description,
-    keywords: customSoftwareMeta.keywords,
     canonicalPath: customSoftwareMeta.slug,
     ogUrlPath: customSoftwareMeta.slug,
   });

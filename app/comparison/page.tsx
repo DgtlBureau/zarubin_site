@@ -17,13 +17,11 @@ const description = contentTrimming(
   pageMetadata.comparison.description,
   SEO_DESCRIPTION_SIZE,
 );
-const keywords = pageMetadata.comparison.keywords;
 
 export async function generateMetadata() {
   return Seo({
     title,
     description,
-    keywords,
     ogUrlPath: 'comparison',
     canonicalPath: 'comparison',
   });
@@ -53,7 +51,7 @@ export default async function ComparisonPage() {
           />
         </div>
       </Section>
-      <Container>
+      <Container className='w-full min-w-0 max-w-[100vw]'>
         <Table />
       </Container>
       <Section

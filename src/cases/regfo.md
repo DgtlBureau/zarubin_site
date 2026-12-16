@@ -1,5 +1,6 @@
 ---
 title: 'AI Regulatory Workspace for Biotech'
+seoTitle: 'AI Regulatory Workspace for Biotech | The BrightByte'
 name: 'Regfo'
 description: 'Regulatory intelligence platform that reads FDA, ICH, and CFTC guidelines, scores preclinical study packages against compliance requirements, and tells you exactly where the gaps are.'
 industries: ['Compliant AI', 'RAG Systems', 'FDA Compliance', 'Pharma AI']

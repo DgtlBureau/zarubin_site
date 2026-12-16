@@ -1,22 +1,26 @@
 import { Hero } from '@/src/components/BusinessObjectives/SingleCasePage/Hero/Hero';
 import { ContactForm } from '@/src/components/Main/ContactForm/ContactForm';
-import { Insights } from '@/src/components/Main/Insights/Insights';
+import { InsightsClient } from '@/src/components/Main/Insights/InsightsClient';
+import { JsonLd } from '@/src/components/Services/JsonLd';
 import { Container } from '@/src/components/shared/Container/Container';
 import { ScrollAnimationWrapper } from '@/src/components/shared/ScrollAminationWrapper/ScrollAnimationWrapper';
 import { Section } from '@/src/components/shared/Section/Section';
+import { BASE_URL, SEO_DESCRIPTION_SIZE, SITE_NAME } from '@/src/utils/alias';
 import {
-  BASE_URL,
-  SEO_DESCRIPTION_SIZE,
-  SEO_TITLE_SIZE,
-  SITE_NAME,
-} from '@/src/utils/alias';
+  CaseSeoData,
+  caseSeoTitle,
+  casePath,
+  caseShareImage,
+  generateCaseSchemas,
+  relatedArticlesForCase,
+} from '@/src/utils/caseSeo';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import {
   InstrumentIcons,
   InstrumentKey,
 } from '@/src/utils/DataLayers/InstrumentsIcon';
 import { visibleCaseSections } from '@/src/lib/caseSections/caseSections.mjs';
-import { MenuItems } from '@/src/utils/enums';
+import { getAllArticles } from '@/src/utils/getAllArticles';
 import { getCaseMetadata } from '@/src/utils/getCaseMetadata';
 import { openGraphImage } from '@/src/utils/openGraphParams';
 import fs from 'fs';
@@ -56,27 +60,29 @@ export async function generateMetadata(props: {
       description: 'This page does not exist',
     };
   }
-  const title = contentTrimming(post.data.title, SEO_TITLE_SIZE);
+  const data = post.data as CaseSeoData;
+  const title = caseSeoTitle(data);
   const description = contentTrimming(
     post.data.description,
     SEO_DESCRIPTION_SIZE,
   );
-  const slug = params.slug;
+  const url = `${BASE_URL}${casePath(params.slug)}`;
+  const shareImage = caseShareImage(data);
 
   return {
     title,
     description,
     alternates: {
-      canonical: `${BASE_URL}/${MenuItems.CASES.toLowerCase()}/${slug}`,
+      canonical: url,
     },
     openGraph: {
       type: 'website',
       locale: 'en_US',
       siteName: SITE_NAME,
-      ...openGraphImage(),
+      ...openGraphImage(shareImage.url, shareImage.alt),
       title,
       description,
-      url: `${BASE_URL}/${MenuItems.CASES.toLowerCase()}/${slug}`,
+      url,
     },
   };
 }
@@ -94,6 +100,7 @@ export default async function CasePage(props: {
   const {
     industries,
     title,
+    name,
     tag,
     images,
     instruments,
@@ -105,7 +112,7 @@ export default async function CasePage(props: {
 
   const Instruments = ({ instruments }: { instruments: InstrumentKey[] }) => {
     return (
-      <div className='flex gap-6'>
+      <div className='flex flex-wrap gap-6'>
         {instruments.map((item) => {
           const iconData = InstrumentIcons[item];
 
@@ -153,36 +160,17 @@ export default async function CasePage(props: {
 
   // Images are shown in the right column, so they are cut from the text.
   const sections = visibleCaseSections(allPosts, description).map((section) =>
-    section.markdown.replace(regexImage, '').replace(/(^[ \t]*\n)/gm, ''),
+    section.markdown.replace(regexImage, ''),
   );
 
-  const caseStudySchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description: description,
-    url: `${BASE_URL}/${MenuItems.CASES.toLowerCase()}/${slug}`,
-    author: {
-      '@type': 'Organization',
-      name: 'The BrightByte',
-      url: BASE_URL,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'The BrightByte',
-      url: BASE_URL,
-    },
-    keywords: industries?.join(', ') || '',
-  };
+  const relatedArticles = relatedArticlesForCase(
+    post.data as CaseSeoData,
+    getAllArticles(),
+  );
 
   return (
     <>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(caseStudySchema),
-        }}
-      />
+      <JsonLd schemas={generateCaseSchemas(slug, post.data as CaseSeoData)} />
       <Section id='hero' className='relative py-0 tablet:py-0 desktop:pb-0'>
         <Container className='flex flex-col gap-[12px]'>
           <Hero
@@ -235,7 +223,11 @@ export default async function CasePage(props: {
                   quality={80}
                   // Full container width; right column of two from desktop
                   sizes='(min-width: 1440px) 48vw, (min-width: 1200px) 97vw, (min-width: 768px) 728px, 100vw'
-                  alt={`${slug} project image`}
+                  alt={
+                    images.length > 1
+                      ? `${name}: ${title}, image ${idx + 1} of ${images.length}`
+                      : `${name}: ${title}`
+                  }
                   className='h-[auto] w-full'
                 />
               ))}
@@ -243,11 +235,13 @@ export default async function CasePage(props: {
           </div>
         </Container>
       </Section>
-      <Section id='insights' className='py-0 tablet:py-0 desktop:py-0'>
-        <ScrollAnimationWrapper>
-          <Insights />
-        </ScrollAnimationWrapper>
-      </Section>{' '}
+      {relatedArticles.length > 0 && (
+        <Section id='insights' className='py-0 tablet:py-0 desktop:py-0'>
+          <ScrollAnimationWrapper>
+            <InsightsClient posts={relatedArticles} title='Related articles' />
+          </ScrollAnimationWrapper>
+        </Section>
+      )}
       <Section
         id='contacts'
         light

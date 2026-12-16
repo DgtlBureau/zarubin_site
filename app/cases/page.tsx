@@ -4,13 +4,26 @@ import { ContactForm } from '@/src/components/Main/ContactForm/ContactForm';
 import { Container } from '@/src/components/shared/Container/Container';
 import { ScrollAnimationWrapper } from '@/src/components/shared/ScrollAminationWrapper/ScrollAnimationWrapper';
 import { Section } from '@/src/components/shared/Section/Section';
-import { SEO_DESCRIPTION_SIZE } from '@/src/utils/alias';
+import { JsonLd } from '@/src/components/Services/JsonLd';
+import { parseArticleDate } from '@/src/lib/articleDates/articleDates.mjs';
+import { BASE_URL, SEO_DESCRIPTION_SIZE } from '@/src/utils/alias';
+import {
+  generateBreadcrumbSchema,
+  HOME_CRUMB,
+} from '@/src/utils/breadcrumbSchema';
+import {
+  CASES_PATH,
+  casePath,
+  caseShareImage,
+  orderCases,
+} from '@/src/utils/caseSeo';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import { MenuItems } from '@/src/utils/enums';
+import { generateCollectionPageSchema } from '@/src/utils/faqSchema';
 import { getCaseMetadata } from '@/src/utils/getCaseMetadata';
 import { pageMetadata } from '@/src/utils/pageMetadata';
+import { SHARE_IMAGES } from '@/src/utils/openGraphParams';
 import { Seo } from '@/src/utils/Seo/Seo';
-import { DateTime } from 'luxon';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
@@ -18,43 +31,54 @@ const DynamicInsights = dynamic(() =>
   import('@/src/components/Main/Insights/Insights').then((mod) => mod.Insights),
 );
 
+const CASES_H1 = 'Custom software we have built';
 const title = pageMetadata.solutions.title;
 const description = contentTrimming(
   pageMetadata.solutions.description,
   SEO_DESCRIPTION_SIZE,
 );
-const keywords = pageMetadata.solutions.keywords;
 
 export async function generateMetadata() {
   return Seo({
     title,
     description,
-    keywords,
+    shareImage: SHARE_IMAGES.customSoftware,
     ogUrlPath: MenuItems.CASES.toLowerCase(),
   });
 }
 
 export default async function BusinessObjectivesPage() {
-  const casesMetadata = getCaseMetadata('src/cases');
-  const sortedCases = casesMetadata.sort((a, b) => {
-    if (!a.date && !b.date) return 0;
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-
-    const dateA = DateTime.fromFormat(a.date, 'dd-MM-yyyy');
-    const dateB = DateTime.fromFormat(b.date, 'dd-MM-yyyy');
-
-    if (!dateA.isValid && !dateB.isValid) return 0;
-    if (!dateA.isValid) return 1;
-    if (!dateB.isValid) return -1;
-
-    return dateB.toMillis() - dateA.toMillis();
+  const sortedCases = orderCases(getCaseMetadata('src/cases'));
+  const collectionSchema = generateCollectionPageSchema({
+    name: CASES_H1,
+    description,
+    url: `${BASE_URL}${CASES_PATH}`,
+    items: sortedCases.map((item) => ({
+      title: item.title,
+      description: item.description,
+      url: `${BASE_URL}${casePath(item.slug)}`,
+      datePublished: parseArticleDate(item.date) ?? undefined,
+      image: caseShareImage(item).url,
+    })),
   });
+
   return (
     <>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: collectionSchema }}
+      />
+      <JsonLd
+        schemas={[
+          generateBreadcrumbSchema([
+            HOME_CRUMB,
+            { name: MenuItems.CASES, item: CASES_PATH },
+          ]),
+        ]}
+      />
       <Section id='hero' className='relative py-0 tablet:py-0 desktop:pb-0'>
         <Container>
-          <Hero />
+          <Hero title={CASES_H1} />
         </Container>
       </Section>
       <Section className='!pt-0'>

@@ -78,7 +78,7 @@ const config: Config = {
         inter: ['var(--font-inter)', 'Inter', 'sans-serif'],
         manrope: ['Manrope', 'sans-serif'],
         bebas: ['Bebas Neue', 'sans-serif'],
-        unbound: ['Unbounded', 'sans-serif'],
+        unbound: ['Unbounded', 'Unbounded Fallback', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

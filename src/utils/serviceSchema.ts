@@ -1,6 +1,7 @@
 import { COMPANY } from '../data/company';
 import { ServiceFaq } from '../data/services/types';
 import { BASE_URL } from './alias';
+import { generateBreadcrumbSchema, HOME_CRUMB } from './breadcrumbSchema';
 
 // The state is part of the name: "Orange" alone reads as the county
 const cityArea = (name: string) => ({
@@ -112,8 +113,8 @@ export function generateServicePageSchemas({
     },
   };
 
-  const trail = [
-    { name: 'Home', item: BASE_URL },
+  const breadcrumbs = generateBreadcrumbSchema([
+    HOME_CRUMB,
     ...(parent
       ? [
           {
@@ -123,16 +124,7 @@ export function generateServicePageSchemas({
         ]
       : []),
     { name: meta.crumb ?? meta.pageName, item: url },
-  ];
-  const breadcrumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: trail.map((crumb, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      ...crumb,
-    })),
-  };
+  ]);
 
   return [service, breadcrumbs, generateFaqSchema(faq)];
 }

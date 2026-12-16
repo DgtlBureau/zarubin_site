@@ -13,6 +13,7 @@ import {
 } from '@/src/data/services/managedItLocal';
 import { MANAGED_IT_LOCAL_SLUGS } from '@/src/data/services/managedItLocalSlugs';
 import { generateLocalBusinessSchema } from '@/src/utils/organizationSchema';
+import { SHARE_IMAGES } from '@/src/utils/openGraphParams';
 import { Seo } from '@/src/utils/Seo/Seo';
 import { generateServicePageSchemas } from '@/src/utils/serviceSchema';
 import { notFound } from 'next/navigation';
@@ -47,9 +48,9 @@ export async function generateMetadata({ params }: Props) {
 
   const path = localPagePath(page.slug).slice(1);
   return Seo({
+    shareImage: SHARE_IMAGES.managedIt,
     title: page.title,
     description: page.description,
-    keywords: page.keywords,
     canonicalPath: path,
     ogUrlPath: path,
   });

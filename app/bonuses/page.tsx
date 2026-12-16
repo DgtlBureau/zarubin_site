@@ -10,13 +10,11 @@ const description = contentTrimming(
   pageMetadata.bonuse.description,
   SEO_DESCRIPTION_SIZE,
 );
-const keywords = pageMetadata.bonuse.keywords;
 
 export async function generateMetadata() {
   return Seo({
     title,
     description,
-    ...(!keywords.length ? {} : { keywords }),
     ogUrlPath: 'bonuses',
   });
 }

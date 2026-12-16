@@ -10,7 +10,6 @@ const description = contentTrimming(
   pageMetadata.privacyPolicy.description,
   155,
 );
-const keywords = pageMetadata.privacyPolicy.keywords;
 
 export const metadata: Metadata = {
   title,
@@ -26,12 +25,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'The BrightByte',
-    ...openGraphImage,
+    ...openGraphImage(),
     title,
     description,
     url: `${BASE_URL}/policy`,
   },
-  keywords,
 };
 
 export default function PrivacyPage() {

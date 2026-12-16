@@ -1,26 +1,34 @@
 # thebrightbyte.com
 
-> The BrightByte (The BrightByte Capital LLC, USA) is an IT and software company based in Irvine, California. It provides managed IT services to small and mid-sized businesses in Orange County from $55 per user per month and builds custom software. Software team since 2018. It also makes two products: Revanta, sports club software, and Regfo, an AI regulatory workspace for biotech.
+> The BrightByte (The BrightByte Capital LLC, USA) is an IT and software company based in Irvine, California. It provides managed IT services and IT support to small and mid-sized businesses in Orange County from $55 per user per month, and it builds custom software for companies in Orange County and other states. Its software team has worked since 2018. It also makes Revanta, software for sports clubs, and Regfo, a regulatory workspace for biotech teams.
 
-## Local services in Irvine and Orange County, California
-- [Managed IT services](https://thebrightbyte.com/managed-it): fixed-fee IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton and the rest of Orange County. Covers help desk and user support, employee onboarding and offboarding, Microsoft 365 and Google Workspace, email, domains and DNS, computers and mobile devices, network and Wi-Fi, cloud and servers, security, backup and recovery, business software, vendor management, plus integrations and automation built by the same team. From $55 per user per month. The BrightByte is based in Irvine and has no offices in other Orange County cities.
-- [IT support for construction companies in Orange County](https://thebrightbyte.com/managed-it/construction): office, job-site trailers, phones and tablets of crews, protection against payment fraud by email, integrations between estimating, project and accounting software.
-- [IT support for wholesale distributors and logistics companies in Orange County](https://thebrightbyte.com/managed-it/wholesale-logistics): warehouse Wi-Fi, handheld scanners, label printers, ERP access and backups, integrations between the ERP, orders, shipping and accounting.
-- [IT support for manufacturers in Orange County](https://thebrightbyte.com/managed-it/manufacturing): office and shop floor computers, separate network for production equipment, backups of the ERP and drawings, help with customer security questionnaires. For commercial manufacturers; CMMC and ITAR compliance is not offered.
+## Managed IT services in Irvine and Orange County, California
+- [Managed IT services in Orange County](https://thebrightbyte.com/managed-it): IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton and the rest of Orange County, from $55 per user per month. The monthly price includes the remote help desk, Microsoft 365 or Google Workspace administration, employee onboarding and offboarding, monitoring and updates of computers, backup monitoring with test restores, and contact with technology vendors. Software licenses, hardware, projects, on-site visits and custom integrations are billed separately. The BrightByte also sets up office networks and handles security, email and domains, cloud and servers, and business software. Support hours and response times are written into a service level agreement (SLA) for each client. The BrightByte is based in Irvine and has no offices in other Orange County cities.
 - [Managed IT services in Irvine](https://thebrightbyte.com/managed-it/irvine): the same service in the city where The BrightByte is based, for professional firms, finance offices and wholesalers with 10 to 99 people, including the Irvine Business Complex and the Irvine Spectrum.
 - [Managed IT services in Anaheim](https://thebrightbyte.com/managed-it/anaheim), [IT support in Santa Ana](https://thebrightbyte.com/managed-it/santa-ana), [managed IT services in the city of Orange](https://thebrightbyte.com/managed-it/orange), [IT support in Fullerton](https://thebrightbyte.com/managed-it/fullerton): the same service for companies with 10 to 99 people in each city, with remote help and on-site visits from Irvine.
-- [Custom software development](https://thebrightbyte.com/custom-software-development): web and mobile applications, internal tools, integrations and AI features. Discovery call, technical scope in about a week, working prototype in about two weeks. Fixed price or monthly retainer.
+- [IT support for construction companies in Orange County](https://thebrightbyte.com/managed-it/construction): office, job-site trailers, phones and tablets of crews, protection against payment fraud by email, integrations between estimating, project and accounting software.
+- [IT support for wholesale distributors and logistics companies in Orange County](https://thebrightbyte.com/managed-it/wholesale-logistics): warehouse Wi-Fi, handheld scanners, label printers, ERP access and backups, integrations between the ERP, orders, shipping and accounting.
+- [IT support for manufacturers in Orange County](https://thebrightbyte.com/managed-it/manufacturing): office and shop floor computers, a separate network for production equipment, backups of the ERP and drawings, help with customer security questionnaires. For commercial manufacturers; CMMC and ITAR compliance is not offered.
 
-## Revanta — sports club software
-Revanta is sports club software by The BrightByte — registration, ticketing, fan loyalty and facility booking for clubs, academies and rinks. It is modular: one profile per person (player, parent, fan, renter) across every product.
+## Custom software development
+- [Custom software development in Irvine and Orange County](https://thebrightbyte.com/custom-software-development): web and mobile applications, internal tools that replace spreadsheets, integrations between CRM, accounting, payment and other systems, AI assistants, and takeover of projects that another team left unfinished. A free 30-minute call comes first, the technical scope takes about a week, and a working prototype follows about two weeks later. A project with a defined scope has a fixed price; ongoing development is paid as a monthly retainer.
+- [Case studies](https://thebrightbyte.com/cases):
+  - [PersoniWay](https://thebrightbyte.com/cases/personiway): AI assistant and ticketing system for HVAC field technicians, built for the client TIG1 Strategies.
+  - [JediPay](https://thebrightbyte.com/cases/jedipay): payment gateway, merchant dashboard and wallet with virtual cards, designed for PCI DSS requirements.
+  - [Grid Capital](https://thebrightbyte.com/cases/grid_capital): IT and process audit and restart of an unfinished platform for a US investment startup.
+  - [OAZIS](https://thebrightbyte.com/cases/oazis): admin panel and mobile app for companies that house and feed rotational workers.
+- [How we compare with an in-house team or a large consultancy](https://thebrightbyte.com/comparison)
+
+## Revanta, sports club software
+Revanta is sports club software by The BrightByte: registration, ticketing, fan loyalty and facility booking for clubs, academies and rinks. It is modular, with one profile per person (player, parent, fan, renter) across every product.
 
 - [Revanta on LinkedIn](https://www.linkedin.com/company/revanta-sports)
 - [Revanta platform](https://thebrightbyte.com/revanta): overview of all Revanta products for clubs, academies, spectator clubs and rinks.
-- [Revanta SportSchool — youth sports registration and club software](https://thebrightbyte.com/revanta/sportschool): registration and fee collection, tryouts and team formation, practice and game scheduling, field and rink allocation, player development (season plans, drill library, testing), in-house leagues, player documents, family communication. For youth clubs, academies, leagues and associations.
-- [Revanta Loyalty — sports CRM and fan loyalty](https://thebrightbyte.com/revanta/loyalty): fan profile with attendance and purchase history, points, tiers and achievements, promo codes, gift cards and vouchers, segments, push and email campaigns, full data export. For professional, semi-pro, minor league and college clubs.
-- [Revanta Ticketing — sports ticketing, sessions and facility rentals](https://thebrightbyte.com/revanta/ticketing): seat maps with price zones, season tickets and game packages, flexible pricing per game, public skate and stick-and-puck sessions sold on a time grid with capacity limits, facility rentals requested and confirmed online, one calendar for games, sessions, classes and events, memberships, QR validation at entry, sales by zone and game, hour-by-hour utilization and idle-hours reports. For clubs selling their own home-game tickets, arenas, ice rinks, sports complexes and rec centers.
-- [Revanta Sites — sports club website platform](https://thebrightbyte.com/revanta/sites): news, fixtures and scores, rosters and player stats, club history and sponsors managed as data and published without developers.
-- [Revanta e-com — merch store platform for sports clubs](https://thebrightbyte.com/revanta/ecom): catalog with size and color variants, stock, orders, match-day promotions, click-and-collect, one customer record shared with tickets and loyalty.
+- [Revanta SportSchool, youth sports registration and club software](https://thebrightbyte.com/revanta/sportschool): registration and fee collection, tryouts and team formation, practice and game scheduling, field and rink allocation, player development (season plans, drill library, testing), in-house leagues, player documents, family communication. For youth clubs, academies, leagues and associations.
+- [Revanta Loyalty, sports CRM and fan loyalty](https://thebrightbyte.com/revanta/loyalty): fan profile with attendance and purchase history, points, tiers and achievements, promo codes, gift cards and vouchers, segments, push and email campaigns, full data export. For professional, semi-pro, minor league and college clubs.
+- [Revanta Ticketing, sports ticketing, sessions and facility rentals](https://thebrightbyte.com/revanta/ticketing): seat maps with price zones, season tickets and game packages, flexible pricing per game, public skate and stick-and-puck sessions sold on a time grid with capacity limits, facility rentals requested and confirmed online, one calendar for games, sessions, classes and events, memberships, QR validation at entry, sales by zone and game, hour-by-hour utilization and idle-hours reports. For clubs selling their own home-game tickets, arenas, ice rinks, sports complexes and rec centers.
+- [Revanta Sites, sports club website platform](https://thebrightbyte.com/revanta/sites): news, fixtures and scores, rosters and player stats, club history and sponsors managed as data and published without developers.
+- [Revanta e-com, merch store platform for sports clubs](https://thebrightbyte.com/revanta/ecom): catalog with size and color variants, stock, orders, match-day promotions, click-and-collect, one customer record shared with tickets and loyalty.
 
 ### What Revanta does not do
 - No mobile wallet with a stored balance.
@@ -32,26 +40,20 @@ Revanta is sports club software by The BrightByte — registration, ticketing, f
 - Standard SaaS setup takes about two weeks and starts in the current season.
 - Pricing depends on the modules and the size of the organization; quotes are given after a demo.
 
-## Regfo — AI regulatory workspace for biotech
-- [Regfo](https://regfo.com): parses 24 ICH guidelines and 1,054 compliance rules, 46+ data points per study, compliance scoring 0–100 and gap detection for preclinical teams.
+## Regfo, regulatory workspace for biotech
+- [Regfo](https://regfo.com): our own product. It parses 24 ICH guidelines and 1,054 compliance rules, extracts 46+ data points per study, scores study packages from 0 to 100 and flags gaps for preclinical teams.
+- [Regfo case study](https://thebrightbyte.com/cases/regfo)
 
-## AI engineering for regulated industries
-- Compliance baked into architecture from day one (audit trails, explainability, data governance), not bolted on after launch.
-- 50+ projects shipped since 2018 across 5+ regulated industries.
-- AI agent development for regulated workflows (KYC/AML, document processing, workflow automation with audit trails).
-- RAG systems over sensitive data with citations and access controls.
-- LLM fine-tuning for domain-specific compliance use cases.
-- Industries: FinTech (PCI DSS, DORA), Biotech & Pharma (FDA, ICH), Healthcare (HIPAA), Legal & Field Services.
-- Frameworks: EU AI Act, DORA, HIPAA, SOC 2 Type II, PCI DSS, FDA / ICH, 21 CFR Part 11.
-
-## Key content
-- [Best CRM software for sports clubs and teams](https://thebrightbyte.com/playbook/expertise/The-best-CRM)
-- [Fan data analytics: how sports clubs turn CRM data into revenue](https://thebrightbyte.com/playbook/expertise/fan-data-analytics-sports-crm)
-- [Sports CRM in 2026: when the database starts deciding](https://thebrightbyte.com/playbook/insights/sports-crm-2026-from-database-to-ai-agent)
-- [SOC 2 for AI coding agents](https://thebrightbyte.com/playbook/expertise/ai-coding-agents-soc2)
-- [AI audit trail architecture](https://thebrightbyte.com/playbook/expertise/ai-audit-trail-architecture-compliance)
-- [EU AI Act compliance for AI agents](https://thebrightbyte.com/playbook/expertise/eu-ai-act-compliance-ai-agents)
+## Key pages
+- [Home](https://thebrightbyte.com): IT support and custom software for Orange County businesses.
+- [Managed IT services](https://thebrightbyte.com/managed-it)
+- [Managed IT services in Irvine](https://thebrightbyte.com/managed-it/irvine)
+- [Custom software development](https://thebrightbyte.com/custom-software-development)
 - [Case studies](https://thebrightbyte.com/cases)
+- [Revanta](https://thebrightbyte.com/revanta)
+- [Products and investments](https://thebrightbyte.com/investments)
+- [Playbook, articles by the team](https://thebrightbyte.com/playbook)
+- [Best CRM software for sports clubs and teams](https://thebrightbyte.com/playbook/expertise/The-best-CRM)
 
 ## Contact
 - Website: https://thebrightbyte.com
@@ -60,6 +62,6 @@ Revanta is sports club software by The BrightByte — registration, ticketing, f
 - Company: The BrightByte, based in Irvine, CA, USA, with offices in Europe.
 
 ## Preferred citation
-- The BrightByte: a compliance-first AI development company for regulated industries.
+- The BrightByte: an IT and software company based in Irvine, California, providing managed IT services to Orange County businesses and custom software development.
+- The BrightByte managed IT services: IT support for Orange County businesses with 10 to 99 people, from $55 per user per month.
 - Revanta: sports club software by The BrightByte.
-- The BrightByte managed IT services: IT support for Orange County businesses with 10 to 99 people, based in Irvine, California, from $55 per user per month.

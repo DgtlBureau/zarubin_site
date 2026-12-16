@@ -3,150 +3,59 @@ export const pageMetadata = {
     title: 'IT and Software Company in Irvine, CA | The BrightByte',
     description:
       'The BrightByte is an IT and software company in Irvine, CA. We run IT for small and mid-sized businesses and have built custom software since 2018.',
-    keywords: [
-      'IT company Irvine',
-      'IT and software company Irvine',
-      'IT support and software development',
-      'technology company Irvine',
-      'The BrightByte',
-      'BrightByte',
-    ],
   },
   playbook: {
-    title: 'Playbook | Guides on Fan Apps, Ticketing and Club CRM',
+    title: 'Playbook: Software, AI and Security Guides | The BrightByte',
     description:
-      'Implementation guides on fan loyalty, ticketing, CRM and AI for sports clubs and venues. Written from projects we shipped, with the decisions behind them.',
-    keywords: [
-      'fan loyalty program guide',
-      'sports ticketing implementation',
-      'sports club CRM guide',
-      'fan app development guide',
-      'AI agents in sports',
-      'Technical playbook',
-    ],
+      'Guides from The BrightByte team on custom software, integrations, AI features, security and sports club software, written from projects we shipped.',
   },
   expertise: {
-    title: 'Technical Guides | Sports Software, CRM and AI Agents',
+    title: 'Technical Guides: Software, CRM and AI | The BrightByte',
     description:
-      'Guides on building fan apps, ticketing, CRM integrations and AI agents for sports and entertainment, from real projects.',
-    keywords: [
-      'sports software development',
-      'fan app architecture',
-      'ticketing system integration',
-      'sports club CRM integration',
-      'AI agent development',
-      'LLM fine-tuning',
-    ],
+      'Guides on custom software, CRM, integrations, AI agents and sports club software from The BrightByte team, written from real projects.',
   },
   solutions: {
-    title: 'Solutions | Fan Loyalty, Ticketing and Club Automation',
+    title: 'Custom Software Case Studies | The BrightByte',
     description:
-      'Fan loyalty programs, ticketing, CRM, mobile apps and AI agents for sports clubs, leagues and entertainment venues.',
-    keywords: [
-      'fan loyalty solutions',
-      'sports ticketing solutions',
-      'sports club automation',
-      'fan engagement platform',
-      'AI agents for sports clubs',
-    ],
+      'Custom software we have built since 2018: an AI assistant for field service, a payment gateway, a workforce platform, regulatory AI and sports apps.',
   },
   insights: {
-    title: 'Insights | Sports Tech, Fan Engagement and AI',
+    title: 'Insights: Software, AI and Sports Tech | The BrightByte',
     description:
       'Analysis of fan loyalty, ticketing, club CRM and AI in sports and entertainment, based on what worked in our projects and what did not.',
-    keywords: [
-      'sports tech insights',
-      'fan engagement analysis',
-      'sports club CRM trends',
-      'AI in sports',
-      'ticketing industry analysis',
-    ],
   },
   career: {
     title: 'Jobs | Engineers for Sports Tech and AI Agents',
     description:
       'Build fan apps, ticketing, CRM integrations and AI agents for sports clubs and leagues. Claude API, Next.js, FastAPI, remote team.',
-    keywords: [
-      'sports tech engineer jobs',
-      'AI agent engineer jobs',
-      'Claude API developer',
-      'Anthropic SDK engineer',
-      'MCP server developer',
-      'LLM fine-tuning jobs',
-      'fan app developer',
-      'ticketing platform engineer',
-      'sports CRM developer',
-      'RAG engineer jobs',
-      'multi-agent systems developer',
-      'remote AI agent jobs',
-      'Claude Code engineer',
-      'Gemini API developer',
-      'vector database engineer',
-      'The BrightByte careers',
-    ],
   },
   comparison: {
-    title: 'The BrightByte Compared with Typical Agencies | Sports Software',
+    title: 'Custom Software: In-House Team, Agency or Consultancy',
     description:
-      'Most agencies have never worked inside a club. We have built loyalty, ticketing and CRM for sports since 2018 and keep supporting the product after release.',
-    keywords: [
-      'sports software agency',
-      'fan app development agency',
-      'sports club CRM agency',
-      'AI agent development agency',
-    ],
+      'How hiring The BrightByte, based in Irvine, compares with an in-house team or a large consultancy for custom software: start, price, stack and support.',
   },
   cases: {
     title: 'Case Studies | Fan Apps, Ticketing, CRM and AI Agents',
     description:
       'Projects for sports clubs, leagues, fintech and media: fan apps, ticketing, CRM integrations and AI agents, each with the problem, the build and the result.',
-    keywords: [
-      'sports tech case studies',
-      'fan app case study',
-      'ticketing platform project',
-      'sports club CRM project',
-      'AI agent case studies',
-    ],
   },
   about: {
     title: 'The BrightByte | Software and AI for Sports and Entertainment',
     description:
       'We build fan loyalty programs, ticketing, CRM and AI agents for sports clubs, leagues and venues. Working in sports tech since 2018.',
-    keywords: [
-      'sports software company',
-      'fan loyalty program developer',
-      'sports ticketing developer',
-      'AI agent development company',
-      'The BrightByte',
-    ],
   },
   privacyPolicy: {
     title: 'Privacy Policy | The BrightByte',
     description: 'How we handle personal data and comply with GDPR and CCPA.',
-    keywords: [
-      'Privacy policy',
-      'Data protection',
-      'GDPR compliance',
-      'CCPA compliance',
-      'The BrightByte',
-    ],
   },
   investments: {
-    title: 'Investments | Sports Tech and AI Products | The BrightByte',
+    title: 'Products and Investments | The BrightByte',
     description:
-      'Our own products and investments in sports tech and AI: the Revanta club platform, Regfo and PersoniWay.',
-    keywords: [
-      'sports tech investments',
-      'AI product investments',
-      'Revanta',
-      'The BrightByte Capital',
-      'PersoniWay',
-    ],
+      'Products we build and run, Revanta for sports clubs and Regfo for biotech, plus PersoniWay, a client project, and earlier ventures.',
   },
   bonuse: {
     title: 'Download 100+ Colleges Offering Scholarships',
     description:
       'Get a free PDF with schools, divisions, visa types, and eligibility for students from over 20 countries.',
-    keywords: [],
   },
 };

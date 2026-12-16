@@ -1,7 +1,8 @@
 ---
-title: 'Investment Platform Architecture'
+title: 'IT Audit and Restart of an Unfinished Investment Platform'
+seoTitle: 'Audit of an Unfinished Fintech Platform | The BrightByte'
 name: 'Grid Capital'
-description: 'Scalable architecture design and IT consulting for a US-based financial investment startup.'
+description: 'IT and process audit for a US investment startup: we restored the working code, found a technical director, wrote the task list and set up a small team.'
 industries: ['FinTech', 'API Workflow']
 type: 'FinTech'
 tag: 'Grid Capital'
@@ -16,18 +17,19 @@ link: ''
 
 ## Problem
 
-Scalable architecture design and development for a US-based
-financial investment startup.
+Grid Capital, a US-based investment startup, had a platform in development that was not finished, and the company had no technical director. The founder needed to know what state the code and the backlog were in and what it would take to finish the product.
 
-## Scope of Work
+## What we did
 
-- IT audit
-- Audit of business processes
-- The work included a brief overview of activities concerning back-end, front-end, backlog creation, etc.
+We ran an IT audit and an audit of the business processes. It covered the back end, the front end and the backlog, and we based it on the tasks that were already done and the tasks still pending.
 
-The audit was based on completed and pending tasks in the backlog. As part of the solution:
+## Result
 
-- A technical director was identified for the company
-- Current repositories with the latest working version were restored
-- A task list was compiled to bring the project to completion
-- Within the allocated budget, a small development team was assembled to finalize the project
+- We found a technical director for the company.
+- We restored the repositories with the latest working version of the code.
+- We wrote the task list needed to finish the project.
+- Within the budget, we assembled a small development team to finish the product.
+
+Alexey Sokolov, Founder of Grid Capital, wrote: "Vitaliy and his team found us a technical director and audited the project in three weeks. For startups, a quick response and fast decisions matter a lot."
+
+Taking over a project that another team left unfinished is part of our [custom software development](/custom-software-development) work.

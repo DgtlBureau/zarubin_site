@@ -1,6 +1,7 @@
 'use client';
 
 import { MenuItems } from '@/src/utils/enums';
+import { preloadUnbounded } from '@/src/utils/fontPreload';
 import { underscopeReverter } from '@/src/utils/formatter/underscopeFormatter';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
@@ -29,6 +30,9 @@ const PlaybookHeadingFilters = () => {
 
 export const PlaybookHeading = () => {
   const pathname = usePathname();
+  // The card titles below are Unbounded Bold. When the face arrives after
+  // first paint, titles near a line break rewrap and push the list down (CLS)
+  preloadUnbounded(700);
 
   const pathnameArr = pathname.split('/').filter((item) => item !== '');
   const pathTitle =

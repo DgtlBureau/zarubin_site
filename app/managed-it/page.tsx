@@ -8,14 +8,15 @@ import {
 } from '@/src/data/services/managedIt';
 import { MANAGED_IT_HUB } from '@/src/data/services/managedItLocal';
 import { generateLocalBusinessSchema } from '@/src/utils/organizationSchema';
+import { SHARE_IMAGES } from '@/src/utils/openGraphParams';
 import { Seo } from '@/src/utils/Seo/Seo';
 import { generateServicePageSchemas } from '@/src/utils/serviceSchema';
 
 export async function generateMetadata() {
   return Seo({
+    shareImage: SHARE_IMAGES.managedIt,
     title: managedItMeta.title,
     description: managedItMeta.description,
-    keywords: managedItMeta.keywords,
     canonicalPath: managedItMeta.slug,
     ogUrlPath: managedItMeta.slug,
   });

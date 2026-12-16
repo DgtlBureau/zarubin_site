@@ -2,15 +2,17 @@
 
 import { MenuItems } from '@/src/utils/enums';
 import {
-    underscopeFormatter,
-    underscopeReverter
+  underscopeFormatter,
+  underscopeReverter,
 } from '@/src/utils/formatter/underscopeFormatter';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 interface ICategoryProps {
   categories: ICategory[];
+  /** Current `?sub-category=` filter. */
+  subCategory: string | null;
 }
 
 interface ICategory {
@@ -18,15 +20,15 @@ interface ICategory {
   subCategory: (string | null | undefined)[];
 }
 
-export const PlaybookCategoryDropDown = ({ categories }: ICategoryProps) => {
+export const PlaybookCategoryDropDown = ({
+  categories,
+  subCategory,
+}: ICategoryProps) => {
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const categoryContainer = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
-  const searcParams = useSearchParams();
 
   const pathnameArr = pathname.split('/').filter((item) => item !== '');
-
-  const subCategory = searcParams.get('sub-category');
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -84,7 +86,7 @@ export const PlaybookCategoryDropDown = ({ categories }: ICategoryProps) => {
         >
           <li className={`relative`}>
             <Link
-              href='/${MenuItems.PLAYBOOK.toLowerCase()}'
+              href={`/${MenuItems.PLAYBOOK.toLowerCase()}`}
               className={`block w-full rounded-[8px] p-[12px_16px] text-left text-[14px] capitalize leading-[1.4] text-[#525760] hover:bg-[#f5f5f6] ${pathnameArr.length === 1 ? 'bg-[#f5f5f6] font-bold' : ''}`}
             >
               {MenuItems.PLAYBOOK.toLowerCase()}
@@ -109,15 +111,15 @@ export const PlaybookCategoryDropDown = ({ categories }: ICategoryProps) => {
                     item.category.trim().toLowerCase()
                 ) &&
                   item.subCategory.map((el) => (
-                  <li key={el} className={`flex flex-col gap-[2px]`}>
-                    <Link
-                      href={`/${MenuItems.PLAYBOOK.toLowerCase()}/${item.category}?sub-category=${underscopeFormatter(el).toLowerCase()}`}
-                      className={`w-full rounded-[8px] p-[12px_26px] text-left text-[14px] capitalize leading-[1.4] text-[#525760] hover:bg-[#f5f5f6] ${el && subCategory && underscopeReverter(subCategory).toLowerCase() === el.trim().toLowerCase() ? 'bg-[#f5f5f6] font-bold' : ''}`}
-                    >
-                      {el}
-                    </Link>
-                  </li>
-                ))}
+                    <li key={el} className={`flex flex-col gap-[2px]`}>
+                      <Link
+                        href={`/${MenuItems.PLAYBOOK.toLowerCase()}/${item.category}?sub-category=${underscopeFormatter(el).toLowerCase()}`}
+                        className={`w-full rounded-[8px] p-[12px_26px] text-left text-[14px] capitalize leading-[1.4] text-[#525760] hover:bg-[#f5f5f6] ${el && subCategory && underscopeReverter(subCategory).toLowerCase() === el.trim().toLowerCase() ? 'bg-[#f5f5f6] font-bold' : ''}`}
+                      >
+                        {el}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
               <span className='absolute bottom-[-5px] left-0 block h-[2px] w-full translate-y-[50%] bg-main-disabled' />
             </li>

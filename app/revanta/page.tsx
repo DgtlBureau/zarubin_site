@@ -10,7 +10,6 @@ export async function generateMetadata() {
   return Seo({
     title: content.seo.title,
     description: content.seo.description,
-    keywords: content.seo.keywords,
     ogSiteName: 'Revanta by The BrightByte',
     ogImage: content.heroImage,
     ogImageAlt: content.heroAlt,

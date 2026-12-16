@@ -29,7 +29,6 @@ const description = contentTrimming(
   pageMetadata.main.description,
   SEO_DESCRIPTION_SIZE,
 );
-const keywords = pageMetadata.main.keywords;
 
 export async function generateMetadata(props: {
   params: Promise<{ category: string; slug: string }>;
@@ -38,7 +37,6 @@ export async function generateMetadata(props: {
   return Seo({
     title,
     description,
-    keywords,
     canonicalPath: params.category,
     ogUrlPath: params.category,
     ogType: 'article',

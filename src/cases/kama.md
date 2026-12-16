@@ -16,19 +16,23 @@ link: ''
 
 ## Problem
 
-Stand for Automotive Gamified Unity-based software to
-showcase electric vehicle technologies at exhibitions.
+The client works on electric vehicles and needed two things: a stand to test interface ideas for the screens inside the car before they go into production, and software that shows the car's technology to visitors at exhibitions.
 
-## Scope of Work
+## What we built
 
-**Development of a test stand** on which tests, **UX/UI solutions**, and hypotheses are verified. Creation of **tablet applications** for iPad and Android, which are mounted on the steering wheel and used to conduct various tests, such as:
+**A test stand** on which the team checks tests, UX/UI solutions and design hypotheses. We made **tablet applications** for iPad and Android that are mounted on the steering wheel and used to run tests such as:
 
-- Changing the display when turning the steering wheel
-- Development of an interface that allows changing colors, fonts, and UX/UI elements during testing, adjusting screen backlight with changes in daylight, etc.
+- changing the display when the driver turns the steering wheel,
+- changing colors, fonts and other interface elements during a test,
+- adjusting the screen backlight as the daylight changes.
 
-Creation of several key elements of the multimedia entertainment system:
+We also built several parts of the multimedia system:
 
-- Development of a media player
-- Development of navigation maps
-- Development of an instrument panel
-- Interface elements for launching third-party applications within the system
+- a media player,
+- navigation maps,
+- an instrument panel,
+- interface elements that launch third-party applications inside the system.
+
+The exhibition software is built on Unity and turns the car's technology into a game for visitors.
+
+Prototypes and interfaces like these are part of our [custom software development](/custom-software-development) work.

@@ -8,11 +8,12 @@ import { getPublicImageAspect } from '@/src/utils/publicImageSize';
 import { IProduct } from '@/src/utils/types';
 import { DateTime } from 'luxon';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Breadcrumb, Breadcrumbs } from '../../shared/Breadcrumbs/Breadcrumbs';
 
 const BREADCRUMBS: Breadcrumb[] = [
   { title: 'Main', link: '/' },
-  { title: 'Investments' },
+  { title: 'Products and investments' },
 ];
 
 interface IProducts {
@@ -117,7 +118,10 @@ const ProductCard = ({ item }: { item: IProduct }) => {
   }
 
   return (
-    <div className={`${baseClass} opacity-90`} aria-label={`${item.name} (closed)`}>
+    <div
+      className={`${baseClass} opacity-90`}
+      aria-label={`${item.name} (closed)`}
+    >
       {card}
     </div>
   );
@@ -132,16 +136,35 @@ export const Products = ({ products }: IProducts) => {
       <div className='desktop:py-[65px]'>
         <Breadcrumbs light breadcrumbs={BREADCRUMBS} />
         <h1 className='page-headings mt-[20px] font-unbound font-bold uppercase leading-[1.1] text-text-dark desktop:font-black'>
-          Investments
+          Products and investments
         </h1>
-        <p className='mt-[21px] max-w-[820px] font-inter text-[16px] leading-[1.25] text-text-dark tablet:mt-[24px] tablet:text-[20px] desktop:mt-[20px]'>
-          At The BrightByte, our portfolio includes innovative projects in
-          sports and niche industries, crafted in collaboration with top
-          companies and forward-thinking investors. From Miami to Luxembourg and
-          San Marino, our initiatives are driving progress and community growth.
-          Every project we undertake is focused on creating value and fostering
-          a positive societal impact.
-        </p>
+        <div className='mt-[21px] flex max-w-[820px] flex-col gap-[14px] font-inter text-[16px] leading-[1.35] text-text-dark tablet:mt-[24px] tablet:text-[20px] desktop:mt-[20px]'>
+          <p>
+            The BrightByte is an IT and software company based in Irvine, CA.
+            Besides client work, we build our own products: Revanta, software
+            for sports clubs, and Regfo, a regulatory workspace for biotech
+            teams. The page also lists earlier projects and ventures we have
+            taken part in.
+          </p>
+          <p>
+            PersoniWay is a client product. TIG1 Strategies hired us to build
+            it, and the{' '}
+            <Link
+              href='/cases/personiway'
+              className='underline underline-offset-4'
+            >
+              PersoniWay case study
+            </Link>{' '}
+            describes the work. If you need software built for your company, see{' '}
+            <Link
+              href='/custom-software-development'
+              className='underline underline-offset-4'
+            >
+              custom software development
+            </Link>
+            .
+          </p>
+        </div>
       </div>
 
       <div className='grid grid-cols-1 gap-[24px] tablet:grid-cols-2 tablet:gap-[28px] desktop:grid-cols-3'>

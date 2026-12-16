@@ -11,6 +11,8 @@ import styles from './InsightsClient.module.css';
 
 interface Props {
   posts: Post[];
+  /** Section heading; "Insights" by default. */
+  title?: string;
 }
 
 // Mirrored in InsightsClient.module.css for the pre-init (SSR) layout.
@@ -20,7 +22,7 @@ const insightsBreakpoints = {
   1200: { slidesPerView: 3, spaceBetween: 40 },
 };
 
-export const InsightsClient = ({ posts }: Props) => {
+export const InsightsClient = ({ posts, title = 'Insights' }: Props) => {
   const [swiper, setSwiper] = useState<SwiperClass | null>(null);
 
   return (
@@ -28,7 +30,7 @@ export const InsightsClient = ({ posts }: Props) => {
       <Container className='desktop-hard:px-[80px]'>
         <div className='flex items-center justify-between'>
           <h2 className='font-inter text-[14px] font-semibold uppercase tracking-[0.1em] text-white tablet:text-[15px]'>
-            Insights
+            {title}
           </h2>
           <div className='hidden tablet:block'>
             <NextPrevBtn
@@ -49,7 +51,7 @@ export const InsightsClient = ({ posts }: Props) => {
           {posts.slice(0, 6).map((post, idx) => (
             <SwiperSlide key={idx}>
               <ArticleCard
-                href={`/${MenuItems.PLAYBOOK.toLowerCase()}/insights/${post.slug}`}
+                href={`/${MenuItems.PLAYBOOK.toLowerCase()}/${post.category.toLowerCase()}/${post.slug}`}
                 title={post.title}
                 description={post.description}
                 tag={post.tag}

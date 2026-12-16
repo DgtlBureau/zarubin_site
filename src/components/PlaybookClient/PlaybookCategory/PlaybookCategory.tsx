@@ -3,10 +3,12 @@
 import { MenuItems } from '@/src/utils/enums';
 import { underscopeFormatter } from '@/src/utils/formatter/underscopeFormatter';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 
 interface ICategoryProps {
   category: ICategory[];
+  /** Current `?sub-category=` filter. */
+  subCategory: string | null;
 }
 
 interface ICategory {
@@ -20,10 +22,8 @@ const paramsCorrect = (word: string | null | undefined) => {
   return newWord;
 };
 
-export const PlaybookCategory = ({ category }: ICategoryProps) => {
+export const PlaybookCategory = ({ category, subCategory }: ICategoryProps) => {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const subCategory = searchParams.get('sub-category');
 
   return (
     <div className='mt-[10px]'>

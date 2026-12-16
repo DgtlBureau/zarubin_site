@@ -1,6 +1,7 @@
 import { BASE_URL } from './alias';
+import { DEFAULT_SHARE_IMAGE } from './shareImages';
 
-const DEFAULT_ARTICLE_IMAGE = '/assets/images/info/default_image.jpg';
+const DEFAULT_ARTICLE_IMAGE = DEFAULT_SHARE_IMAGE.url;
 const PUBLISHER_LOGO = '/assets/images/info/default_logo.png';
 
 /** Schema.org consumers need absolute URLs; site paths get the site origin. */

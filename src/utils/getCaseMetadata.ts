@@ -5,6 +5,9 @@ import { getPublicImageAspect } from './publicImageSize';
 export interface Case {
   industries: string[];
   title: string;
+  /** Optional <title> for search results; the H1 stays `title`. */
+  seoTitle?: string;
+  shareBanner?: boolean;
   name: string;
   description: string;
   tag: string;
@@ -31,6 +34,8 @@ export const getCaseMetadata = (basePath: string) => {
     const matterResult = matter(fileContent);
     return {
       title: matterResult.data.title,
+      seoTitle: matterResult.data.seoTitle,
+      shareBanner: matterResult.data.shareBanner,
       name: matterResult.data.name,
       description: matterResult.data.description,
       industries: matterResult.data.industries,
@@ -44,7 +49,7 @@ export const getCaseMetadata = (basePath: string) => {
       date: matterResult.data.date,
       type: matterResult.data.type,
       link: matterResult.data.link,
-      metriks: matterResult.data.link,
+      metriks: matterResult.data.metriks,
     };
   });
 

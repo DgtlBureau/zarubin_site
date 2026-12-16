@@ -1,8 +1,9 @@
 ---
 title: 'FinTech Payment Gateway & Virtual Cards'
+seoTitle: 'Payment Gateway with Virtual Cards | The BrightByte'
 name: 'Jedi Pay'
-description: 'Secure fintech ecosystem with PCI DSS compliance, virtual cards, instant P2P transactions, and fraud detection.'
-industries: ['FinTech', 'Compliant AI', 'API Workflow']
+description: 'Payment gateway, merchant dashboard and wallet with virtual cards, instant P2P transfers and fraud scoring, designed for PCI DSS requirements.'
+industries: ['FinTech', 'Payments', 'API Workflow']
 type: 'FinTech'
 tag: 'Jedipay'
 instruments: ['unity', 'python', 'ml']
@@ -10,19 +11,19 @@ logo: '/assets/images/case/svg/default-case-logo.svg'
 bannerImage: '/assets/images/case/banner/jedipay.webp'
 images: ['/assets/images/case/jedi-1.webp']
 date: '21-04-2025'
-metriks: '🚀  MAU, Convertations, Balance top-up, Time-to-1st transaction'
+metriks: ''
 link: ''
 ---
 
 ## About
 
-Fintech ecosystem built on Telegram, allowing users to issue
-virtual cards, conduct instant P2P transactions, and pay for
-online services directly within the messenger.
+A fintech product built on Telegram. Users issue virtual cards,
+send instant P2P transfers and pay for online services without
+leaving the messenger.
 
 ## Problem
 
-The client aimed to build an independent payment gateway but lacked a clear product structure, flow, and tech architecture. They needed support in defining the system from scratch — from UX logic to technical documentation and implementation roadmap.
+The client aimed to build an independent payment gateway but lacked a clear product structure, flow, and tech architecture. They needed help to define the system from scratch, from the UX logic to the technical documentation and the implementation roadmap.
 
 ## Scope of Work
 
@@ -49,4 +50,6 @@ The client aimed to build an independent payment gateway but lacked a clear prod
 - pay via mobile number, QR code, or in-app tokens,
 - view transaction history and manage settings.
 
-Jedipay was built with a modular architecture, supporting scalable microservices, secure data encryption, and real-time processing to ensure compliance with industry standards such as PCI DSS.
+JediPay has a modular architecture of microservices with data encryption and real-time processing, designed to meet industry standards such as PCI DSS.
+
+Payment gateways, APIs and dashboards like these are part of our [custom software development](/custom-software-development) work.

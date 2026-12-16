@@ -2,10 +2,14 @@
 
 import { underscopeReverter } from '@/src/utils/formatter/underscopeFormatter';
 import { Post } from '@/src/utils/types';
-import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Pagination } from '../Pagination/Pagination';
 import { PlaybookCard } from './PlaybookCard/PlaybookCard';
+import {
+  NO_PLAYBOOK_FILTERS,
+  PlaybookFilters,
+  PlaybookFiltersSync,
+} from './PlaybookFiltersSync';
 
 interface IArticle {
   data: Post[];
@@ -15,11 +19,8 @@ const postsPerPage = 8;
 
 export const PlaybookClient = ({ data }: IArticle) => {
   const [filteredData, setFilteredData] = useState(data);
-
-  const searchParams = useSearchParams();
-  const subCategory = searchParams.get('sub-category');
-  const tag = searchParams.get('tag');
-  const searchQuery = searchParams.get('search-query');
+  const [filters, setFilters] = useState<PlaybookFilters>(NO_PLAYBOOK_FILTERS);
+  const { subCategory, tag, searchQuery } = filters;
 
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -76,16 +77,22 @@ export const PlaybookClient = ({ data }: IArticle) => {
 
   return (
     <div className='w-full'>
+      <PlaybookFiltersSync onChange={setFilters} />
       <div className='flex flex-col gap-[24px] tablet:gap-[40px] laptop-big:flex-row laptop-big:gap-[30px]'>
         <div className='flex w-full items-center'>
           {currentPosts.length !== 0 ? (
             <ul>
-              {currentPosts.map((item) => (
+              {currentPosts.map((item, idx) => (
                 <li
                   key={item.slug}
                   className='border-b-[1px] border-main-disabled p-[40px_0] first:pt-0'
                 >
-                  <PlaybookCard data={item} />
+                  <PlaybookCard
+                    data={item}
+                    priority={idx === 0}
+                    subCategory={subCategory}
+                    activeTag={tag}
+                  />
                 </li>
               ))}
             </ul>

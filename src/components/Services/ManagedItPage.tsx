@@ -57,7 +57,7 @@ export const ManagedItPage = () => (
 
     <ServiceBlock
       title='What we manage'
-      intro='One contract covers the systems an office depends on every day.'
+      intro='We take care of these areas of your IT. The price section lists what the monthly fee includes and what is billed separately.'
     >
       <CardGrid cards={managedItScope} columns={4} />
     </ServiceBlock>

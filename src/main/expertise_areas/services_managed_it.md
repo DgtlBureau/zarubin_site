@@ -1,6 +1,6 @@
 ---
 title: 'Managed IT Services'
-description: 'Fixed-fee IT support for businesses in Irvine and Orange County: email, devices, network, security and backups.'
+description: 'IT support for businesses in Irvine and Orange County: help desk, Microsoft 365, computer updates and backup monitoring for a fixed monthly fee.'
 logo: '/assets/images/main/icons/gadget.svg'
 type: 'card'
 link: 'managed-it'

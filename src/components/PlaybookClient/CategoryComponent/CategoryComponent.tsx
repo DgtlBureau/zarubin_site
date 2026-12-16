@@ -4,10 +4,15 @@ import SearchImage from '@/public/assets/images/icons/search.svg';
 import { MenuItems } from '@/src/utils/enums';
 import { Post } from '@/src/utils/types';
 import useMediaQuery from '@/src/utils/useMediaQuery';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { PlaybookCategory } from '../PlaybookCategory/PlaybookCategory';
 import { PlaybookCategoryDropDown } from '../PlaybookCategoryDropDown/PlaybookCategoryDropDown';
+import {
+  NO_PLAYBOOK_FILTERS,
+  PlaybookFilters,
+  PlaybookFiltersSync,
+} from '../PlaybookFiltersSync';
 
 const normalizeSubCategory = (value: string | null | undefined): string => {
   if (!value) return '';
@@ -25,7 +30,9 @@ const normalizeSubCategory = (value: string | null | undefined): string => {
 
 const getUniqueArticlesSubCategory = (array: Post[], word: string) => {
   const category = array.filter((item) => item.category.toLowerCase() === word);
-  const subCategory = category.map((item) => normalizeSubCategory(item.subCategory));
+  const subCategory = category.map((item) =>
+    normalizeSubCategory(item.subCategory),
+  );
   // Deduplicate using case-insensitive comparison
   const seen = new Map<string, string>();
   subCategory.forEach((value) => {
@@ -51,8 +58,8 @@ export const CategoryComponent = ({ category }: ICategory) => {
   const router = useRouter();
   const pathname = usePathname();
   const [inputValue, setInputValue] = useState('');
-  const searchParams = useSearchParams();
-  const searchQuery = searchParams.get('search-query');
+  const [filters, setFilters] = useState<PlaybookFilters>(NO_PLAYBOOK_FILTERS);
+  const { searchQuery, subCategory } = filters;
 
   const expertiseCategory = useMemo(
     () => getUniqueArticlesSubCategory(category, 'expertise'),
@@ -85,6 +92,7 @@ export const CategoryComponent = ({ category }: ICategory) => {
 
   return (
     <div className='flex w-full flex-col gap-[12px] tablet:flex-row tablet:items-end tablet:gap-[64px] laptop-big:w-[30%] laptop-big:flex-col laptop-big:items-start laptop-big:gap-[10px]'>
+      <PlaybookFiltersSync onChange={setFilters} />
       <div className='relative w-full laptop-big:w-full'>
         <input
           placeholder='Search article'
@@ -99,14 +107,16 @@ export const CategoryComponent = ({ category }: ICategory) => {
           <>
             {isLaptop ? (
               <div>
-                <Suspense fallback={<div>Loading category....</div>}>
-                  <PlaybookCategory category={articlesCategory} />
-                </Suspense>
+                <PlaybookCategory
+                  category={articlesCategory}
+                  subCategory={subCategory}
+                />
               </div>
             ) : (
-              <Suspense fallback={<div>Loading category....</div>}>
-                <PlaybookCategoryDropDown categories={articlesCategory} />
-              </Suspense>
+              <PlaybookCategoryDropDown
+                categories={articlesCategory}
+                subCategory={subCategory}
+              />
             )}
           </>
         )}

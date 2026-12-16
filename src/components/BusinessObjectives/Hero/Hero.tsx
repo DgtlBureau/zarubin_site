@@ -7,7 +7,12 @@ const BREADCRUMBS: Breadcrumb[] = [
   { title: MenuItems.CASES },
 ];
 
-export const Hero = () => {
+interface HeroProps {
+  /** Page H1; the menu name by default. */
+  title?: string;
+}
+
+export const Hero = ({ title = MenuItems.CASES }: HeroProps) => {
   // The H1 is set in Unbounded and sits above the fold
   preloadUnboundedPageHeading();
 
@@ -15,7 +20,7 @@ export const Hero = () => {
     <div className='flex flex-col gap-[20px] break-words'>
       <Breadcrumbs breadcrumbs={BREADCRUMBS} />
       <h1 className='page-headings z-[5] font-unbound font-bold uppercase leading-[1.1] desktop:font-black'>
-        {MenuItems.CASES}
+        {title}
       </h1>
     </div>
   );

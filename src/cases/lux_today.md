@@ -1,5 +1,6 @@
 ---
 title: 'Relocation Platform MVP'
+seoTitle: 'Web Portal MVP Launched in 4 Weeks | The BrightByte'
 name: 'LuxToday'
 description: 'Full-cycle web development for emigration startup - from requirements to launch in 4 weeks.'
 industries: ['Web', 'ERP Automation']

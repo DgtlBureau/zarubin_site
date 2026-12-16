@@ -4,8 +4,8 @@ import defaultImg from '@/public/assets/images/banner/default_insights.webp';
 import { MenuItems } from '@/src/utils/enums';
 import { formattedDate } from '@/src/utils/formattedDate';
 import {
-    underscopeFormatter,
-    underscopeReverter
+  underscopeFormatter,
+  underscopeReverter,
 } from '@/src/utils/formatter/underscopeFormatter';
 import { Post } from '@/src/utils/types';
 import {
@@ -16,26 +16,35 @@ import {
 } from '@/src/utils/imageSizes';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 
 interface IArticleProps {
   data: Post;
+  /** Only the first card above the fold: its image is the page's LCP. */
+  priority?: boolean;
+  /** Current `?sub-category=` filter, kept in the tag links. */
+  subCategory?: string | null;
+  /** Current `?tag=` filter, highlighted among the tags. */
+  activeTag?: string | null;
 }
 
-// Thumbnail box: full-width 16:9 below laptop; beside the text from laptop
+// Thumbnail box: 16:9 across the content width below laptop (the section
+// pads 10px a side on phones, 40px from tablet); beside the text from laptop
 // (min 360px, at most 420px wide; up to 1280px it is taller than 16:9).
 const THUMB_BOXES: CoverBox[] = [
-  { minWidth: 0, vw: 1, boxAspect: WIDESCREEN },
+  { minWidth: 0, vw: 0.95, boxAspect: WIDESCREEN },
+  { minWidth: 768, vw: 0.94, boxAspect: WIDESCREEN },
   { minWidth: 1200, px: 420, boxAspect: 1.36 },
   { minWidth: 1280, px: 420, boxAspect: WIDESCREEN },
 ];
 
-export const PlaybookCard = ({ data }: IArticleProps) => {
+export const PlaybookCard = ({
+  data,
+  priority = false,
+  subCategory = null,
+  activeTag: tag = null,
+}: IArticleProps) => {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const subCategory = searchParams.get('sub-category');
-  const tag = searchParams.get('tag');
   const allSearchParams = `${subCategory ? `sub-category=${subCategory}&` : ''}`;
 
   const formatedDate = formattedDate(data.date);
@@ -60,7 +69,7 @@ export const PlaybookCard = ({ data }: IArticleProps) => {
           )}
           className='h-full w-full object-cover object-center duration-300'
           quality={80}
-          priority
+          priority={priority}
         />
         <div className='absolute inset-0 bg-text-dark opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-30' />
       </Link>

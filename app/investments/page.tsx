@@ -9,14 +9,12 @@ import { Seo } from '@/src/utils/Seo/Seo';
 const products = getProductsMetadata();
 
 const title = pageMetadata.investments.title;
-const description = pageMetadata.investments.title;
-const keywords = pageMetadata.investments.keywords;
+const description = pageMetadata.investments.description;
 
 export async function generateMetadata() {
   return Seo({
     title,
     description,
-    keywords,
     ogUrlPath: 'investments',
   });
 }
