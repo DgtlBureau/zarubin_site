@@ -80,12 +80,12 @@ export const customSoftwareProcess: ServiceStep[] = [
   {
     title: 'Technical scope',
     text: 'We map the systems involved, choose the architecture and define the integrations before writing code.',
-    detail: '~1 week',
+    detail: 'about 1 week',
   },
   {
     title: 'Working prototype',
     text: 'A working system on your real data in a separate environment, with a fixed scope. Your team tries it and gives feedback.',
-    detail: '~2 weeks',
+    detail: 'about 2 weeks',
   },
   {
     title: 'Production and support',
@@ -189,7 +189,7 @@ export const customSoftwareFaq: ServiceFaq[] = [
 export const customSoftwareForm: ServiceFormContent = {
   title: 'Tell us what you want to build',
   subtitle:
-    'Leave your contacts and a short description of the task. We will call or write back to set up a free 30-minute discovery call.',
+    'Leave your contact details and a short description of the task. We will call or write back to set up a free 30-minute discovery call.',
   needPlaceholder:
     'What do you need? For example: a customer portal connected to our CRM',
   submit: 'Discuss a project',

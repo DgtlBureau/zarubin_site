@@ -15,6 +15,7 @@ import {
   InstrumentIcons,
   InstrumentKey,
 } from '@/src/utils/DataLayers/InstrumentsIcon';
+import { visibleCaseSections } from '@/src/lib/caseSections/caseSections.mjs';
 import { MenuItems } from '@/src/utils/enums';
 import { getCaseMetadata } from '@/src/utils/getCaseMetadata';
 import { openGraphImage } from '@/src/utils/openGraphParams';
@@ -43,11 +44,9 @@ export const generateStaticParams = async () => {
   return posts.map((post) => ({ slug: post.slug }));
 };
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ slug: string }>;
-  }
-) {
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const params = await props.params;
   const post = getCaseContent(params.slug);
 
@@ -82,7 +81,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function CasePage(props: { params: Promise<{ slug: string }> }) {
+export default async function CasePage(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const slug = (await props.params).slug;
   const post = getCaseContent(slug);
 
@@ -150,14 +151,10 @@ export default async function CasePage(props: { params: Promise<{ slug: string }
     return `<ul class="${styles.tagList}">${tags}</ul>`;
   });
 
-  const paragraphs = allPosts
-    .split('## ')
-    .slice(1)
-    .map((p, index) => ({
-      index,
-      images: p.match(regexImage)?.join() || '',
-      content: '## ' + p.replace(regexImage, '').replace(/(^[ \t]*\n)/gm, ''),
-    }));
+  // Images are shown in the right column, so they are cut from the text.
+  const sections = visibleCaseSections(allPosts, description).map((section) =>
+    section.markdown.replace(regexImage, '').replace(/(^[ \t]*\n)/gm, ''),
+  );
 
   const caseStudySchema = {
     '@context': 'https://schema.org',
@@ -181,7 +178,7 @@ export default async function CasePage(props: { params: Promise<{ slug: string }
   return (
     <>
       <script
-        type="application/ld+json"
+        type='application/ld+json'
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(caseStudySchema),
         }}
@@ -217,12 +214,12 @@ export default async function CasePage(props: { params: Promise<{ slug: string }
               showOnLoad={true}
               className='flex flex-col gap-[40px]'
             >
-              {paragraphs.slice(1).map((p, index) => (
+              {sections.map((section, index) => (
                 <Markdown
                   key={index}
                   className={`${styles.markdown} flex w-full flex-col gap-[20px] font-inter`}
                 >
-                  {p.content}
+                  {section}
                 </Markdown>
               ))}
             </ScrollAnimationWrapper>

@@ -89,4 +89,4 @@ If a team is already building you an agent and they skipped or rushed this phase
 
 We run workflow capture as a standalone two-week engagement, fixed fee. At the end of it you decide whether to keep building with us or take the artifacts to your in-house team. Either way, the capture is what determines the outcome.
 
-[Book a discovery call](/#contacts)
+[Book a discovery call](/#request)

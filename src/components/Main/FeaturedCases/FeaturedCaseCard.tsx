@@ -69,7 +69,7 @@ export const FeaturedCaseCard = ({
         {/* Content */}
         <div className='flex h-full w-full flex-1 flex-col items-stretch rounded-b-[5px] bg-card-bg px-[16px] py-[16px] tablet:px-[20px]'>
           {/* Name */}
-          <span className='font-inter text-[11px] font-semibold uppercase tracking-[0.05em] text-text-dark/50'>
+          <span className='font-inter text-[11px] font-semibold uppercase tracking-[0.05em] text-text-dark/70'>
             {data.name}
           </span>
 

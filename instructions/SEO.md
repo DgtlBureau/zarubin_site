@@ -1,4 +1,4 @@
-# SEO thebrightbyte.com: спорт и развлечения
+# SEO thebrightbyte.com
 
 Дата: 29.10.2026. Заменяет SEO-стратегию от 20.01.2026 (compliance) и план SEO/GEO от 22.09.2026. Данные: Google Search Console за 29.07–26.10.2026.
 
@@ -6,13 +6,18 @@
 
 ## 1. Позиционирование
 
-The BrightByte делает софт и ИИ для спортивных клубов, лиг, академий и площадок: программы лояльности, билеты, CRM, мобильные приложения, интеграции и автоматизация. Собственный продукт в этой нише: Revanta.
+С 15.12.2026 по решению владельца главная продаёт две равные услуги: managed IT для малого и среднего бизнеса Irvine и Orange County и разработку на заказ. Спорт остаётся одной из отраслей и собственным продуктом Revanta.
 
 Что это значит для поиска:
 
-- Главная, разделы, Organization schema и llms.txt описывают спорт и развлечения. Сделано 29.10.2026.
-- Регуляторика и fintech остаются только в тегах кейсов и в уже написанных статьях. Новых compliance-материалов не пишем, главная на них не ссылается.
+- Главная отвечает за запросы по названию компании и за широкие фразы «IT company Irvine», «IT and software company». Точные фразы услуг остаются у страниц услуг: managed IT services Orange County у `/managed-it`, managed IT services Irvine и IT support Irvine у `/managed-it/irvine`, custom software development Irvine у `/custom-software-development`. В title главной их не ставим.
+- Title, description и описания в JSON-LD главной берутся из `pageMetadata.main`. Это же описание получают страницы без своих метаданных.
+- Тексты главной лежат в `src/data/home.ts`, страница собрана из блоков `src/components/Services`.
+- Спортивные запросы ведут на `/revanta` и статьи. За 17.06–13.12.2026 главная не получила в отчёте ни одного показа по спортивным запросам, поэтому смена темы главной их не задевает. Ссылки на `/revanta` в шапке, в футере и в блоке отраслей и ссылки на спортивные статьи в футере сохраняем.
+- Regfo и fintech остаются в кейсах и статьях. Новых compliance-материалов не пишем.
 - Один бренд продукта: Revanta, software by The BrightByte. Virazh, Tribune и BCT на сайте не упоминаются.
+- Лента статей с главной убрана. Полный список статей обычными ссылками стоит внизу `/playbook` (`ArticleIndex`): пагинация там работает в браузере, и без этого списка у 50 с лишним статей нет ни одной внутренней ссылки. Не удалять.
+- Часы работы убраны из JSON-LD, пока владелец их не подтвердит. Они должны совпадать с карточкой Google.
 
 ## 2. Где мы сейчас
 
@@ -61,15 +66,15 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 | Youth sports | youth sports registration software | `/revanta/sportschool` | youth_sports_trauma_article, organise_tournament_software |
 | Club websites | sports club website builder | `/revanta/sites` | sports-club-website-disaster-court |
 | Merch | team store software | `/revanta/ecom` | нет, низкий приоритет |
-| AI in sport | ai sports analytics, ai sports coach | главная, `/cases` | How-AI-is-revolutionising-performance-in-sport, ai-transforming-real-time-coaching, How-sports-analytics-works |
-| Agency | sports software development company, fan app development | главная, `/comparison`, `/cases` | кейсы Torpedo, Norilsk, FCDM, Stocks Soccer |
+| AI in sport | ai sports analytics, ai sports coach | `/cases` | How-AI-is-revolutionising-performance-in-sport, ai-transforming-real-time-coaching, How-sports-analytics-works |
+| Agency | sports software development company, fan app development | `/comparison`, `/cases` | кейсы Torpedo, Norilsk, FCDM, Stocks Soccer |
 
 ## 4. Метаданные
 
 Правила для title и description:
 
 - Title до 60 знаков, ключ в начале, бренд в конце через вертикальную черту.
-- Description до 155 знаков, включает ключ и одну конкретику: вид спорта, что делает продукт, с какого года работаем.
+- Description до 155 знаков, включает ключ и одну конкретику: цену, город, вид спорта, что делает продукт, с какого года работаем.
 - На продуктовых страницах Revanta H1 равен категории плюс выгода, без слоганов.
 - Статьи: title называет формат и год, если это сравнение или список: «Best CRM for Sports Clubs & Teams (2026): 7 Tools Compared».
 
@@ -77,8 +82,8 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 
 ## 5. Схемы
 
-- Organization с `@id`, legalName The BrightByte Capital LLC, brand Revanta, knowsAbout про спорт. Файл `src/utils/organizationSchema.ts`.
-- ProfessionalService с каталогом услуг: лояльность, билеты, CRM и интеграции, мобильные приложения, ИИ-агенты, аудит безопасности агентов.
+- Organization с `@id`, legalName The BrightByte Capital LLC, brand Revanta, knowsAbout: сначала ИТ-поддержка и разработка, затем спорт. Файл `src/utils/organizationSchema.ts`.
+- ProfessionalService с каталогом услуг: managed IT с ценой, разработка на заказ, ИИ и автоматизация, софт для спортивных клубов. На главной ещё WebSite и FAQPage.
 - Страницы Revanta: SoftwareApplication, FAQPage, BreadcrumbList, связаны с организацией через `isPartOf`.
 - Кейсы: вид спорта в title, description и тегах.
 - JobPosting: отрасль Sports Technology, Entertainment, Artificial Intelligence.
@@ -132,7 +137,7 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 
 ## 9. Локальные услуги: Irvine и Orange County
 
-Добавлено 14.12.2026. Отдельный кластер, который не меняет спортивное позиционирование главной.
+Добавлено 14.12.2026. С 15.12.2026 эти две услуги стоят и на главной, см. раздел 1.
 
 | Страница | Главная фраза | Дополнительные фразы |
 |---|---|---|
@@ -151,7 +156,7 @@ ai-audit-trail-architecture-compliance даёт 9 400 показов на поз
 - Часы поддержки и время реакции в цифрах не заданы. По решению владельца от 14.12.2026 в блоке цены и в FAQ написано, что они закрепляются в service level agreement (SLA), который входит в договор.
 - Кнопка «Free strategy session» убрана из шапки и мобильного меню всего сайта 14.12.2026: владелец считает, что она себя не оправдала.
 - Состав «входит в цену» и «оплачивается отдельно» на `/managed-it` составлен по практике конкурентов и ждёт подтверждения владельца.
-- Телефон в шапке показан на `/managed-it` и на вложенных страницах городов и отраслей.
+- Телефон в шапке показан на главной, на `/managed-it` и на вложенных страницах городов и отраслей.
 - Медицинские и стоматологические офисы владелец решил не брать из-за регулирования. На страницах managed IT нет блока про HIPAA и нет обещаний по CMMC и ITAR.
 
 ### Конкуренты в выдаче, обзор 14.12.2026
@@ -223,7 +228,7 @@ Managed IT, по убыванию приоритета:
 | Страницы в выдаче длиннее 800 слов | Подтверждена как тенденция: 17 из 24 длиннее 1000 слов, но попадаются и страницы на 570–850 |
 | Отраслевые страницы пишут на уровне округа | Частично опровергнута: AdVran держит 53 адреса «отрасль × город», BRITECITY закрывает такие страницы от индексации |
 | Страницы для производства сосредоточены на оборонных требованиях | Подтверждена: CMMC упомянут на шести из семи страниц |
-| Отраслевые страницы стоят в выпадающем меню Industries | Подтверждена для девяти провайдеров. Мы меню не расширяем, потому что главная сайта посвящена спорту |
+| Отраслевые страницы стоят в выпадающем меню Industries | Подтверждена для девяти провайдеров. Мы меню не расширяем, ссылки на отрасли стоят на главной, в футере и на `/managed-it` |
 | Собственную разработку почти никто из местных провайдеров не предлагает | Частично опровергнута: четверо из двадцати её упоминают, в Irvine это Technijian. Писать «единственные» нельзя |
 | У оптовой торговли и логистики меньше отраслевых страниц, чем у строительства и производства | Подтверждена: 5 сайтов из 20 при 9 и 12 |
 

@@ -45,10 +45,12 @@ export const ThankYou = () => {
   // access to the query string.
   const [service, setService] = useState('');
   const [sub, setSub] = useState('');
+  const [fromHome, setFromHome] = useState(false);
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     setService(query.get('service') ?? '');
     setSub(query.get('page') ?? '');
+    setFromHome(query.get('from') === 'home');
   }, []);
 
   // Own keys only: ?service=constructor must not reach Object.prototype
@@ -57,11 +59,12 @@ export const ThankYou = () => {
       ? NEXT_STEPS[service]
       : DEFAULT_STEPS;
   const { steps } = entry;
-  // Back to the city or industry page the form was sent from, if the
-  // service has such a page; any other value leads to the service page
-  const back = entry.subPages?.includes(sub)
+  // Back to the page the form was sent from: home, a city or industry page
+  // the service really has, or the service page
+  const servicePage = entry.subPages?.includes(sub)
     ? `${entry.back}/${sub}`
     : entry.back;
+  const back = fromHome ? '/' : servicePage;
 
   return (
     <section className='bg-white py-[64px] text-text-dark tablet:py-[110px]'>

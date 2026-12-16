@@ -1,3 +1,4 @@
+import { ArticleIndex } from '@/src/components/PlaybookClient/ArticleIndex';
 import { PlaybookClient } from '@/src/components/PlaybookClient/PlaybookClient';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import { MenuItems } from '@/src/utils/enums';
@@ -16,7 +17,7 @@ export async function generateMetadata() {
     title,
     description,
     keywords,
-    rssPath: `${MenuItems.PLAYBOOK.toLowerCase()}/insights/rss`,
+    rssPath: `${MenuItems.PLAYBOOK.toLowerCase()}/insights/rss.xml`,
     alternatesTitle: 'The BrightByte Insights',
     ogUrlPath: `${MenuItems.PLAYBOOK.toLowerCase()}/insights`,
     ogType: 'article',
@@ -32,6 +33,7 @@ export default function InsightsPage() {
       <Suspense fallback={<div className='h-screen w-full bg-white'></div>}>
         <PlaybookClient data={sortedInsightsArticles} />
       </Suspense>
+      <ArticleIndex posts={sortedInsightsArticles} />
     </div>
   );
 }

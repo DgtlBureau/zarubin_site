@@ -1,22 +1,15 @@
 export const pageMetadata = {
   main: {
-    title: 'Fan Loyalty, Ticketing & Club Software | The BrightByte',
+    title: 'IT and Software Company in Irvine, CA | The BrightByte',
     description:
-      'Fan loyalty programs, ticketing, apps and CRM for sports clubs, leagues and venues. Integrations and automation from a team in sports tech since 2018.',
+      'The BrightByte is an IT and software company in Irvine, CA. We run IT for small and mid-sized businesses and have built custom software since 2018.',
     keywords: [
-      'fan loyalty program',
-      'sports ticketing software',
-      'sports club CRM',
-      'fan engagement app',
-      'sports club software',
-      'stadium ticketing system',
-      'sports league software',
-      'fan app development',
-      'sports data platform',
-      'CRM integration for sports clubs',
-      'entertainment venue software',
-      'AI agents for sports',
+      'IT company Irvine',
+      'IT and software company Irvine',
+      'IT support and software development',
+      'technology company Irvine',
       'The BrightByte',
+      'BrightByte',
     ],
   },
   playbook: {
@@ -129,8 +122,7 @@ export const pageMetadata = {
   },
   privacyPolicy: {
     title: 'Privacy Policy | The BrightByte',
-    description:
-      'How we handle personal data and comply with GDPR and CCPA.',
+    description: 'How we handle personal data and comply with GDPR and CCPA.',
     keywords: [
       'Privacy policy',
       'Data protection',

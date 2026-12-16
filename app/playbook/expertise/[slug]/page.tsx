@@ -1,5 +1,11 @@
 import NotFoundPage from '@/app/not-found';
+import {
+  ArticleFaq,
+  hasFaqSection,
+  validFaqItems,
+} from '@/src/components/ArticleFaq/ArticleFaq';
 import { Featured } from '@/src/components/Featured/Featured';
+import { getArticleDates } from '@/src/lib/articleDates/articleDates.mjs';
 import { articleMarkdownOptions } from '@/src/components/shared/MarkdownImage/MarkdownImage';
 import { SocialFollow } from '@/src/components/SocialFollow/SocialFollow';
 import { AuthorInfo } from '@/src/ui-kit/AuthorInfo/AuthorInfo';
@@ -9,15 +15,18 @@ import { AnchorHamburger } from '@/src/ui-kit/PostAnchors/AnchorHamburger';
 import { PostAnchors } from '@/src/ui-kit/PostAnchors/PostAnchors';
 import { ReadingProgressBar } from '@/src/ui-kit/ReadingProgressBar/ReadingProgressBar';
 import {
-    BASE_URL,
-    SEO_DESCRIPTION_SIZE,
-    SEO_TITLE_SIZE,
-    SITE_NAME
+  BASE_URL,
+  SEO_DESCRIPTION_SIZE,
+  SEO_TITLE_SIZE,
+  SITE_NAME,
 } from '@/src/utils/alias';
 import { cleanMetaTitle } from '@/src/utils/cleanMetaTitle';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import { MenuItems } from '@/src/utils/enums';
-import { generateFAQSchema, generateArticleSchema } from '@/src/utils/faqSchema';
+import {
+  generateFAQSchema,
+  generateArticleSchema,
+} from '@/src/utils/faqSchema';
 import { formattedDate } from '@/src/utils/formattedDate';
 import { getExpertiseMetadata } from '@/src/utils/getExpertiseMetadata';
 import { ideaMarking } from '@/src/utils/IdeaMarking/ideaMarking';
@@ -27,7 +36,6 @@ import { generateParagraphs } from '@/src/utils/postAnchors/postAnchors';
 import { postsSorting } from '@/src/utils/postsSorting';
 import fs from 'fs';
 import matter from 'gray-matter';
-import { DateTime } from 'luxon';
 import Markdown from 'markdown-to-jsx';
 import path from 'path';
 import styles from './Post.module.css';
@@ -80,11 +88,9 @@ const getPostContent = (slug: string) => {
   }
 };
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ slug: string }>;
-  }
-) {
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const params = await props.params;
   const post = getPostContent(params.slug);
 
@@ -106,10 +112,7 @@ export async function generateMetadata(
     SEO_DESCRIPTION_SIZE,
   );
 
-  const publishedDateISO = DateTime.fromFormat(
-    post.data.date,
-    'dd-MM-yyyy',
-  ).toISO();
+  const { published, modified } = getArticleDates(post.data);
 
   return {
     title,
@@ -125,16 +128,18 @@ export async function generateMetadata(
       title,
       description,
       url: `${BASE_URL}/${MenuItems.PLAYBOOK.toLowerCase()}/expertise/${slug}`,
-      modifiedTime: publishedDateISO,
-      publishedTime: publishedDateISO,
+      modifiedTime: modified ?? undefined,
+      publishedTime: published ?? undefined,
       authors: post.data.authorImage ? [post.data.authorImage] : null,
     },
     keywords,
   };
 }
 
-export default async function ExpertisePostPage(props: { params: Promise<{ slug: string }> }) {
-  const { slug } = (await props.params);
+export default async function ExpertisePostPage(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await props.params;
   const post = getPostContent(slug);
 
   if (!post) {
@@ -142,23 +147,36 @@ export default async function ExpertisePostPage(props: { params: Promise<{ slug:
   }
   const date = formattedDate(post.data.date);
 
-  const { tag, title, authorName, authorImage, downloadLink, readingTime, faq, image } =
-    post.data;
+  const {
+    tag,
+    title,
+    authorName,
+    authorImage,
+    downloadLink,
+    readingTime,
+    faq,
+    image,
+  } = post.data;
 
   // Generate structured data for SEO
-  const publishedDateISO = DateTime.fromFormat(post.data.date, 'dd-MM-yyyy').toISO() || '';
+  const articleDates = getArticleDates(post.data);
   const articleUrl = `${BASE_URL}/${MenuItems.PLAYBOOK.toLowerCase()}/expertise/${slug}`;
 
   const articleSchemaJson = generateArticleSchema({
     title,
     description: post.data.description,
     image,
-    datePublished: publishedDateISO,
+    datePublished: articleDates.published ?? '',
+    dateModified: articleDates.modified ?? undefined,
     authorName,
     url: articleUrl,
   });
 
-  const faqSchemaJson = faq ? generateFAQSchema(faq) : null;
+  const faqItems = validFaqItems(faq);
+  const faqSchemaJson =
+    faqItems.length > 0 ? generateFAQSchema(faqItems) : null;
+  // Rendered once: skipped when the article body has its own FAQ section.
+  const visibleFaqItems = hasFaqSection(post.content) ? [] : faqItems;
 
   const hashtagRegex = /#[A-Za-z_]+/g;
   const regexFont = /<font color='(.+?)'>(.+?)<\/font>/g;
@@ -242,6 +260,10 @@ export default async function ExpertisePostPage(props: { params: Promise<{ slug:
             >
               {allPosts}
             </Markdown>
+            <ArticleFaq
+              items={visibleFaqItems}
+              className={`${styles.markdown} font-inter`}
+            />
           </article>
           <SocialFollow />
           <div className='desktop:bp-0 relative z-[5] mt-[60px] pb-[20px]'>
@@ -254,14 +276,14 @@ export default async function ExpertisePostPage(props: { params: Promise<{ slug:
 
       {/* Structured data for SEO */}
       <script
-        id="article-schema"
-        type="application/ld+json"
+        id='article-schema'
+        type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: articleSchemaJson }}
       />
       {faqSchemaJson && (
         <script
-          id="faq-schema"
-          type="application/ld+json"
+          id='faq-schema'
+          type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: faqSchemaJson }}
         />
       )}

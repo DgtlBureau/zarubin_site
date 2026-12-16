@@ -1,6 +1,8 @@
 import { COMPANY } from '../data/company';
+import { MANAGED_IT_PRICE_FROM } from '../data/services/managedIt';
 import { BASE_URL } from './alias';
-import { localAreaServed } from './serviceSchema';
+import { pageMetadata } from './pageMetadata';
+import { localAreaServed, startingPrice } from './serviceSchema';
 
 // Street address is published only in the Google Business Profile; the site
 // and the markup name the city, state and ZIP code.
@@ -22,8 +24,7 @@ export function generateOrganizationSchema() {
     alternateName: 'BrightByte',
     url: BASE_URL,
     logo: `${BASE_URL}/assets/images/icons/favicon.svg`,
-    description:
-      'Fan loyalty programs, ticketing, apps and CRM for sports clubs, leagues and venues. Integrations and automation from a team in sports tech since 2018.',
+    description: pageMetadata.main.description,
     foundingDate: '2018',
     founder: {
       '@type': 'Person',
@@ -38,48 +39,33 @@ export function generateOrganizationSchema() {
       'https://www.linkedin.com/company/thebrightbyte/',
     ],
     knowsAbout: [
-      'Fan Loyalty Programs',
-      'Sports Ticketing',
-      'Sports Club CRM',
-      'Fan Engagement Apps',
-      'Facility and Rink Booking',
-      'RFM Segmentation',
-      'Push and SMS Campaigns',
-      'Sports Data Platforms',
-      'Payment and Ticketing Integrations',
+      'Managed IT Services',
+      'IT Support',
+      'Microsoft 365 Administration',
+      'Google Workspace Administration',
+      'Network and Wi-Fi Setup',
+      'Data Backup and Recovery',
+      'Custom Software Development',
+      'Web and Mobile Applications',
+      'System Integration',
       'Workflow Automation',
       'AI Agents',
-      'Multi-Agent Systems',
-      'Agentic Workflows',
-      'AI Agent Security',
-      'Prompt Injection Defense',
-      'MCP Servers',
-      'LLM Fine-Tuning',
       'RAG Systems',
-      'Vector Databases',
-      'Embeddings',
-      'Claude API',
-      'Anthropic SDK',
-      'Gemini API',
-      'Claude Code',
-      'Cursor AI',
-      'LangChain',
+      'Sports Club Software',
+      'Sports Ticketing',
+      'Fan Loyalty Programs',
     ],
-    areaServed: 'Worldwide',
+    areaServed: [
+      ...localAreaServed(),
+      { '@type': 'Country', name: 'United States' },
+    ],
     serviceType: [
-      'Fan Loyalty Program Development',
-      'Ticketing Platform Development',
-      'Sports Club CRM Implementation',
+      'Managed IT Services',
+      'Custom Software Development',
       'Mobile App Development',
       'System Integration and Automation',
       'AI Agent Development',
-      'LLM Fine-Tuning',
-      'RAG System Development',
-      'Multi-Agent System Development',
-      'MCP Server Infrastructure',
-      'AI Agent Security Audit',
-      'Managed IT Services',
-      'Custom Software Development',
+      'Sports Club Software',
     ],
     brand: [
       {
@@ -129,13 +115,14 @@ export function generateLocalBusinessSchema() {
     url: BASE_URL,
     logo: `${BASE_URL}/assets/images/icons/favicon.svg`,
     image: `${BASE_URL}/assets/images/icons/favicon.svg`,
-    description:
-      'Fan loyalty, ticketing, CRM, mobile apps and AI agents for sports clubs, leagues and entertainment venues. Managed IT services and custom software development for businesses in Irvine and Orange County, California. Software team since 2018.',
+    description: pageMetadata.main.description,
     address: postalAddress,
     telephone: COMPANY.phone,
     email: COMPANY.email,
-    priceRange: '$$$',
-    openingHours: 'Mo-Fr 09:00-18:00',
+    // Opening hours are left out until the owner confirms them; they must
+    // match the Google Business Profile.
+    priceRange: `From $${MANAGED_IT_PRICE_FROM} per user per month`,
+    parentOrganization: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       ...localAreaServed(),
       { '@type': 'Country', name: 'United States' },
@@ -144,10 +131,12 @@ export function generateLocalBusinessSchema() {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Sports Software, AI and Local IT Services',
+      name: 'IT Services and Software Development',
       itemListElement: [
         {
           '@type': 'Offer',
+          priceCurrency: 'USD',
+          priceSpecification: startingPrice(MANAGED_IT_PRICE_FROM),
           itemOffered: {
             '@type': 'Service',
             name: 'Managed IT Services',
@@ -170,57 +159,35 @@ export function generateLocalBusinessSchema() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Fan Loyalty Program',
-            description:
-              'Loyalty mechanics, points and rewards, RFM segmentation, push and SMS campaigns, tied to the ticketing and CRM of the club.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Ticketing Platform',
-            description:
-              'Ticket sales, season passes, QR entry and payments, integrated with the CRM and loyalty program of the club.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Sports Club CRM and Integrations',
-            description:
-              'CRM setup and integration with ticketing, payments, access control and marketing tools. Data syncs and automation on top.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Fan and Club Mobile Apps',
-            description:
-              'iOS and Android apps for fans, academies and venues: schedules, tickets, loyalty, bookings and content.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
             name: 'AI Agents and Automation',
             description:
-              'AI agents, RAG systems and fine-tuned models for club operations, support and content. Working prototype in weeks.',
+              'AI assistants, document search and automation of manual work, connected to the systems a company already uses.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'AI Agent Security Audit',
+            name: 'Sports Club Software',
+            url: `${BASE_URL}/revanta`,
             description:
-              'Threat modeling, prompt-injection testing, MCP server review and remediation plan for production AI agents.',
+              'Revanta, software by The BrightByte for registration, ticketing, fan loyalty and facility booking.',
           },
         },
       ],
     },
+  };
+}
+
+/** Site name for search results, with the spellings people type. */
+export function generateWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${BASE_URL}/#website`,
+    name: 'The BrightByte',
+    alternateName: ['BrightByte', 'Bright Byte'],
+    url: `${BASE_URL}/`,
+    publisher: { '@id': `${BASE_URL}/#organization` },
   };
 }

@@ -20,6 +20,7 @@ export const FooterLinksInfo = () => {
               target='_blank'
               rel='noopener'
               href='https://www.linkedin.com/company/thebrightbyte/'
+              aria-label='The BrightByte on LinkedIn'
             >
               <LinkedInIcon className='h-[32px] w-[auto]' />
             </Link>
@@ -41,6 +42,7 @@ export const FooterLinksInfo = () => {
             target='_blank'
             rel='noopener'
             href='https://www.linkedin.com/company/thebrightbyte/'
+            aria-label='The BrightByte on LinkedIn'
           >
             <LinkedInIcon className='h-[32px] w-[auto]' />
           </Link>

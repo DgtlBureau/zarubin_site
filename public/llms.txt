@@ -1,6 +1,15 @@
 # thebrightbyte.com
 
-> The BrightByte (The BrightByte Capital LLC, USA) builds compliance-first AI systems for regulated industries and makes two software products: Revanta, sports club software, and Regfo, an AI regulatory workspace for biotech.
+> The BrightByte (The BrightByte Capital LLC, USA) is an IT and software company based in Irvine, California. It provides managed IT services to small and mid-sized businesses in Orange County from $55 per user per month and builds custom software. Software team since 2018. It also makes two products: Revanta, sports club software, and Regfo, an AI regulatory workspace for biotech.
+
+## Local services in Irvine and Orange County, California
+- [Managed IT services](https://thebrightbyte.com/managed-it): fixed-fee IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton and the rest of Orange County. Covers help desk and user support, employee onboarding and offboarding, Microsoft 365 and Google Workspace, email, domains and DNS, computers and mobile devices, network and Wi-Fi, cloud and servers, security, backup and recovery, business software, vendor management, plus integrations and automation built by the same team. From $55 per user per month. The BrightByte is based in Irvine and has no offices in other Orange County cities.
+- [IT support for construction companies in Orange County](https://thebrightbyte.com/managed-it/construction): office, job-site trailers, phones and tablets of crews, protection against payment fraud by email, integrations between estimating, project and accounting software.
+- [IT support for wholesale distributors and logistics companies in Orange County](https://thebrightbyte.com/managed-it/wholesale-logistics): warehouse Wi-Fi, handheld scanners, label printers, ERP access and backups, integrations between the ERP, orders, shipping and accounting.
+- [IT support for manufacturers in Orange County](https://thebrightbyte.com/managed-it/manufacturing): office and shop floor computers, separate network for production equipment, backups of the ERP and drawings, help with customer security questionnaires. For commercial manufacturers; CMMC and ITAR compliance is not offered.
+- [Managed IT services in Irvine](https://thebrightbyte.com/managed-it/irvine): the same service in the city where The BrightByte is based, for professional firms, finance offices and wholesalers with 10 to 99 people, including the Irvine Business Complex and the Irvine Spectrum.
+- [Managed IT services in Anaheim](https://thebrightbyte.com/managed-it/anaheim), [IT support in Santa Ana](https://thebrightbyte.com/managed-it/santa-ana), [managed IT services in the city of Orange](https://thebrightbyte.com/managed-it/orange), [IT support in Fullerton](https://thebrightbyte.com/managed-it/fullerton): the same service for companies with 10 to 99 people in each city, with remote help and on-site visits from Irvine.
+- [Custom software development](https://thebrightbyte.com/custom-software-development): web and mobile applications, internal tools, integrations and AI features. Discovery call, technical scope in about a week, working prototype in about two weeks. Fixed price or monthly retainer.
 
 ## Revanta — sports club software
 Revanta is sports club software by The BrightByte — registration, ticketing, fan loyalty and facility booking for clubs, academies and rinks. It is modular: one profile per person (player, parent, fan, renter) across every product.
@@ -30,19 +39,10 @@ Revanta is sports club software by The BrightByte — registration, ticketing, f
 - Compliance baked into architecture from day one (audit trails, explainability, data governance), not bolted on after launch.
 - 50+ projects shipped since 2018 across 5+ regulated industries.
 - AI agent development for regulated workflows (KYC/AML, document processing, workflow automation with audit trails).
-- RAG systems over sensitive data (HIPAA-compliant, SOC 2-ready, with citations and access controls).
+- RAG systems over sensitive data with citations and access controls.
 - LLM fine-tuning for domain-specific compliance use cases.
 - Industries: FinTech (PCI DSS, DORA), Biotech & Pharma (FDA, ICH), Healthcare (HIPAA), Legal & Field Services.
 - Frameworks: EU AI Act, DORA, HIPAA, SOC 2 Type II, PCI DSS, FDA / ICH, 21 CFR Part 11.
-
-## Local services in Irvine and Orange County, California
-- [Managed IT services](https://thebrightbyte.com/managed-it): fixed-fee IT support for small and mid-sized businesses in Irvine, Costa Mesa, Newport Beach, Tustin, Santa Ana, Anaheim, Orange, Fullerton and the rest of Orange County. Covers help desk and user support, employee onboarding and offboarding, Microsoft 365 and Google Workspace, email, domains and DNS, computers and mobile devices, network and Wi-Fi, cloud and servers, security, backup and recovery, business software, vendor management, plus integrations and automation built by the same team. From $55 per user per month. The BrightByte is based in Irvine and has no offices in other Orange County cities.
-- [IT support for construction companies in Orange County](https://thebrightbyte.com/managed-it/construction): office, job-site trailers, phones and tablets of crews, protection against payment fraud by email, integrations between estimating, project and accounting software.
-- [IT support for wholesale distributors and logistics companies in Orange County](https://thebrightbyte.com/managed-it/wholesale-logistics): warehouse Wi-Fi, handheld scanners, label printers, ERP access and backups, integrations between the ERP, orders, shipping and accounting.
-- [IT support for manufacturers in Orange County](https://thebrightbyte.com/managed-it/manufacturing): office and shop floor computers, separate network for production equipment, backups of the ERP and drawings, help with customer security questionnaires. For commercial manufacturers; CMMC and ITAR compliance is not offered.
-- [Managed IT services in Irvine](https://thebrightbyte.com/managed-it/irvine): the same service in the city where The BrightByte is based, for professional firms, finance offices and wholesalers with 10 to 99 people, including the Irvine Business Complex and the Irvine Spectrum.
-- [Managed IT services in Anaheim](https://thebrightbyte.com/managed-it/anaheim), [IT support in Santa Ana](https://thebrightbyte.com/managed-it/santa-ana), [managed IT services in the city of Orange](https://thebrightbyte.com/managed-it/orange), [IT support in Fullerton](https://thebrightbyte.com/managed-it/fullerton): the same service for companies with 10 to 99 people in each city, with remote help and on-site visits from Irvine.
-- [Custom software development](https://thebrightbyte.com/custom-software-development): web and mobile applications, internal tools, integrations and AI features. Discovery call, technical scope in about a week, working prototype in about two weeks. Fixed price or monthly retainer.
 
 ## Key content
 - [Best CRM software for sports clubs and teams](https://thebrightbyte.com/playbook/expertise/The-best-CRM)

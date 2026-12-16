@@ -91,7 +91,6 @@ export const managedItCityPages: CityPage[] = [
       'IT support Irvine',
       'IT support Irvine CA',
       'IT services Irvine',
-      'IT company Irvine',
       'managed service provider Irvine',
       'outsourced IT Irvine',
       'Microsoft 365 support Irvine',

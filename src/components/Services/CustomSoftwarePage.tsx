@@ -11,10 +11,7 @@ import {
   customSoftwareTasks,
   customSoftwareTestimonials,
 } from '@/src/data/services/customSoftware';
-import { getPublicImageAspect } from '@/src/utils/publicImageSize';
 import Link from 'next/link';
-import { FeaturedCaseCard } from '../Main/FeaturedCases/FeaturedCaseCard';
-import { FEATURED_CASES } from '../Main/FeaturedCases/FeaturedCases';
 import {
   CardGrid,
   Faq,
@@ -27,12 +24,7 @@ import {
   Testimonials,
 } from './ServiceBlocks';
 import { ServiceLeadForm } from './ServiceLeadForm';
-
-// Non-sports cases in the order of the brief: field service, fintech, biotech.
-const CASE_ORDER = ['personiway', 'jedipay', 'regfo'];
-const cases = CASE_ORDER.map((slug) =>
-  FEATURED_CASES.find((item) => item.slug === slug),
-).filter((item) => item !== undefined);
+import { SoftwareCases } from './SoftwareCases';
 
 export const CustomSoftwarePage = () => (
   <>
@@ -54,15 +46,7 @@ export const CustomSoftwarePage = () => (
       title={customSoftwareCases.title}
       intro={customSoftwareCases.text}
     >
-      <div className='grid grid-cols-1 gap-[24px] tablet:grid-cols-2 desktop:grid-cols-3'>
-        {cases.map((item) => (
-          <FeaturedCaseCard
-            key={item.slug}
-            data={item}
-            bannerAspect={getPublicImageAspect(item.bannerImage)}
-          />
-        ))}
-      </div>
+      <SoftwareCases />
       <Link href='/cases' className={`mt-[24px] inline-block ${TEXT_LINK}`}>
         All cases &rarr;
       </Link>

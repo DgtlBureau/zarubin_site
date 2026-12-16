@@ -1,3 +1,4 @@
+import { ArticleIndex } from '@/src/components/PlaybookClient/ArticleIndex';
 import { PlaybookClient } from '@/src/components/PlaybookClient/PlaybookClient';
 import { contentTrimming } from '@/src/utils/contentTrimming';
 import { MenuItems } from '@/src/utils/enums';
@@ -16,7 +17,7 @@ export async function generateMetadata() {
     title,
     description,
     alternatesTitle: 'The BrightByte Expertise',
-    rssPath: `${MenuItems.PLAYBOOK.toLowerCase()}/expertise/rss`,
+    rssPath: `${MenuItems.PLAYBOOK.toLowerCase()}/expertise/rss.xml`,
     keywords,
     ogUrlPath: `${MenuItems.PLAYBOOK.toLowerCase()}/expertise`,
     ogType: 'article',
@@ -28,8 +29,11 @@ const sortedExpertiseArticles = postsSorting(expertiseArticles);
 
 export default function ExpertisePage() {
   return (
-    <Suspense fallback={<div className='h-screen w-full bg-white'></div>}>
-      <PlaybookClient data={sortedExpertiseArticles} />
-    </Suspense>
+    <div className='w-full'>
+      <Suspense fallback={<div className='h-screen w-full bg-white'></div>}>
+        <PlaybookClient data={sortedExpertiseArticles} />
+      </Suspense>
+      <ArticleIndex posts={sortedExpertiseArticles} />
+    </div>
   );
 }

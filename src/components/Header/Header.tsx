@@ -66,7 +66,7 @@ export const Header = ({
   const pathname = usePathname();
 
   const isBonusePage = pathname === Hide.BONUSES;
-  const showPhone = pathname.startsWith('/managed-it');
+  const showPhone = pathname === '/' || pathname.startsWith('/managed-it');
 
   const handleChangeActiveMenu = (isActive: boolean, kind?: SubmenuKind) => {
     if (kind) setSubmenuKind(kind);
@@ -152,7 +152,7 @@ export const Header = ({
             </nav>
             {/* Local IT buyers call first: 8 of 9 managed IT providers in
                 Orange County keep the phone in the header. Shown on the
-                managed IT pages only. */}
+                home page and the managed IT pages. */}
             {showPhone && (
               <PhoneLink
                 place='header'

@@ -1,11 +1,7 @@
 [
   {
     "source": "/blog",
-    "destination": "/insights"
-  },
-  {
-    "source": "/playbook/insights/top-10-information-security-practices",
-    "destination": "/playbook/expertise/Information-security-products"
+    "destination": "/playbook/insights"
   },
   {
     "source": "/playbook/insights/eu-cyber-resilience-act-2027",
@@ -89,23 +85,23 @@
   },
   {
     "source": "/revanta/en/products/virazh-sports-school",
-    "destination": "/revanta/youth-sports-club-software"
+    "destination": "/revanta/sportschool"
   },
   {
     "source": "/revanta/en/products/virazh-loyalty",
-    "destination": "/revanta/sports-crm"
+    "destination": "/revanta/loyalty"
   },
   {
     "source": "/revanta/en/products/virazh-sites",
-    "destination": "/revanta/sports-club-website"
+    "destination": "/revanta/sites"
   },
   {
     "source": "/revanta/en/products/virazh-ecom",
-    "destination": "/revanta/club-merch-store"
+    "destination": "/revanta/ecom"
   },
   {
     "source": "/revanta_academy",
-    "destination": "/revanta/youth-sports-club-software"
+    "destination": "/revanta/sportschool"
   },
   {
     "source": "/revanta/privacy",

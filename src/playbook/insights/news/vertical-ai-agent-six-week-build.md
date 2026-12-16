@@ -101,4 +101,4 @@ We tell clients up front: if you cannot have an honest conversation with your te
 
 Book a 30-minute call. We will tell you whether your workflow is stable enough to encode, whether the outcome math works at your volume, and whether we should even quote a build. About half the calls end with "not yet, here is what to fix first." That is fine. We would rather lose the deal than ship an agent that misses the number.
 
-[Book a discovery call](/#contacts)
+[Book a discovery call](/#request)

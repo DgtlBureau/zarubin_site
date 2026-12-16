@@ -46,6 +46,14 @@ export interface ServiceHeroContent {
   secondary?: { href: string; label: string };
 }
 
+/** One option of the "What do you need?" question in the home page form. */
+export interface ServiceChoice {
+  slug: ServiceSlug | 'other';
+  /** Name written to the lead message. */
+  serviceName: string;
+  label: string;
+}
+
 export interface ServiceFormContent {
   title: string;
   subtitle: string;

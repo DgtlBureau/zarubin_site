@@ -328,7 +328,7 @@ export const managedItFaq: ServiceFaq[] = [
 export const managedItForm: ServiceFormContent = {
   title: 'Tell us about your IT',
   subtitle:
-    'Leave your contacts and a few words about the company. We will call or write back to set up a free 30-minute call.',
+    'Leave your contact details and a few words about the company. We will call or write back to set up a free 30-minute call.',
   needPlaceholder:
     'What do you need? For example: 20 people, Microsoft 365, no IT person',
   submit: 'Get a quote',

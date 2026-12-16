@@ -3,12 +3,32 @@
 import { MenuItems } from '@/src/utils/enums';
 import { underscopeReverter } from '@/src/utils/formatter/underscopeFormatter';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
-export const PlaybookHeading = () => {
-  const pathname = usePathname();
+const FILTER_CLASS =
+  'text-[18px] leading-[1.3] text-main-blue tablet:text-[20px] tablet:leading-[1.2]';
+
+// Query-string filters exist only in the browser; reading them suspends
+// rendering, so they sit in their own boundary and the H1 stays in the HTML.
+const PlaybookHeadingFilters = () => {
   const searchParams = useSearchParams();
   const subCategory = searchParams.get('sub-category');
   const tag = searchParams.get('tag');
+
+  return (
+    <>
+      <span className={FILTER_CLASS}>
+        {subCategory && `/ ${underscopeReverter(subCategory)}`}
+      </span>{' '}
+      <span className={FILTER_CLASS}>
+        {tag && `/ ${underscopeReverter(tag)}`}
+      </span>
+    </>
+  );
+};
+
+export const PlaybookHeading = () => {
+  const pathname = usePathname();
 
   const pathnameArr = pathname.split('/').filter((item) => item !== '');
   const pathTitle =
@@ -18,15 +38,12 @@ export const PlaybookHeading = () => {
 
   return (
     <div>
-      <h2 className='page-headings w-full text-center font-unbound uppercase leading-[1.16] tablet:leading-[1] laptop-big:text-start'>
+      <h1 className='page-headings w-full text-center font-unbound uppercase leading-[1.16] tablet:leading-[1] laptop-big:text-start'>
         {pathTitle}{' '}
-        <span className='text-[18px] leading-[1.3] text-main-blue tablet:text-[20px] tablet:leading-[1.2]'>
-          {subCategory && `/ ${underscopeReverter(subCategory)}`}
-        </span>{' '}
-        <span className='text-[18px] leading-[1.3] text-main-blue tablet:text-[20px] tablet:leading-[1.2]'>
-          {tag && `/ ${underscopeReverter(tag)}`}
-        </span>
-      </h2>
+        <Suspense>
+          <PlaybookHeadingFilters />
+        </Suspense>
+      </h1>
     </div>
   );
 };

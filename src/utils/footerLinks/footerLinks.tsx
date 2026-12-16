@@ -49,8 +49,14 @@ export const footerLinks: IFooters[] = [
     id: 2,
     title: 'Industries',
     links: [
-      { name: 'Finance & Fintech', link: '/cases/jedipay' },
+      { name: 'Construction', link: '/managed-it/construction' },
+      {
+        name: 'Wholesale & Logistics',
+        link: '/managed-it/wholesale-logistics',
+      },
+      { name: 'Manufacturing', link: '/managed-it/manufacturing' },
       { name: 'HVAC & Field Service', link: '/cases/personiway' },
+      { name: 'Finance & Fintech', link: '/cases/jedipay' },
       { name: 'Sports & Entertainment', link: '/cases/torpedo' },
       { name: 'Automotive', link: '/cases/kama' },
       { name: 'Enterprise & B2B', link: '/cases/oazis' },
@@ -72,15 +78,15 @@ export const footerLinks: IFooters[] = [
   },
   {
     id: 4,
-    title: 'Latest Articles',
+    title: 'Popular Articles',
     links: [
       {
         name: 'Why Your CTO Is Lying About AI',
         link: '/playbook/insights/why-your-cto-is-lying-about-ai',
       },
       {
-        name: 'AI Models War 2026',
-        link: '/playbook/insights/ai-models-war-2025-who-is-winning',
+        name: 'Fan Engagement Platforms',
+        link: '/playbook/insights/interactive-platforms-and-fan-engagement',
       },
       {
         name: 'AI for Real-Time Coaching',
@@ -91,8 +97,8 @@ export const footerLinks: IFooters[] = [
         link: '/playbook/expertise/why-low-code-became-a-trap-2025',
       },
       {
-        name: 'Building Projects That Scale',
-        link: '/playbook/expertise/building-projects-that-scale',
+        name: 'Choosing a CRM for a Sports Club',
+        link: '/playbook/expertise/How_to_choose_a_CRM_for_a_sports_club',
       },
       {
         name: 'Hockey Fan App on Game Day',

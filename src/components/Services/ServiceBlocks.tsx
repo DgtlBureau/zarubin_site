@@ -282,7 +282,9 @@ export const LinkCards = ({
   <ul
     className={cn(
       'grid grid-cols-1 gap-[16px] tablet:grid-cols-2 tablet:gap-[20px]',
-      links.length === 5 ? 'desktop:grid-cols-5' : 'desktop:grid-cols-4',
+      links.length === 5 && 'desktop:grid-cols-5',
+      links.length === 6 && 'desktop:grid-cols-3',
+      links.length !== 5 && links.length !== 6 && 'desktop:grid-cols-4',
     )}
   >
     {links.map((link) => (

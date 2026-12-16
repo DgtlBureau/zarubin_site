@@ -1,3 +1,4 @@
+import { ArticleIndex } from '@/src/components/PlaybookClient/ArticleIndex';
 import { PlaybookClient } from '@/src/components/PlaybookClient/PlaybookClient';
 import { SEO_DESCRIPTION_SIZE } from '@/src/utils/alias';
 import { contentTrimming } from '@/src/utils/contentTrimming';
@@ -28,8 +29,11 @@ const data = getAllArticles();
 
 export default function PlaybookPage() {
   return (
-    <Suspense fallback={<div className='h-screen w-full bg-white'></div>}>
-      <PlaybookClient data={data} />
-    </Suspense>
+    <div className='w-full'>
+      <Suspense fallback={<div className='h-screen w-full bg-white'></div>}>
+        <PlaybookClient data={data} />
+      </Suspense>
+      <ArticleIndex posts={data} />
+    </div>
   );
 }

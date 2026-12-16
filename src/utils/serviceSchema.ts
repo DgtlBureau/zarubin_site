@@ -41,6 +41,26 @@ interface ServiceSchemaInput {
   priceFrom?: number;
 }
 
+/** FAQPage for the questions shown on a page. */
+export const generateFaqSchema = (faq: ServiceFaq[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+});
+
+/** Starting price of managed IT, the same on every page that shows it. */
+export const startingPrice = (price: number) => ({
+  '@type': 'UnitPriceSpecification',
+  price,
+  priceCurrency: 'USD',
+  unitText: 'user per month',
+  description: 'Starting price',
+});
+
 /** Service + BreadcrumbList + FAQPage for one service page. */
 export function generateServicePageSchemas({
   meta,
@@ -79,13 +99,7 @@ export function generateServicePageSchemas({
       offers: {
         '@type': 'Offer',
         priceCurrency: 'USD',
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: priceFrom,
-          priceCurrency: 'USD',
-          unitText: 'user per month',
-          description: 'Starting price',
-        },
+        priceSpecification: startingPrice(priceFrom),
       },
     }),
     hasOfferCatalog: {
@@ -120,15 +134,5 @@ export function generateServicePageSchemas({
     })),
   };
 
-  const faqPage = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
-  };
-
-  return [service, breadcrumbs, faqPage];
+  return [service, breadcrumbs, generateFaqSchema(faq)];
 }

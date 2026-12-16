@@ -97,7 +97,7 @@ When developing an IT system for a niche like sports, experience and industry-sp
 - **User Experience for Athletes and Coaches**: Designing an intuitive interface that meets the needs of different user types is key for adoption and usage.
 - **Compliance and Data Security**: Sports platforms often deal with sensitive player data, requiring strict data privacy measures and regulatory compliance.
 
-Without this knowledge, the development process becomes guesswork, leading to costly errors and potential project failure. A cheap development team without experience in sports IT may overlook critical elements, compromising the platform’s functionality, security, and usability. [ For more details look here](https://thebrightbyte.com/expertise/How-sports-analytics-works).
+Without this knowledge, the development process becomes guesswork, leading to costly errors and potential project failure. A cheap development team without experience in sports IT may overlook critical elements, compromising the platform’s functionality, security, and usability. [ For more details look here](https://thebrightbyte.com/playbook/expertise/How-sports-analytics-works).
 
 ## The Impact of AI Copilot and Anthropic on Developer Rates and Quality
 

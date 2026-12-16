@@ -1,10 +1,14 @@
 import { MainPageComponent } from '@/src/components/MainPage/MainPage';
+import { JsonLd } from '@/src/components/Services/JsonLd';
+import { homeFaq } from '@/src/data/home';
 import {
   generateLocalBusinessSchema,
   generateOrganizationSchema,
+  generateWebSiteSchema,
 } from '@/src/utils/organizationSchema';
 import { pageMetadata } from '@/src/utils/pageMetadata';
 import { Seo } from '@/src/utils/Seo/Seo';
+import { generateFaqSchema } from '@/src/utils/serviceSchema';
 
 export async function generateMetadata() {
   return Seo({
@@ -16,23 +20,16 @@ export async function generateMetadata() {
   });
 }
 
-export default async function Home() {
-  const organizationSchema = generateOrganizationSchema();
-  const professionalServiceSchema = generateLocalBusinessSchema();
-
+export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(professionalServiceSchema),
-        }}
+      <JsonLd
+        schemas={[
+          generateWebSiteSchema(),
+          generateOrganizationSchema(),
+          generateLocalBusinessSchema(),
+          generateFaqSchema(homeFaq),
+        ]}
       />
       <MainPageComponent />
     </>

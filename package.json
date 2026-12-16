@@ -8,7 +8,7 @@
     "build": "next build",
     "build:export": "NEXT_OUTPUT_EXPORT=true next build && npm run generate-image-variants",
     "generate-image-variants": "node scripts/generate-image-variants.mjs",
-    "test": "node --test src/lib/imageVariants/imageVariants.test.mjs src/utils/imageSizes.test.mjs",
+    "test": "node --test src/lib/imageVariants/imageVariants.test.mjs src/utils/imageSizes.test.mjs src/lib/articleDates/articleDates.test.mjs src/lib/redirects/redirectRules.test.mjs src/lib/caseSections/caseSections.test.mjs",
     "generate-redirect-stubs": "node scripts/generate-redirect-stubs.mjs",
     "start": "next start",
     "lint": "next lint",

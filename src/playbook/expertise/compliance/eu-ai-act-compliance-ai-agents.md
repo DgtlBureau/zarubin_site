@@ -276,7 +276,7 @@ The August 2026 deadline may shift to December 2027. It may not. Either way, the
 
 ## How BrightByte approaches AI agent compliance
 
-We build AI agents for regulated industries, specifically fintech and compliance-heavy sectors. Every agent we ship includes Article 12 logging, human oversight interfaces, and the technical documentation the Act requires. For the full body of work, see our [compliance playbook](/playbook/expertise?sub-category=compliance). If you are staring at the checklist above and thinking "we need help," [reach out for a compliance architecture review](/contact).
+We build AI agents for regulated industries, specifically fintech and compliance-heavy sectors. Every agent we ship includes Article 12 logging, human oversight interfaces, and the technical documentation the Act requires. For the full body of work, see our [compliance playbook](/playbook/expertise?sub-category=compliance). If you are staring at the checklist above and thinking "we need help," [reach out for a compliance architecture review](/#request).
 
 ---
 

@@ -1,25 +1,43 @@
 'use client';
 
 import { COMPANY } from '@/src/data/company';
-import { REQUEST_ID } from '@/src/data/services/anchors';
-import { ServiceFormContent, ServiceSlug } from '@/src/data/services/types';
+import { REQUEST_ID, requestAnchor } from '@/src/data/services/anchors';
+import {
+  ServiceChoice,
+  ServiceFormContent,
+  ServiceSlug,
+} from '@/src/data/services/types';
 import { trackLead } from '@/src/utils/analytics';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PhoneLink } from './PhoneLink';
 
-// Lead form of the service pages: name, company, email, phone and one free
-// field; only name and email are required. The message goes to the same Telegram chat as the other site forms
-// (Cloudflare Worker on /api/telegram), with the service and the page address.
+// Lead form of the service pages and the home page: name, company, email,
+// phone and one free field; only name and email are required. The message
+// goes to the same Telegram chat as the other site forms (Cloudflare Worker
+// on /api/telegram), with the service and the page address. On the home page
+// the visitor chooses the service first.
 
-interface Props {
+interface ServicePageProps {
   slug: ServiceSlug;
   serviceName: string;
-  content: ServiceFormContent;
   /** Slug of a city or industry page under the service page. */
   subPage?: string;
+  choices?: undefined;
 }
+
+interface HomePageProps {
+  choices: ServiceChoice[];
+  slug?: undefined;
+  serviceName?: undefined;
+  subPage?: undefined;
+}
+
+type Props = { content: ServiceFormContent } & (
+  | ServicePageProps
+  | HomePageProps
+);
 
 const FIELD =
   'w-full rounded-none border-b border-white/25 bg-transparent pb-3 font-inter text-base text-white outline-none transition-colors placeholder:text-white/50 focus:border-white mobile-big:text-xl';
@@ -31,12 +49,39 @@ export const ServiceLeadForm = ({
   serviceName,
   content,
   subPage,
+  choices,
 }: Props) => {
   const router = useRouter();
   const [values, setValues] = useState(initial);
   const [website, setWebsite] = useState(''); // honeypot, humans never see it
   const [privacy, setPrivacy] = useState(true);
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
+
+  const [choice, setChoice] = useState('');
+
+  // Buttons of the home page link to #request-<service>. The click listener
+  // covers a second click on the same button, when the hash stays the same.
+  useEffect(() => {
+    if (!choices) return;
+    const select = (hash: string) => {
+      const match = choices.find(
+        (item) => `#${requestAnchor(item.slug)}` === hash,
+      );
+      if (match) setChoice(match.slug);
+    };
+    const onHashChange = () => select(window.location.hash);
+    const onClick = (e: MouseEvent) => {
+      const link = e.target instanceof Element && e.target.closest('a');
+      if (link) select(link.hash);
+    };
+    onHashChange();
+    window.addEventListener('hashchange', onHashChange);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      document.removeEventListener('click', onClick);
+    };
+  }, [choices]);
 
   const set =
     (key: keyof typeof initial) =>
@@ -47,7 +92,10 @@ export const ServiceLeadForm = ({
     e.preventDefault();
     // A city or industry page adds its own slug, so the thank-you page can
     // send the visitor back to it
-    const thanks = `/thank-you?service=${slug}${subPage ? `&page=${subPage}` : ''}`;
+    const service =
+      choices?.find((item) => item.slug === choice) ??
+      ({ slug, serviceName } as const);
+    const thanks = `/thank-you?service=${service.slug}${subPage ? `&page=${subPage}` : ''}${choices ? '&from=home' : ''}`;
     if (website) {
       router.push(thanks);
       return;
@@ -56,7 +104,7 @@ export const ServiceLeadForm = ({
 
     try {
       const message = [
-        `Service: ${serviceName}`,
+        `Service: ${service.serviceName}`,
         `Name: ${values.name}`,
         `Company: ${values.company || '-'}`,
         `Email: ${values.email}`,
@@ -72,7 +120,10 @@ export const ServiceLeadForm = ({
       });
       if (!res.ok) throw new Error(`Telegram request failed: ${res.status}`);
 
-      trackLead({ page: window.location.pathname, service: slug });
+      trackLead({
+        page: window.location.pathname,
+        service: service.slug ?? '',
+      });
       router.push(thanks);
     } catch (error) {
       console.error('Service lead form submission error:', error);
@@ -83,7 +134,18 @@ export const ServiceLeadForm = ({
   const sending = state === 'sending';
 
   return (
-    <section id={REQUEST_ID} className='w-full scroll-mt-[100px] bg-white'>
+    <section
+      id={REQUEST_ID}
+      className='relative w-full scroll-mt-[100px] bg-white'
+    >
+      {choices?.map((item) => (
+        <span
+          key={item.slug}
+          id={requestAnchor(item.slug)}
+          aria-hidden='true'
+          className='absolute top-0 scroll-mt-[100px]'
+        />
+      ))}
       <div className='mx-auto w-full max-w-[1480px] px-[16px] py-[56px] tablet:px-[40px] tablet:py-[80px]'>
         <div
           className='relative w-full overflow-hidden rounded-[24px] shadow-[0_30px_80px_-50px_rgba(1,18,57,0.6)] desktop:mx-auto desktop:max-w-[1400px]'
@@ -135,8 +197,35 @@ export const ServiceLeadForm = ({
               <input
                 type='hidden'
                 name='page'
-                value={subPage ? `/${slug}/${subPage}` : `/${slug}`}
+                value={`/${[slug, subPage].filter(Boolean).join('/')}`}
               />
+
+              {choices && (
+                <fieldset className='tablet:col-span-2'>
+                  <legend className='font-inter text-[16px] text-white/70 tablet:text-[17px]'>
+                    What do you need? *
+                  </legend>
+                  <div className='mt-[12px] flex flex-wrap gap-[10px]'>
+                    {choices.map((item) => (
+                      <label
+                        key={item.slug}
+                        className='relative cursor-pointer rounded-full border border-white/40 px-[20px] py-[10px] font-inter text-[16px] font-medium text-white transition-colors focus-within:ring-2 focus-within:ring-white focus-within:ring-offset-2 focus-within:ring-offset-[#0c1f5a] hover:border-white has-[:checked]:border-white has-[:checked]:bg-white has-[:checked]:text-[#0c1f5a]'
+                      >
+                        <input
+                          type='radio'
+                          name='service'
+                          value={item.slug}
+                          checked={choice === item.slug}
+                          onChange={() => setChoice(item.slug)}
+                          className='absolute inset-0 cursor-pointer opacity-0'
+                          required
+                        />
+                        {item.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
 
               <label className='sr-only' htmlFor='service-form-name'>
                 Full name

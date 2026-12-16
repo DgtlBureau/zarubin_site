@@ -1,5 +1,7 @@
 import fs from 'fs';
+import matter from 'gray-matter';
 import path from 'path';
+import { getArticleDates } from './src/lib/articleDates/articleDates.mjs';
 
 const config = {
   siteUrl: 'https://thebrightbyte.com',
@@ -10,6 +12,9 @@ const config = {
   changefreq: 'daily',
   priority: 1.0,
   sitemapSize: 5000,
+  // No build-time lastmod: articles get theirs from frontmatter below, and
+  // other pages have no reliable source, so they go without one.
+  autoLastmod: false,
   additionalPaths: async () => {
     const staticPages = [
       '/',
@@ -23,8 +28,6 @@ const config = {
       '/policy',
       '/investments',
       '/brief',
-      '/playbook/expertise/rss.xml',
-      '/playbook/insights/rss.xml',
       '/bonuses',
     ];
 
@@ -43,21 +46,30 @@ const config = {
       return arrayOfFiles;
     };
 
+    // Article URL with lastmod from frontmatter (`updated`, else `date`)
+    const articlePath = (category, file) => {
+      const { modified } = getArticleDates(
+        matter(fs.readFileSync(file, 'utf8')).data,
+      );
+      return {
+        loc: `/playbook/${category}/${path.basename(file, '.md')}`,
+        ...(modified ? { lastmod: modified } : {}),
+      };
+    };
+
     const expertiseDir = path.join(process.cwd(), 'src/playbook/expertise');
     const expertiseFiles = getAllMarkdownFiles(expertiseDir);
 
-    const dynamicExpertisePages = expertiseFiles.map((file) => {
-      const fileName = path.basename(file, '.md');
-      return `/playbook/expertise/${fileName}`;
-    });
+    const dynamicExpertisePages = expertiseFiles.map((file) =>
+      articlePath('expertise', file),
+    );
 
     const blogDir = path.join(process.cwd(), 'src/playbook/insights');
     const blogFiles = getAllMarkdownFiles(blogDir);
 
-    const dynamicBlogPages = blogFiles.map((file) => {
-      const fileName = path.basename(file, '.md');
-      return `/playbook/insights/${fileName}`;
-    });
+    const dynamicBlogPages = blogFiles.map((file) =>
+      articlePath('insights', file),
+    );
 
     const solutionsDir = path.join(process.cwd(), 'src/cases');
     const solutionsFiles = getAllMarkdownFiles(solutionsDir);
@@ -110,13 +122,13 @@ const config = {
         changefreq: 'daily',
         priority: 1.0,
       })),
-      ...dynamicExpertisePages.map((loc) => ({
-        loc,
+      ...dynamicExpertisePages.map((page) => ({
+        ...page,
         changefreq: 'daily',
         priority: 0.8,
       })),
-      ...dynamicBlogPages.map((loc) => ({
-        loc,
+      ...dynamicBlogPages.map((page) => ({
+        ...page,
         changefreq: 'daily',
         priority: 0.8,
       })),
@@ -143,14 +155,21 @@ const config = {
     '*.md',
     '/solutions',
     '/404',
-    '/test',
+    '*.xml',
     '/thank-you',
   ],
   robotsTxtOptions: {
     policies: [
       {
         userAgent: '*',
-        allow: ['/', '/*.js', '/*.css', '/_next/static/media/*', '*tag=*', '*sub-category=*'],
+        allow: [
+          '/',
+          '/*.js',
+          '/*.css',
+          '/_next/static/media/*',
+          '*tag=*',
+          '*sub-category=*',
+        ],
         disallow: [
           '/_next/data/*',
           '/_next/image*',

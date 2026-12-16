@@ -1,3 +1,15 @@
+import { BASE_URL } from './alias';
+
+const DEFAULT_ARTICLE_IMAGE = '/assets/images/info/default_image.jpg';
+const PUBLISHER_LOGO = '/assets/images/info/default_logo.png';
+
+/** Schema.org consumers need absolute URLs; site paths get the site origin. */
+export function toAbsoluteUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith('//')) return `https:${url}`;
+  return `${BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -42,7 +54,7 @@ export function generateArticleSchema({
     '@type': 'Article',
     headline: title,
     description,
-    image: image || '/assets/images/info/default_image.jpg',
+    image: toAbsoluteUrl(image || DEFAULT_ARTICLE_IMAGE),
     author: {
       '@type': 'Person',
       name: authorName,
@@ -52,7 +64,7 @@ export function generateArticleSchema({
       name: 'The BrightByte',
       logo: {
         '@type': 'ImageObject',
-        url: '/assets/images/info/default_logo.png',
+        url: toAbsoluteUrl(PUBLISHER_LOGO),
       },
     },
     datePublished,
@@ -96,7 +108,7 @@ export function generateCollectionPageSchema({
       name: 'The BrightByte',
       logo: {
         '@type': 'ImageObject',
-        url: '/assets/images/info/default_logo.png',
+        url: toAbsoluteUrl(PUBLISHER_LOGO),
       },
     },
     mainEntity: {
@@ -111,7 +123,7 @@ export function generateCollectionPageSchema({
           description: item.description,
           url: item.url,
           datePublished: item.datePublished,
-          image: item.image,
+          image: item.image ? toAbsoluteUrl(item.image) : undefined,
         },
       })),
     },

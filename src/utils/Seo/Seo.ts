@@ -1,7 +1,7 @@
 import {
-    BASE_URL,
-    DEFAULT_SEO_ALTERNATES_TITLE,
-    SITE_NAME
+  BASE_URL,
+  DEFAULT_SEO_ALTERNATES_TITLE,
+  SITE_NAME,
 } from '@/src/utils/alias';
 import { openGraphImage } from '@/src/utils/openGraphParams';
 import { Metadata } from 'next';
@@ -52,7 +52,7 @@ export function Seo({
             'application/rss+xml': [
               {
                 title: alternatesTitle || DEFAULT_SEO_ALTERNATES_TITLE,
-                url: `${BASE_URL}/${rssPath || 'rss'}`,
+                url: `${BASE_URL}/${rssPath || 'rss.xml'}`,
               },
             ],
           }
