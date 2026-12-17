@@ -1,7 +1,6 @@
 import { Footer } from '@/src/components/Footer/Footer';
 import { Header } from '@/src/components/Header/Header';
 import { HideOnRevanta } from '@/src/components/SiteChrome/HideOnRevanta';
-import { ToastProvider } from '@/src/components/ToastProvider';
 import { SEO_DESCRIPTION_SIZE } from '@/src/utils/alias';
 import { getArticlesList } from '@/src/utils/articlesMenu';
 import { contentTrimming } from '@/src/utils/contentTrimming';
@@ -91,7 +90,6 @@ export default function RootLayout({
           <Header {...headerMenu} />
         </HideOnRevanta>
         <main className='flex flex-col'>{children}</main>
-        <ToastProvider />
         <HideOnRevanta>
           <Footer />
         </HideOnRevanta>

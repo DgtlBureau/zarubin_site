@@ -18,7 +18,7 @@ import { Container } from '../shared/Container/Container';
 import { TEXT_LINK } from './ServiceBlocks';
 
 // What the monthly fee pays for and what it does not, in icons, under the
-// calculator of a city page. A short form of `managedItPricing`; the full
+// calculator of a city or industry page. A short form of `managedItPricing`; the full
 // list stays on the hub.
 
 interface Item {

@@ -2,7 +2,6 @@
 
 import Arrow from '@/public/assets/images/icons/arrow.svg';
 import { footerLinks } from '@/src/utils/footerLinks/footerLinks';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -52,16 +51,10 @@ export const FooterLinks = () => {
               {/* Always in the HTML, so search engines see the links; hidden
                   from sight and from the tab order while collapsed */}
               {hasMore && (
-                <motion.div
-                  initial={false}
-                  animate={{
-                    height: isExpanded ? 'auto' : 0,
-                    visibility: isExpanded ? 'visible' : 'hidden',
-                  }}
-                  transition={{ duration: 0.3 }}
-                  className='m-0 overflow-hidden p-0'
+                <div
+                  className={`grid transition-[grid-template-rows,visibility] duration-300 ${isExpanded ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
                 >
-                  <ul className='mt-[12px] flex flex-col gap-[12px]'>
+                  <ul className='flex min-h-0 flex-col gap-[12px] overflow-hidden before:block before:shrink-0'>
                     {remainingLinks.map((el, index) => (
                       <li key={index}>
                         {el.link ? (
@@ -80,7 +73,7 @@ export const FooterLinks = () => {
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </div>
               )}
               {hasMore && (
                 <button

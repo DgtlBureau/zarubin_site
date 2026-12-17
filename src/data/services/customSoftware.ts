@@ -279,7 +279,6 @@ export const customSoftwareForm: ServiceFormContent = {
   title: 'Tell us what you want to build',
   subtitle:
     'Leave your contact details and a short description of the task. We will call or write back to set up a free 30-minute discovery call.',
-  needPlaceholder:
-    'What do you need? For example: a customer portal connected to our CRM',
+  needPlaceholder: 'What do you need? For example: a customer portal',
   submit: 'Discuss a project',
 };

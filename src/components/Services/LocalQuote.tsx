@@ -1,19 +1,19 @@
 'use client';
 
 import { MANAGED_IT_PRICE, managedItMeta } from '@/src/data/services/managedIt';
-import { CityPage } from '@/src/data/services/types';
+import { ManagedItLocalPage } from '@/src/data/services/types';
 import { useState } from 'react';
 import { ServiceLeadForm } from './ServiceLeadForm';
 import { startingTotal, TeamPriceCalculator } from './TeamPriceCalculator';
 
-// Price calculator and lead form of a city page in one panel. The team
+// Price calculator and lead form of a city or industry page in one panel. The team
 // size goes to the lead message, which also says when the slider was not moved.
 
 const START = 25;
 
-type Props = Pick<CityPage, 'name' | 'slug' | 'form'>;
+type Props = Pick<ManagedItLocalPage, 'name' | 'slug' | 'form'>;
 
-export const CityQuote = ({ name, slug, form }: Props) => {
+export const LocalQuote = ({ name, slug, form }: Props) => {
   const [people, setPeople] = useState<number | null>(null);
 
   return (

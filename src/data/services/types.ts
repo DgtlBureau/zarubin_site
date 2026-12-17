@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 import { LocalSlug } from './managedItLocalSlugs';
 
 export type ServiceSlug = 'managed-it' | 'custom-software-development';
@@ -5,6 +6,7 @@ export type ServiceSlug = 'managed-it' | 'custom-software-development';
 export interface ServiceCard {
   title: string;
   text: string;
+  icon?: LucideIcon;
   /** Short list under the text: what the card covers. */
   items?: string[];
   /** Link under the card, for cards that lead to another page. */
@@ -34,8 +36,8 @@ export interface ServiceMeta {
   keywords: string[];
 }
 
-/** Photo of the place in the first screen, with the credit its license asks for. */
-export interface HeroPhoto {
+/** Photo with the credit its license asks for. */
+export interface CreditedPhoto {
   src: string;
   alt: string;
   /** What is in the photo, shown before the credit. */
@@ -58,7 +60,7 @@ export interface ServiceHeroContent {
   ctaNote?: string;
   /** Text link under the facts, to a block of the same page. */
   secondary?: { href: string; label: string };
-  photo?: HeroPhoto;
+  photo?: CreditedPhoto;
 }
 
 /** One option of the "What do you need?" question in the home page form. */
@@ -78,11 +80,6 @@ export interface ServiceFormContent {
 
 // Local pages under /managed-it: one page per city and one per industry.
 // There are no industry-by-city pages, see instructions/SEO.md, section 10.
-
-export interface LocalFact {
-  label: string;
-  value: string;
-}
 
 /** Link card to another page of the same service. */
 export interface PageLink {
@@ -105,6 +102,25 @@ export interface CardsContent {
   cards: ServiceCard[];
 }
 
+/** Drawing of the client's workplace in the service diagram. */
+export type FlowScene = 'office' | 'construction' | 'warehouse' | 'factory';
+
+/** Captions of the service diagram: who asks and the three outcomes. */
+export interface ServiceFlow {
+  scene: FlowScene;
+  place: string;
+  audience: string;
+  remote: string;
+  visit: string;
+  software: string;
+}
+
+/** Systems or data our developers connect with one other system. */
+export interface SystemLink {
+  from: string[];
+  to: string;
+}
+
 interface LocalPageBase {
   /** Last URL segment: /managed-it/<slug>. */
   slug: LocalSlug;
@@ -117,36 +133,32 @@ interface LocalPageBase {
   pageName: string;
   description: string;
   keywords: string[];
-  hero: ServiceHeroContent;
+  hero: ServiceHeroContent & { photo: CreditedPhoto };
+  flow: ServiceFlow;
+  /** Terms under the price lists that matter on this page. */
+  priceNote: string;
+  faqTitle: string;
   faq: ServiceFaq[];
   /** Slugs of other local pages to link from this one. */
   related: LocalSlug[];
   relatedTitle: string;
+  /** Card next to the questions, with the phone and the button. */
+  ask: { title: string; text?: string };
   form: ServiceFormContent;
 }
 
 export interface CityPage extends LocalPageBase {
   kind: 'city';
-  hero: ServiceHeroContent & { photo: HeroPhoto };
   /** City name for JSON-LD `areaServed`. */
   city: string;
   /** Which companies in the city the service is for. */
   audience: CardsContent;
   /** Districts we cover and how on-site work is arranged. */
   coverage: SplitContent;
-  /** Captions of the service diagram: who asks and the three outcomes. */
-  flow: { audience: string; remote: string; visit: string; software: string };
-  /** Terms under the price lists that matter in this city. */
-  priceNote: string;
 }
 
 export interface IndustryPage extends LocalPageBase {
   kind: 'industry';
-  /** Call to action in the middle of the page. */
-  cta: { title: string; text: string; button: string };
-  /** Short facts under the hero, written so each line answers a question. */
-  glanceTitle: string;
-  glance: LocalFact[];
   /** Who the page is for, for JSON-LD `audience`. */
   audienceName: string;
   /** Where IT fails in this kind of company. */
@@ -154,11 +166,11 @@ export interface IndustryPage extends LocalPageBase {
   /** What we manage for this kind of company. */
   scope: CardsContent;
   /** What our developers connect for this kind of company. */
-  integrations: SplitContent;
+  integrations: { title: string; text: string[]; links: SystemLink[] };
   /** Case study that fits the industry, linked under the integrations. */
   caseLink?: { href: string; label: string };
   /** One block that only this industry has. */
-  special: SplitContent;
+  special: SplitContent & { photo: CreditedPhoto };
 }
 
 export type ManagedItLocalPage = CityPage | IndustryPage;

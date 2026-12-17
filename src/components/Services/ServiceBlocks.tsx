@@ -1,7 +1,6 @@
 import { COMPANY } from '@/src/data/company';
 import {
-  HeroPhoto,
-  LocalFact,
+  CreditedPhoto,
   PageLink,
   ServiceCard,
   ServiceFaq,
@@ -12,6 +11,7 @@ import {
 import { REQUEST_ID } from '@/src/data/services/anchors';
 import { cn } from '@/src/lib/utils';
 import { FeedbackDataMain } from '@/src/utils/DataLayers/FeedbackData';
+import { Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PropsWithChildren } from 'react';
@@ -36,11 +36,62 @@ export const BUTTON_ON_DARK =
 const PILL =
   'w-fit rounded-full border border-white/20 bg-white/10 px-[16px] py-[7px] font-inter text-[13px] font-medium text-white/90 tablet:text-[15px]';
 
+/** Credit the photo licenses ask for, in the corner of the picture. */
+const PhotoCredit = ({
+  photo,
+  className,
+}: {
+  photo: CreditedPhoto;
+  className?: string;
+}) => (
+  <figcaption
+    className={cn(
+      'absolute bottom-[6px] right-[10px] rounded-[6px] bg-main-bg/70 px-[8px] py-[3px] font-inter text-[11px] leading-[1.4] text-white/85',
+      className,
+    )}
+  >
+    {photo.place}. Photo:{' '}
+    <a
+      href={photo.sourceUrl}
+      target='_blank'
+      rel='noopener noreferrer'
+      className='underline underline-offset-2'
+    >
+      {photo.author}
+    </a>
+    ,{' '}
+    <a
+      href={photo.licenseUrl}
+      target='_blank'
+      rel='license noopener noreferrer'
+      className='underline underline-offset-2'
+    >
+      {photo.license}
+    </a>
+    , cropped
+  </figcaption>
+);
+
+/** Rounded photo inside a content block. */
+export const BlockPhoto = ({ photo }: { photo: CreditedPhoto }) => (
+  <figure className='relative h-[240px] overflow-hidden rounded-[20px] tablet:h-[360px] laptop:h-full laptop:min-h-[420px]'>
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      fill
+      sizes='(min-width: 1200px) 45vw, 100vw'
+      style={{ objectPosition: photo.position }}
+      className='object-cover'
+    />
+    <PhotoCredit photo={photo} />
+  </figure>
+);
+
 /**
- * City photo of the first screen: a strip above the text on small screens, the
+ * Photo of the first screen: a strip above the text on small screens, the
  * right half on wide ones, fading into the dark blue on the side of the text.
  */
-const HeroPicture = ({ photo }: { photo: HeroPhoto }) => (
+const HeroPicture = ({ photo }: { photo: CreditedPhoto }) => (
   <figure className='relative order-first h-[150px] tablet:h-[220px] laptop:absolute laptop:inset-y-0 laptop:right-0 laptop:h-auto laptop:w-[52%]'>
     <Image
       src={photo.src}
@@ -49,30 +100,14 @@ const HeroPicture = ({ photo }: { photo: HeroPhoto }) => (
       priority
       fetchPriority='high'
       style={{ objectPosition: photo.position }}
-      sizes='(min-width: 1200px) 52vw, 100vw'
+      // Phones show a low strip, a smaller file is enough there
+      sizes='(min-width: 1200px) 52vw, (min-width: 768px) 100vw, 50vw'
       className='object-cover [mask-image:linear-gradient(to_bottom,#000_60%,transparent)] laptop:[mask-image:linear-gradient(to_right,transparent,#000_45%)]'
     />
-    <figcaption className='absolute bottom-[6px] right-[10px] rounded-[6px] bg-main-bg/70 px-[8px] py-[3px] font-inter text-[11px] leading-[1.4] text-white/85 laptop:bottom-[16px] laptop:right-[20px] laptop:text-[12px]'>
-      {photo.place}. Photo:{' '}
-      <a
-        href={photo.sourceUrl}
-        target='_blank'
-        rel='noopener noreferrer'
-        className='underline underline-offset-2'
-      >
-        {photo.author}
-      </a>
-      ,{' '}
-      <a
-        href={photo.licenseUrl}
-        target='_blank'
-        rel='license noopener noreferrer'
-        className='underline underline-offset-2'
-      >
-        {photo.license}
-      </a>
-      , cropped
-    </figcaption>
+    <PhotoCredit
+      photo={photo}
+      className='laptop:bottom-[16px] laptop:right-[20px] laptop:text-[12px]'
+    />
   </figure>
 );
 
@@ -261,6 +296,15 @@ export const CardGrid = ({
           onTint ? 'bg-white' : 'bg-card-bg',
         )}
       >
+        {card.icon && (
+          <span className='mb-[18px] flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-[#EAF0FF] text-main-blue'>
+            <card.icon
+              aria-hidden='true'
+              className='h-[26px] w-[26px]'
+              strokeWidth={1.75}
+            />
+          </span>
+        )}
         <h3 className='font-inter text-[18px] font-semibold leading-[1.3] text-text-dark'>
           {card.title}
         </h3>
@@ -279,6 +323,36 @@ export const CardGrid = ({
       </li>
     ))}
   </ul>
+);
+
+/** Titled list with check marks: what we go through, point by point. */
+export const CheckList = ({
+  title,
+  items,
+}: {
+  title: string;
+  items: string[];
+}) => (
+  <div>
+    <h3 className='font-inter text-[18px] font-semibold text-text-dark'>
+      {title}
+    </h3>
+    <ul className='mt-[12px] divide-y divide-text-dark/10'>
+      {items.map((item) => (
+        <li
+          key={item}
+          className='flex items-start gap-[14px] py-[12px] font-inter text-[16px] leading-[1.45] text-text-dark/85 tablet:text-[17px]'
+        >
+          <Check
+            aria-hidden='true'
+            className='mt-[2px] h-[20px] w-[20px] shrink-0 text-main-blue'
+            strokeWidth={2.25}
+          />
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 /** Paragraphs on the left, a titled list in a card on the right. */
@@ -302,25 +376,6 @@ export const Split = ({
   </div>
 );
 
-/** Short facts as label and value pairs, each line answers one question. */
-export const KeyFacts = ({ facts }: { facts: LocalFact[] }) => (
-  <dl className='grid grid-cols-1 gap-x-[40px] tablet:grid-cols-2'>
-    {facts.map((fact) => (
-      <div
-        key={fact.label}
-        className='flex flex-col gap-[4px] border-t border-text-dark/10 py-[16px] mobile-big:flex-row mobile-big:gap-[20px]'
-      >
-        <dt className='shrink-0 font-inter text-[15px] text-text-dark/60 mobile-big:w-[150px]'>
-          {fact.label}
-        </dt>
-        <dd className='font-inter text-[16px] font-medium leading-[1.45] text-text-dark'>
-          {fact.value}
-        </dd>
-      </div>
-    ))}
-  </dl>
-);
-
 /** Cards that lead to other pages of the same service. */
 export const LinkCards = ({
   links,
@@ -329,7 +384,7 @@ export const LinkCards = ({
 }: {
   links: PageLink[];
   onTint?: boolean;
-  /** City pages link to each other by name, without the same teasers. */
+  /** Local pages link to each other by name, without the same teasers. */
   namesOnly?: boolean;
 }) => (
   <ul
@@ -371,50 +426,6 @@ export const RequestButton = ({ label }: { label: string }) => (
   >
     {label}
   </a>
-);
-
-/** Call to action between content blocks: button to the form and the phone. */
-export const CtaBand = ({
-  title,
-  text,
-  button,
-}: {
-  title: string;
-  text: string;
-  button: string;
-}) => (
-  <section className='bg-white pb-[48px] tablet:pb-[72px]'>
-    <Container>
-      <div
-        className='flex flex-col gap-[24px] rounded-[20px] px-[24px] py-[32px] tablet:px-[40px] tablet:py-[40px] laptop:flex-row laptop:items-center laptop:justify-between laptop:gap-[48px]'
-        style={{
-          background:
-            'linear-gradient(160deg,#12296b 0%,#0c1f5a 55%,#081640 100%)',
-        }}
-      >
-        <div className='max-w-[720px]'>
-          <h2 className='font-inter text-[22px] font-semibold leading-[1.25] text-white tablet:text-[28px]'>
-            {title}
-          </h2>
-          <p className='mt-[10px] font-inter text-[16px] leading-[1.55] text-white/75 tablet:text-[17px]'>
-            {text}
-          </p>
-        </div>
-        <div className='flex shrink-0 flex-col gap-[12px] mobile-big:flex-row mobile-big:items-center mobile-big:gap-[24px] laptop:flex-col laptop:items-start laptop:gap-[12px]'>
-          <a href={`#${REQUEST_ID}`} className={BUTTON_ON_DARK}>
-            {button}
-          </a>
-          <span className='font-inter text-[15px] text-white/70 tablet:text-[16px]'>
-            or call{' '}
-            <PhoneLink
-              place='cta'
-              className='font-semibold text-white underline-offset-4 hover:underline'
-            />
-          </span>
-        </div>
-      </div>
-    </Container>
-  </section>
 );
 
 export const Steps = ({ steps }: { steps: ServiceStep[] }) => (

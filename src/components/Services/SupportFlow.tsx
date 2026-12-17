@@ -1,7 +1,8 @@
-import { CityPage } from '@/src/data/services/types';
+import { ServiceFlow } from '@/src/data/services/types';
 import { Code2, Headset, LucideIcon, MapPin, Wifi } from 'lucide-react';
+import { FlowSceneImage } from './FlowScenes';
 
-// The service as one picture: a request leaves the client's office, reaches
+// The service as one picture: a request leaves the client's workplace, reaches
 // the help desk and ends in one of three ways. The words are real text, so
 // search engines and screen readers get the same content as the eye.
 
@@ -11,7 +12,7 @@ const OUTCOMES: {
   title: string;
 }[] = [
   { key: 'remote', icon: Wifi, title: 'Solved remotely' },
-  { key: 'visit', icon: MapPin, title: 'Visit to your office' },
+  { key: 'visit', icon: MapPin, title: 'On-site visit' },
   { key: 'software', icon: Code2, title: 'Software projects' },
 ];
 
@@ -42,69 +43,17 @@ const Connector = ({ paths }: { paths: string[] }) => (
   </div>
 );
 
-// Windows of the two towers; the lit ones are where somebody is at work
-const windows = (x: number, y: number, cols: number, rows: number) =>
-  Array.from({ length: cols * rows }, (_, idx) => ({
-    x: x + (idx % cols) * 16,
-    y: y + Math.floor(idx / cols) * 18,
-    lit: (idx * 7 + cols) % 5 < 2,
-  }));
-
-const Office = () => (
-  <svg
-    aria-hidden='true'
-    viewBox='0 0 240 190'
-    className='mx-auto h-[150px] w-auto tablet:h-[180px]'
-  >
-    <path
-      d='M8 182H232'
-      stroke='#0c1f5a'
-      strokeWidth='3'
-      strokeLinecap='round'
-    />
-    <rect x='40' y='76' width='66' height='106' rx='4' fill='#3D63D9' />
-    <path d='M112 30l76-18v170h-76z' fill='#12296b' />
-    {windows(50, 88, 3, 5).map((w) => (
-      <rect
-        key={`a${w.x}-${w.y}`}
-        x={w.x}
-        y={w.y}
-        width='10'
-        height='11'
-        rx='1.5'
-        fill={w.lit ? '#F8AE3C' : '#7E9BEE'}
-      />
-    ))}
-    {windows(122, 44, 4, 7).map((w) => (
-      <rect
-        key={`b${w.x}-${w.y}`}
-        x={w.x}
-        y={w.y}
-        width='10'
-        height='11'
-        rx='1.5'
-        fill={w.lit ? '#F8AE3C' : '#3A539F'}
-      />
-    ))}
-    <path d='M22 182v-22M208 182v-24' stroke='#0c1f5a' strokeWidth='3' />
-    <circle cx='22' cy='152' r='13' fill='#8FB0F5' />
-    <circle cx='208' cy='148' r='15' fill='#8FB0F5' />
-  </svg>
-);
-
 const NODE_TITLE =
   'font-inter text-[20px] font-semibold leading-[1.3] text-text-dark tablet:text-[22px]';
 const NODE_TEXT =
   'mt-[6px] font-inter text-[15px] leading-[1.5] text-text-dark/70 tablet:text-[16px]';
 
-export const SupportFlow = ({ page }: { page: CityPage }) => (
+export const SupportFlow = ({ flow }: { flow: ServiceFlow }) => (
   <div className='grid grid-cols-1 gap-y-[12px] rounded-[20px] bg-[#EAF0FF] px-[20px] py-[32px] tablet:px-[40px] laptop:grid-cols-[minmax(0,5fr)_minmax(0,2fr)_minmax(0,4fr)_minmax(0,2fr)_minmax(0,6fr)] laptop:gap-x-[12px] laptop:py-[48px] desktop:px-[56px]'>
     <div className='self-center text-center'>
-      <Office />
-      <h3 className={`mt-[18px] ${NODE_TITLE}`}>Your office in {page.name}</h3>
-      <p className={`mx-auto max-w-[300px] ${NODE_TEXT}`}>
-        {page.flow.audience}
-      </p>
+      <FlowSceneImage scene={flow.scene} />
+      <h3 className={`mt-[18px] ${NODE_TITLE}`}>{flow.place}</h3>
+      <p className={`mx-auto max-w-[300px] ${NODE_TEXT}`}>{flow.audience}</p>
     </div>
 
     <Connector paths={['M0 150H100']} />
@@ -147,7 +96,7 @@ export const SupportFlow = ({ page }: { page: CityPage }) => (
               {title}
             </h3>
             <p className='mt-[3px] font-inter text-[15px] leading-[1.45] text-text-dark/70'>
-              {page.flow[key]}
+              {flow[key]}
             </p>
           </div>
         </li>

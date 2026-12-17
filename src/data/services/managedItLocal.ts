@@ -1,3 +1,22 @@
+import {
+  Building2,
+  Cable,
+  ClipboardPen,
+  DraftingCompass,
+  Factory,
+  FileQuestion,
+  FolderOpen,
+  HardHat,
+  KeyRound,
+  Keyboard,
+  MailWarning,
+  MonitorCog,
+  ShieldCheck,
+  RadioTower,
+  TabletSmartphone,
+  Warehouse,
+  WifiOff,
+} from 'lucide-react';
 import { PRICE_ID } from './anchors';
 import {
   MANAGED_IT_PRICE as price,
@@ -11,7 +30,6 @@ import {
   ManagedItLocalPage,
   PageLink,
   ServiceFormContent,
-  ServiceHeroContent,
 } from './types';
 
 // City and industry pages under /managed-it. Rules (instructions/SEO.md,
@@ -45,41 +63,32 @@ const PRICE_LINK = {
   label: 'See what the price includes',
 };
 
-const CITY_CTA = 'Get an exact price';
-const CITY_NOTE = 'The first step is a free 30-minute call.';
+const QUOTE_CTA = 'Get an exact price';
+const QUOTE_NOTE = 'The first step is a free 30-minute call.';
 
-const INDUSTRY_CTA = 'Book a free 30-minute call';
-const INDUSTRY_NOTE =
-  'We talk about your IT and the systems you use. After we review your setup, we send a fixed monthly price.';
-
-const cityHero = (
+const localHero = (
   content: Pick<
-    CityPage['hero'],
+    ManagedItLocalPage['hero'],
     'eyebrow' | 'h1' | 'lead' | 'facts' | 'photo'
   >,
-): CityPage['hero'] => ({
+): ManagedItLocalPage['hero'] => ({
   ...content,
-  cta: CITY_CTA,
-  ctaNote: CITY_NOTE,
+  cta: QUOTE_CTA,
+  ctaNote: QUOTE_NOTE,
   secondary: PRICE_LINK,
 });
 
-const industryHero = (
-  content: Pick<ServiceHeroContent, 'eyebrow' | 'h1' | 'lead' | 'facts'>,
-): ServiceHeroContent => ({
-  ...content,
-  cta: INDUSTRY_CTA,
-  ctaNote: INDUSTRY_NOTE,
-  secondary: PRICE_LINK,
-});
-
-const cityForm = (needPlaceholder: string): ServiceFormContent => ({
-  title: CITY_CTA,
+const localForm = (needPlaceholder: string): ServiceFormContent => ({
+  title: QUOTE_CTA,
   subtitle:
     'We will contact you to arrange a free 30-minute call. After we review your setup, we send a fixed monthly price.',
   needPlaceholder,
   submit: 'Send the request',
 });
+
+const ASK = {
+  title: 'Ask us anything else by phone or through the form.',
+};
 
 const link = (slug: LocalSlug, label: string) => ({
   href: localPagePath(slug),
@@ -106,7 +115,7 @@ export const managedItCityPages: CityPage[] = [
       'outsourced IT Irvine',
       'Microsoft 365 support Irvine',
     ],
-    hero: cityHero({
+    hero: localHero({
       eyebrow: 'Irvine, CA',
       h1: 'IT support for Irvine companies',
       lead: `We look after computers, email and backups for companies with 10 to 99 people. Your staff get one help desk, and you pay a fixed monthly fee from ${price} per user.`,
@@ -124,6 +133,8 @@ export const managedItCityPages: CityPage[] = [
       },
     }),
     flow: {
+      scene: 'office',
+      place: 'Your office in Irvine',
       audience:
         'Professional firms, finance offices and wholesalers with 10 to 99 people',
       remote: 'Accounts, email, updates and everyday questions.',
@@ -202,9 +213,9 @@ export const managedItCityPages: CityPage[] = [
       'wholesale-logistics',
     ],
     relatedTitle: 'Nearby cities and industries',
-    form: cityForm(
-      'For example: 25 people in Irvine, Microsoft 365, two new hires a month',
-    ),
+    faqTitle: 'Questions about IT support in Irvine',
+    ask: ASK,
+    form: localForm('For example: 25 people, Microsoft 365, two new hires'),
   },
   {
     kind: 'city',
@@ -223,7 +234,7 @@ export const managedItCityPages: CityPage[] = [
       'IT company Anaheim',
       'outsourced IT Anaheim',
     ],
-    hero: cityHero({
+    hero: localHero({
       eyebrow: 'Anaheim, CA',
       h1: 'IT services for Anaheim companies',
       lead: 'We run the help desk, email, computer updates and backups for companies with 10 to 99 people, for a fixed monthly fee. We are based in Irvine, about 15 miles away, and come to you when the work has to be done on site.',
@@ -241,6 +252,8 @@ export const managedItCityPages: CityPage[] = [
       },
     }),
     flow: {
+      scene: 'office',
+      place: 'Your office in Anaheim',
       audience:
         'Manufacturers, contractors and distributors with 10 to 99 people',
       remote: 'Passwords, mailboxes, updates and backup alerts.',
@@ -307,8 +320,10 @@ export const managedItCityPages: CityPage[] = [
     ],
     related: ['irvine', 'orange', 'fullerton', 'santa-ana', 'manufacturing'],
     relatedTitle: 'Nearby cities and industries',
-    form: cityForm(
-      'For example: 25 people in Anaheim, Microsoft 365, our IT person left',
+    faqTitle: 'Questions about IT support in Anaheim',
+    ask: ASK,
+    form: localForm(
+      'For example: 25 people, Microsoft 365, our IT person left',
     ),
   },
   {
@@ -329,7 +344,7 @@ export const managedItCityPages: CityPage[] = [
       'outsourced IT Santa Ana',
       'computer support Santa Ana',
     ],
-    hero: cityHero({
+    hero: localHero({
       eyebrow: 'Santa Ana, CA',
       h1: 'IT services for Santa Ana companies',
       lead: 'We take care of computers, email and backups and run a help desk for your staff, for a fixed monthly fee. We are based in Irvine, about 7 miles from the Santa Ana Civic Center.',
@@ -347,6 +362,8 @@ export const managedItCityPages: CityPage[] = [
       },
     }),
     flow: {
+      scene: 'office',
+      place: 'Your office in Santa Ana',
       audience:
         'Manufacturers, professional offices and distributors with 10 to 99 people',
       remote: 'Mailboxes, access to folders, updates and backups.',
@@ -419,9 +436,9 @@ export const managedItCityPages: CityPage[] = [
     ],
     related: ['irvine', 'orange', 'anaheim', 'fullerton', 'manufacturing'],
     relatedTitle: 'Nearby cities and industries',
-    form: cityForm(
-      'For example: 20 people in Santa Ana, Google Workspace, no backups',
-    ),
+    faqTitle: 'Questions about IT support in Santa Ana',
+    ask: ASK,
+    form: localForm('For example: 20 people, Google Workspace, no backups'),
   },
   {
     kind: 'city',
@@ -440,7 +457,7 @@ export const managedItCityPages: CityPage[] = [
       'IT company Orange California',
       'IT support Orange California',
     ],
-    hero: cityHero({
+    hero: localHero({
       eyebrow: 'Orange, CA',
       h1: 'Managed IT for companies in Orange, California',
       lead: 'We manage accounts, email, computers and backups for companies in the city of Orange, for a fixed monthly fee. We are based in Irvine, about 10 miles away, and visit by appointment.',
@@ -458,6 +475,8 @@ export const managedItCityPages: CityPage[] = [
       },
     }),
     flow: {
+      scene: 'office',
+      place: 'Your office in Orange',
       audience:
         'Contractors, professional offices and manufacturers with 10 to 99 people',
       remote: 'Accounts, email, and the phones and tablets of your crews.',
@@ -527,9 +546,9 @@ export const managedItCityPages: CityPage[] = [
     ],
     related: ['irvine', 'anaheim', 'santa-ana', 'fullerton', 'construction'],
     relatedTitle: 'Nearby cities and industries',
-    form: cityForm(
-      'For example: 15 people in Orange, 6 of them on job sites, shared mailbox problems',
-    ),
+    faqTitle: 'Questions about IT support in Orange',
+    ask: ASK,
+    form: localForm('For example: 15 people, problems with a shared mailbox'),
   },
   {
     kind: 'city',
@@ -550,7 +569,7 @@ export const managedItCityPages: CityPage[] = [
       'computer support Fullerton',
       'IT support north Orange County',
     ],
-    hero: cityHero({
+    hero: localHero({
       eyebrow: 'Fullerton, CA',
       h1: 'IT support for Fullerton companies',
       lead: 'We run your help desk and look after email, computers and backups for a fixed monthly fee. We are based in Irvine, about 18 miles away by road, so we plan the visits to your office in advance.',
@@ -568,6 +587,8 @@ export const managedItCityPages: CityPage[] = [
       },
     }),
     flow: {
+      scene: 'office',
+      place: 'Your office in Fullerton',
       audience:
         'Distributors, contractors and manufacturers with 10 to 99 people',
       remote: 'Email, accounts and alerts about full disks or failed backups.',
@@ -650,24 +671,11 @@ export const managedItCityPages: CityPage[] = [
       'wholesale-logistics',
     ],
     relatedTitle: 'Nearby cities and industries',
-    form: cityForm(
-      'For example: 40 people in Fullerton, office and warehouse, scanners lose Wi-Fi',
-    ),
+    faqTitle: 'Questions about IT support in Fullerton',
+    ask: ASK,
+    form: localForm('For example: 40 people, an office and a warehouse'),
   },
 ];
-
-// Counts of establishments: Bureau of Labor Statistics, Quarterly Census of
-// Employment and Wages, Orange County, private sector, annual averages 2025
-// (construction 8,628, of them specialty trades 5,318; manufacturing 5,160,
-// machine shops 416, computer and electronic products 590, medical equipment
-// 344; wholesale trade 7,065; transportation and warehousing 2,089).
-const BLS = 'Bureau of Labor Statistics, 2025';
-
-const BASED = {
-  label: 'Where we are',
-  value:
-    'Irvine, with remote help for most requests and on-site visits across Orange County',
-};
 
 export const managedItIndustryPages: IndustryPage[] = [
   {
@@ -687,54 +695,56 @@ export const managedItIndustryPages: IndustryPage[] = [
       'IT support for contractors Orange County',
       'construction IT support Irvine',
     ],
-    hero: industryHero({
+    hero: localHero({
       eyebrow: 'Construction',
       h1: 'IT support for Orange County contractors',
-      lead: `We look after email, computers and backups for construction companies in Orange County and run a help desk for their staff. The fixed monthly fee starts at ${price} per user. We also set up and manage the phones and tablets of your crews, and our own developers connect your estimating, project and accounting software, so your team stops typing the same job data twice.`,
+      lead: `The BrightByte looks after the computers, email and backups in your office and the phones and tablets of your crews. The fixed monthly fee starts at ${price} per user. Our developers can also connect your estimating, project and accounting software.`,
       facts: [
         `From ${perUser}`,
         'For companies with 10 to 99 people',
         'Based in Irvine',
       ],
+      photo: {
+        src: '/assets/images/industries/tower-crane.webp',
+        alt: 'Yellow tower crane between two concrete frames against a blue sky',
+        place: 'Building site in Portland, Oregon',
+        author: 'PortlandAppraisalBlog',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Tower_crane_rising_at_hollywoodHUB_construction_site,_Portland,_Oregon.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        position: '50% 30%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value:
-          'IT support for the office and the field under one monthly contract',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'General and specialty contractors in Orange County with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      BASED,
-      {
-        label: 'Software you run',
-        value:
-          'We support the computers and accounts around Procore, Bluebeam, Autodesk, Sage 300 and QuickBooks',
-      },
-      {
-        label: 'The market',
-        value: `Orange County has about 8,600 construction businesses, and most of them are specialty trade contractors (${BLS})`,
-      },
-    ],
+    flow: {
+      scene: 'construction',
+      place: 'Your office and job sites',
+      audience: 'General and specialty contractors with 10 to 99 people',
+      remote:
+        'Locked accounts, plan files that do not open, lost phones and tablets.',
+      visit: 'The network and the printer in a new job-site trailer.',
+      software:
+        'Job data entered once, from the estimate to payroll. Quoted separately.',
+    },
+    priceNote:
+      'We agree on the work for a new job site with you before the site opens. Support hours and response times are in the service level agreement (SLA), which is part of your contract.',
     problems: {
       title: 'Where IT breaks in a construction company',
       intro:
-        'Half of the team works away from the office, and office IT support does not cover them.',
+        'Part of the team works on job sites, where the usual office support does not reach.',
       cards: [
         {
+          icon: RadioTower,
           title: 'The job site has no reliable connection',
           text: 'With weak internet in the trailer the crew cannot open the current plans or send the daily report. We set up the trailer network with a backup connection over the mobile network.',
         },
         {
+          icon: TabletSmartphone,
           title: 'Nobody manages the phones and tablets',
           text: 'A lost tablet holds plans, email and passwords. We enroll every device, so it can be locked or wiped remotely, and we close the access of a person when they leave.',
         },
         {
+          icon: MailWarning,
           title: 'Payment fraud arrives by email',
           text: "A message from a subcontractor's real mailbox asks to change the bank details. We protect your domain against spoofing, turn on sign-in with a second factor and mark outside senders.",
         },
@@ -744,6 +754,7 @@ export const managedItIndustryPages: IndustryPage[] = [
       title: 'What we manage for a contractor',
       cards: [
         {
+          icon: Building2,
           title: 'Office',
           text: 'Estimators, project managers and accounting work on computers that are set up and backed up.',
           items: [
@@ -754,6 +765,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: HardHat,
           title: 'Field',
           text: 'Superintendents and crews get help without driving to the office.',
           items: [
@@ -764,6 +776,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: FolderOpen,
           title: 'Project files and software',
           text: 'Plans and documents are stored in one place with clear access rights.',
           items: [
@@ -779,15 +792,17 @@ export const managedItIndustryPages: IndustryPage[] = [
       title:
         'Our developers connect estimating, project and accounting software',
       text: [
-        'A contractor often enters the same job data several times: from the estimate into project management, then into accounting and payroll. The BrightByte has built custom software since 2018, so the team that supports your computers can connect these programs.',
-        'We look at what each program can export and import, and quote the connection as a fixed-price project before the work starts. Two of our software projects were AI assistants for field service technicians, so work split between an office and crews is familiar to us.',
+        'A contractor often enters the same job data several times: from the estimate into project management, then into accounting and payroll. We have built custom software since 2018 and can connect these programs.',
+        'We look at what each program can export and import, and quote the connection as a fixed-price project before the work starts.',
       ],
-      listTitle: 'What we connect',
-      items: [
-        'Estimates and project management',
-        'Field time sheets and payroll',
-        'Job costs and accounting',
-        'Daily reports and photos from the site',
+      links: [
+        { from: ['Estimates'], to: 'Project management' },
+        { from: ['Field time sheets'], to: 'Payroll' },
+        { from: ['Job costs'], to: 'Accounting' },
+        {
+          from: ['Daily reports and photos from the site'],
+          to: 'Project files',
+        },
       ],
     },
     caseLink: {
@@ -795,6 +810,17 @@ export const managedItIndustryPages: IndustryPage[] = [
       label: 'Case: AI assistant and ticketing for field technicians',
     },
     special: {
+      photo: {
+        src: '/assets/images/industries/steel-framing.webp',
+        alt: 'Steel wall framing inside a building under construction, lit by the evening sun',
+        place: 'Steel framing',
+        author: 'Rennett Stowe',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Steel_construction_(2855425128).jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        position: '35% 55%',
+      },
       title: 'What we do when you open a new job site',
       text: [
         'Every new site repeats the same IT work: a connection in the trailer, a printer, and access for the superintendent and the subcontractors. We work from a checklist and agree on the date with you before the site opens.',
@@ -809,10 +835,10 @@ export const managedItIndustryPages: IndustryPage[] = [
         'Archive and access removal at closeout',
       ],
     },
-    cta: {
+    faqTitle: 'Questions and answers',
+    ask: {
       title: 'Tell us which programs your office and crews use',
       text: 'On a free 30-minute call we go through your IT and your software and tell you what we can take over and what we can connect.',
-      button: INDUSTRY_CTA,
     },
     faq: [
       {
@@ -847,14 +873,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     ],
     related: ['anaheim', 'orange', 'fullerton', 'manufacturing'],
     relatedTitle: 'Cities we serve and related industries',
-    form: {
-      title: 'Tell us about your office and your crews',
-      subtitle:
-        'Tell us how many people work in the office and in the field, and which software you use for estimating, projects and accounting. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 30 people, 12 in the field, Microsoft 365, job costs typed into accounting by hand',
-      submit: INDUSTRY_CTA,
-    },
+    form: localForm('For example: 30 people, 12 of them on job sites'),
   },
   {
     kind: 'industry',
@@ -873,54 +892,56 @@ export const managedItIndustryPages: IndustryPage[] = [
       'managed IT for logistics company Orange County',
       'ERP integration for distributors',
     ],
-    hero: industryHero({
+    hero: localHero({
       eyebrow: 'Wholesale and logistics',
       h1: 'IT support for Orange County distributors and logistics companies',
-      lead: `A stopped scanner or label printer holds up shipping, so we look after warehouse Wi-Fi and scanners along with the computers, email and backups in your office. The fixed monthly fee for everyday support starts at ${price} per user. Our own developers connect your ERP with orders, shipping and accounting, so your staff stop copying orders by hand.`,
+      lead: `The BrightByte looks after the computers, email and backups in your office and the Wi-Fi, scanners and label printers in your warehouse. The fixed monthly fee for everyday support starts at ${price} per user. Our developers can also connect your ERP with orders, shipping and accounting.`,
       facts: [
         `From ${perUser}`,
         'For companies with 10 to 99 people',
         'Based in Irvine',
       ],
+      photo: {
+        src: '/assets/images/industries/pallet-warehouse.webp',
+        alt: 'Large warehouse with pallet racks, rows of boxed goods and a forklift',
+        place: 'Pallet rack warehouse',
+        author: 'Axisadman',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        position: '50% 60%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value:
-          'IT support for the office and the warehouse under a monthly contract',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Wholesale distributors, importers, warehouses and freight companies with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      BASED,
-      {
-        label: 'Equipment',
-        value:
-          'Warehouse Wi-Fi, handheld scanners, label printers and shipping stations',
-      },
-      {
-        label: 'The market',
-        value: `Orange County has about 7,000 wholesale trade businesses and about 2,100 in transportation and warehousing (${BLS})`,
-      },
-    ],
+    flow: {
+      scene: 'warehouse',
+      place: 'Your office and warehouse',
+      audience:
+        'Distributors, importers and freight companies with 10 to 99 people',
+      remote: 'Email, accounts, ERP access and label printer faults.',
+      visit: 'Wi-Fi along the racks, scanners and shipping stations.',
+      software:
+        'Orders entered into the ERP without retyping. Quoted separately.',
+    },
+    priceNote:
+      'Tell us when your warehouse works, and we will say which shifts we can cover. The hours are written into the service level agreement (SLA). Support around the clock is not included by default.',
     problems: {
       title: 'Where IT breaks in a distribution company',
       intro:
         'In a warehouse an IT fault shows at once, because orders stop leaving the building.',
       cards: [
         {
+          icon: WifiOff,
           title: 'Scanners lose the connection between the racks',
           text: 'Metal racks and stacked pallets block the signal, and a scanner drops its session while the picker walks. We check where the signal drops and adjust the access points.',
         },
         {
+          icon: Keyboard,
           title: 'Orders are typed in by hand',
           text: 'Orders arrive by email, as PDF files or through a customer portal, and someone copies them into the ERP. A typing mistake shows up later as a wrong shipment.',
         },
         {
+          icon: KeyRound,
           title: 'Nobody knows how the systems are set up',
           text: 'The person who installed the ERP or built the network has left, and nobody else has the passwords. We find out what is running, write it down and take over the access.',
         },
@@ -930,6 +951,7 @@ export const managedItIndustryPages: IndustryPage[] = [
       title: 'What we manage for a distributor',
       cards: [
         {
+          icon: Building2,
           title: 'Office',
           text: 'Sales, purchasing and accounting work without waiting for IT.',
           items: [
@@ -940,6 +962,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: Warehouse,
           title: 'Warehouse',
           text: 'We look after the devices that picking and shipping depend on.',
           items: [
@@ -950,6 +973,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: Cable,
           title: 'Connections and vendors',
           text: 'One team talks to every technology vendor you have.',
           items: [
@@ -965,18 +989,33 @@ export const managedItIndustryPages: IndustryPage[] = [
       title:
         'Our developers connect the ERP with orders, shipping and accounting',
       text: [
-        'Many distributors run NetSuite, SAP Business One, Acumatica, Fishbowl or QuickBooks, and each of these programs can exchange data with other systems. The BrightByte has built custom software since 2018, and the same team supports your computers.',
-        'We look at what your ERP can export and import and quote the connection as a fixed-price project, so you know the cost before anything changes. We can connect an older ERP if it can export and import files.',
+        'Many distributors run NetSuite, SAP Business One, Acumatica, Fishbowl or QuickBooks, and each of these programs can exchange data with other systems. We have built custom software since 2018 and can connect yours.',
+        'We look at what your ERP can export and import and quote the connection as a fixed-price project before the work starts. An older ERP can be connected too, if it exports and imports files.',
       ],
-      listTitle: 'What we connect',
-      items: [
-        'Orders from email, PDF files and portals into the ERP',
-        'ERP and warehouse software',
-        'Shipping labels and tracking numbers',
-        'Inventory and sales reports',
+      links: [
+        {
+          from: [
+            'Orders from email, PDF files and portals',
+            'Warehouse software',
+            'Shipping labels and tracking numbers',
+          ],
+          to: 'ERP',
+        },
+        { from: ['Inventory and sales'], to: 'Reports' },
       ],
     },
     special: {
+      photo: {
+        src: '/assets/images/industries/warehouse-racks.webp',
+        alt: 'Worker in a hard hat next to tall warehouse racks with boxes',
+        place: 'Warehouse in Kentucky',
+        author: 'PEO ACWA',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Maintenance_Building_(12816657014).jpg',
+        license: 'CC BY 2.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+        position: '25% 60%',
+      },
       title: 'What we check in a warehouse first',
       text: [
         'On the first visit to a warehouse we walk the aisles with a scanner. We note where the signal drops, which access points carry the load and how the scanners move from one to the next.',
@@ -991,10 +1030,10 @@ export const managedItIndustryPages: IndustryPage[] = [
         'Who has administrator access',
       ],
     },
-    cta: {
+    faqTitle: 'Questions and answers',
+    ask: {
       title: 'Tell us where orders get stuck',
       text: 'On a free 30-minute call you describe the warehouse, the ERP and the manual steps. We tell you what we can take over and what our developers can connect.',
-      button: INDUSTRY_CTA,
     },
     faq: [
       {
@@ -1030,14 +1069,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     ],
     related: ['irvine', 'fullerton', 'anaheim', 'manufacturing'],
     relatedTitle: 'Cities we serve and related industries',
-    form: {
-      title: 'Tell us about your warehouse and your systems',
-      subtitle:
-        'Tell us how many people and locations you have, and where orders get stuck. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 40 people, one warehouse, scanners lose Wi-Fi, orders copied from email into the ERP',
-      submit: INDUSTRY_CTA,
-    },
+    form: localForm('For example: 40 people, scanners lose Wi-Fi'),
   },
   {
     kind: 'industry',
@@ -1057,55 +1089,57 @@ export const managedItIndustryPages: IndustryPage[] = [
       'IT support for machine shop',
       'IT support for electronics manufacturer',
     ],
-    hero: industryHero({
+    hero: localHero({
       eyebrow: 'Manufacturing',
       h1: 'IT support for Orange County manufacturers',
-      lead: `We run the help desk, email, computer updates and backups for Orange County manufacturers, for a fixed monthly fee from ${price} per user. We also support the computers on the shop floor and put production equipment on a separate network. Our own developers connect production data with your ERP, so you can see where each job stands.`,
+      lead: `The BrightByte runs the help desk, email and backups for your office and supports the computers on the shop floor. The fixed monthly fee starts at ${price} per user. Our developers can also connect production data with your ERP.`,
       facts: [
         `From ${perUser}`,
         'For companies with 10 to 99 people',
         'Based in Irvine',
       ],
+      photo: {
+        src: '/assets/images/industries/milling-machines.webp',
+        alt: 'Row of large CNC milling machines in a clean factory hall',
+        place: 'Milling machines in a factory hall',
+        author: 'Ana 2016',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Milling_machines_in_the_Xcentric_Ripper_Int._factory.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        position: '35% 60%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value:
-          'IT support for the office and the shop floor under a monthly contract',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Machine shops, metal fabricators, electronics and medical device makers with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      BASED,
-      {
-        label: 'What we do not offer',
-        value: 'CMMC and ITAR compliance for defense contracts',
-      },
-      {
-        label: 'The market',
-        value: `Orange County has about 5,200 manufacturing businesses, among them more than 400 machine shops and about 590 makers of computer and electronic products (${BLS})`,
-      },
-    ],
+    flow: {
+      scene: 'factory',
+      place: 'Your office and shop floor',
+      audience:
+        'Machine shops, metal fabricators, electronics and medical device makers',
+      remote: 'Email, accounts, access to drawings and slow workstations.',
+      visit: 'A separate network for machines and a list of every device.',
+      software: 'Job status from the floor in your ERP. Quoted separately.',
+    },
+    priceNote:
+      'We agree with you in the quote how shared stations on the shop floor are counted. Support hours and response times are in the service level agreement (SLA), which is part of your contract.',
     problems: {
       title: 'Where IT breaks in a manufacturing company',
       intro:
         'A plant has two kinds of computers, and the ones on the floor cannot be treated like the ones in the office.',
       cards: [
         {
+          icon: MonitorCog,
           title: 'Machine computers cannot be updated',
           text: 'A CNC controller often runs an old version of Windows because the machine depends on it. We leave it as it is, move it to a separate network and limit what can reach it.',
         },
         {
+          icon: ClipboardPen,
           title: 'Production data is written on paper',
           text: 'Operators write quantities and times on travelers, and the office enters them into the ERP at the end of the day. Until then nobody sees where a job stands.',
         },
         {
+          icon: FileQuestion,
           title: 'A customer sends a security questionnaire',
-          text: 'Large customers ask their suppliers how drawings and data are protected. We fill in the technical part with you and fix the gaps the questions reveal.',
+          text: 'Large customers ask their suppliers how drawings and data are protected. We fill in the technical part with you and quote any work it calls for.',
         },
       ],
     },
@@ -1113,6 +1147,7 @@ export const managedItIndustryPages: IndustryPage[] = [
       title: 'What we manage for a manufacturer',
       cards: [
         {
+          icon: DraftingCompass,
           title: 'Office and engineering',
           text: 'Engineers and the front office work on machines that are fast enough and backed up.',
           items: [
@@ -1123,6 +1158,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: Factory,
           title: 'Shop floor',
           text: 'We know every computer on the floor and what depends on it.',
           items: [
@@ -1133,6 +1169,7 @@ export const managedItIndustryPages: IndustryPage[] = [
           ],
         },
         {
+          icon: ShieldCheck,
           title: 'Security and backups',
           text: 'We back up the drawings and the ERP database and test that they can be restored.',
           items: [
@@ -1148,17 +1185,32 @@ export const managedItIndustryPages: IndustryPage[] = [
       title: 'Our developers connect the shop floor with the ERP',
       text: [
         'Shops of this size commonly run Epicor, JobBOSS, E2 Shop, Sage 100 or QuickBooks Enterprise. The business logic inside the ERP stays with your ERP consultant or the vendor. Our developers build data entry at the machine, exchange with other programs and reports around it.',
-        'The BrightByte has built custom software since 2018. Each connection is quoted as a fixed-price project before the work starts.',
+        'We have built custom software since 2018. We quote each connection as a fixed-price project before the work starts.',
       ],
-      listTitle: 'What we connect',
-      items: [
-        'Job status from the floor into the ERP',
-        'Time and quantity entered on a tablet at the machine',
-        'Quality records and certificates',
-        'Shipping and inventory reports',
+      links: [
+        {
+          from: [
+            'Job status on the floor',
+            'Time and quantity from a tablet at the machine',
+            'Quality records and certificates',
+          ],
+          to: 'ERP',
+        },
+        { from: ['Shipping and inventory'], to: 'Reports' },
       ],
     },
     special: {
+      photo: {
+        src: '/assets/images/industries/machine-shop.webp',
+        alt: 'Machine shop with a workbench, tool holders and lathes',
+        place: 'Machine shop in Tucson, Arizona',
+        author: 'NOIRLab/NSF/AURA/T. Slovinský',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Machine_Shop_(6V6A0724-CC).jpg',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        position: '50% 50%',
+      },
       title: 'Who the service fits and who it does not',
       text: [
         'Some manufacturing work requires CMMC or ITAR compliance. We do not offer that work.',
@@ -1173,10 +1225,10 @@ export const managedItIndustryPages: IndustryPage[] = [
         'What happens after a security incident',
       ],
     },
-    cta: {
+    faqTitle: 'Questions and answers',
+    ask: {
       title: 'Tell us about your plant and the systems you run',
       text: 'On a free 30-minute call you describe the office, the floor and the ERP. We tell you what we can take over and which machines we would leave alone.',
-      button: INDUSTRY_CTA,
     },
     faq: [
       {
@@ -1198,7 +1250,7 @@ export const managedItIndustryPages: IndustryPage[] = [
       {
         question: 'Can you help us answer a customer security questionnaire?',
         answer:
-          'Yes. We fill in the questions about access, encryption, backups and incident handling with you, and we fix what is missing so that the answers are true.',
+          'Yes. We fill in the questions about access, encryption, backups and incident handling with you. If something is missing, we quote the work, so that every answer you send is true.',
       },
       {
         question: 'Will you change anything on the machines without asking?',
@@ -1212,14 +1264,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     ],
     related: ['anaheim', 'santa-ana', 'orange', 'wholesale-logistics'],
     relatedTitle: 'Cities we serve and related industries',
-    form: {
-      title: 'Tell us about your plant and your systems',
-      subtitle:
-        'Tell us how many people work in the office and on the floor, and what your customers ask about security. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 60 people, old Windows PCs on the machines, a customer sent a security questionnaire',
-      submit: INDUSTRY_CTA,
-    },
+    form: localForm('For example: 60 people, old Windows PCs on the machines'),
   },
 ];
 

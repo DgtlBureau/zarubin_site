@@ -1,7 +1,5 @@
-import { PRICE_ID, REQUEST_ID } from '@/src/data/services/anchors';
 import {
   managedItIntegrations,
-  managedItMeta,
   managedItOnboarding,
 } from '@/src/data/services/managedIt';
 import {
@@ -14,14 +12,13 @@ import {
   ManagedItLocalPage as LocalPage,
 } from '@/src/data/services/types';
 import Link from 'next/link';
-import { CityQuote } from './CityQuote';
-import { ManagedItPrice } from './ManagedItPrice';
+import { LocalQuote } from './LocalQuote';
 import { PriceCovers } from './PriceCovers';
 import {
+  BlockPhoto,
   CardGrid,
-  CtaBand,
+  CheckList,
   Faq,
-  KeyFacts,
   LinkCards,
   LocalContacts,
   RequestButton,
@@ -32,33 +29,16 @@ import {
   TEXT,
   TEXT_LINK,
 } from './ServiceBlocks';
-import { ServiceLeadForm } from './ServiceLeadForm';
 import { SupportFlow } from './SupportFlow';
+import { SystemLinks } from './SystemLinks';
 
-// One template for the city and industry pages under /managed-it. The two
-// kinds share the hero and the links to other pages; city pages show the
-// service and the price as pictures, industry pages go into the details. Content: src/data/services/managedItLocal.ts
-
-/** Last line under the questions: a way to ask one more. */
-const AskUs = () => (
-  <p className={`mt-[28px] ${TEXT}`}>
-    Have a question that is not answered here?{' '}
-    <a href={`#${REQUEST_ID}`} className={TEXT_LINK}>
-      Send it to us
-    </a>
-    .
-  </p>
-);
+// One template for the city and industry pages under /managed-it: the photo,
+// the diagram of the service, the price calculator with the form, then the
+// blocks of the kind, the questions and the links to other pages.
+// Content: src/data/services/managedItLocal.ts
 
 const CityBlocks = ({ page }: { page: CityPage }) => (
   <>
-    <ServiceBlock title='How the support works'>
-      <SupportFlow page={page} />
-    </ServiceBlock>
-
-    <CityQuote name={page.name} slug={page.slug} form={page.form} />
-    <PriceCovers note={page.priceNote} />
-
     <ServiceBlock
       title={page.audience.title}
       intro={page.audience.intro}
@@ -70,30 +50,11 @@ const CityBlocks = ({ page }: { page: CityPage }) => (
     <ServiceBlock title={page.coverage.title}>
       <Split content={page.coverage} />
     </ServiceBlock>
-
-    <ServiceBlock title={`Questions about IT support in ${page.name}`} tinted>
-      <div className='grid grid-cols-1 items-start gap-[36px] laptop:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] laptop:gap-[72px]'>
-        <Faq items={page.faq} />
-        <div className='h-fit rounded-[16px] bg-white p-[24px] tablet:p-[32px]'>
-          <p className='font-inter text-[19px] font-semibold leading-[1.35] text-text-dark tablet:text-[21px]'>
-            Ask us anything else by phone or through the form.
-          </p>
-          <div className='mt-[16px]'>
-            <LocalContacts />
-          </div>
-          <RequestButton label={page.hero.cta} />
-        </div>
-      </div>
-    </ServiceBlock>
   </>
 );
 
 const IndustryBlocks = ({ page }: { page: IndustryPage }) => (
   <>
-    <ServiceBlock title={page.glanceTitle}>
-      <KeyFacts facts={page.glance} />
-    </ServiceBlock>
-
     <ServiceBlock
       title={page.problems.title}
       intro={page.problems.intro}
@@ -106,11 +67,14 @@ const IndustryBlocks = ({ page }: { page: IndustryPage }) => (
       <CardGrid cards={page.scope.cards} />
     </ServiceBlock>
 
-    <CtaBand {...page.cta} />
-
     <ServiceBlock title={page.integrations.title} tinted>
-      <Split content={page.integrations}>
-        <div className='mt-[8px] flex flex-col gap-[10px]'>
+      <div className='grid grid-cols-1 gap-[32px] laptop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] laptop:gap-[72px]'>
+        <div className='flex flex-col gap-[16px]'>
+          {page.integrations.text.map((paragraph) => (
+            <p key={paragraph} className={TEXT}>
+              {paragraph}
+            </p>
+          ))}
           <Link href={managedItIntegrations.link.href} className={TEXT_LINK}>
             {managedItIntegrations.link.label} &rarr;
           </Link>
@@ -120,28 +84,34 @@ const IndustryBlocks = ({ page }: { page: IndustryPage }) => (
             </Link>
           )}
         </div>
-      </Split>
+        <SystemLinks
+          title={managedItIntegrations.listTitle}
+          links={page.integrations.links}
+        />
+      </div>
     </ServiceBlock>
 
     <ServiceBlock title={page.special.title}>
-      <Split content={page.special} />
+      <div className='grid grid-cols-1 gap-[32px] laptop:grid-cols-2 laptop:gap-[72px]'>
+        <BlockPhoto photo={page.special.photo} />
+        <div className='flex flex-col gap-[16px]'>
+          {page.special.text.map((paragraph) => (
+            <p key={paragraph} className={TEXT}>
+              {paragraph}
+            </p>
+          ))}
+          <div className='mt-[12px]'>
+            <CheckList
+              title={page.special.listTitle}
+              items={page.special.items}
+            />
+          </div>
+        </div>
+      </div>
     </ServiceBlock>
 
     <ServiceBlock title='How we take over your IT' tinted>
       <Steps steps={managedItOnboarding} />
-    </ServiceBlock>
-
-    <ServiceBlock title='Price' id={PRICE_ID}>
-      <ManagedItPrice compact />
-      <RequestButton label={page.cta.button} />
-    </ServiceBlock>
-
-    <ServiceBlock title='Questions and answers' tinted>
-      <Faq items={page.faq} />
-      <AskUs />
-      <div className='mt-[12px]'>
-        <LocalContacts />
-      </div>
     </ServiceBlock>
   </>
 );
@@ -150,16 +120,45 @@ export const ManagedItLocalPage = ({ page }: { page: LocalPage }) => (
   <>
     <ServiceHero content={page.hero} parent={MANAGED_IT_HUB} />
 
+    <ServiceBlock title='How the support works'>
+      <SupportFlow flow={page.flow} />
+    </ServiceBlock>
+
+    <LocalQuote name={page.name} slug={page.slug} form={page.form} />
+    <PriceCovers note={page.priceNote} />
+
     {page.kind === 'city' ? (
       <CityBlocks page={page} />
     ) : (
       <IndustryBlocks page={page} />
     )}
 
-    <ServiceBlock title={page.relatedTitle}>
+    {/* The block before it is white on city pages and gray on industry pages */}
+    <ServiceBlock title={page.faqTitle} tinted={page.kind === 'city'}>
+      <div className='grid grid-cols-1 items-start gap-[36px] laptop:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] laptop:gap-[72px]'>
+        <Faq items={page.faq} />
+        <div
+          className={`h-fit rounded-[16px] p-[24px] tablet:p-[32px] ${page.kind === 'city' ? 'bg-white' : 'bg-card-bg'}`}
+        >
+          <p className='font-inter text-[19px] font-semibold leading-[1.35] text-text-dark tablet:text-[21px]'>
+            {page.ask.title}
+          </p>
+          {page.ask.text && (
+            <p className={`mt-[10px] ${TEXT}`}>{page.ask.text}</p>
+          )}
+          <div className='mt-[16px]'>
+            <LocalContacts />
+          </div>
+          <RequestButton label={page.hero.cta} />
+        </div>
+      </div>
+    </ServiceBlock>
+
+    <ServiceBlock title={page.relatedTitle} tinted={page.kind === 'industry'}>
       <LinkCards
         links={localPageLinks(page.related)}
-        namesOnly={page.kind === 'city'}
+        onTint={page.kind === 'industry'}
+        namesOnly
       />
       <Link
         href={MANAGED_IT_HUB.href}
@@ -168,15 +167,5 @@ export const ManagedItLocalPage = ({ page }: { page: LocalPage }) => (
         Everything our managed IT services cover &rarr;
       </Link>
     </ServiceBlock>
-
-    {/* City pages have the form next to the price calculator */}
-    {page.kind === 'industry' && (
-      <ServiceLeadForm
-        slug={managedItMeta.slug}
-        serviceName={`${managedItMeta.serviceName}, ${page.name}`}
-        subPage={page.slug}
-        content={page.form}
-      />
-    )}
   </>
 );

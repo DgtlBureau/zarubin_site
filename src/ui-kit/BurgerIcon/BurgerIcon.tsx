@@ -11,7 +11,13 @@ interface Props {
 
 export const BurgerIcon = ({ isOpen, setIsOpen, dark = true }: Props) => {
   return (
-    <div className={styles.burgerWrapper} onClick={setIsOpen}>
+    <button
+      type='button'
+      aria-label={isOpen ? 'Close the menu' : 'Open the menu'}
+      aria-expanded={isOpen}
+      className={styles.burgerWrapper}
+      onClick={setIsOpen}
+    >
       <span
         className={classNames(
           styles.burger,
@@ -19,6 +25,6 @@ export const BurgerIcon = ({ isOpen, setIsOpen, dark = true }: Props) => {
           dark ? styles.burgerLight : styles.burgerDark,
         )}
       />
-    </div>
+    </button>
   );
 };

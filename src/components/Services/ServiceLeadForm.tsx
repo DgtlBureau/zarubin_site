@@ -340,7 +340,7 @@ export const ServiceLeadForm = ({
                 placeholder={content.needPlaceholder}
                 value={values.need}
                 onChange={set('need')}
-                className={`${FIELD} resize-none tablet:col-span-2`}
+                className={`${FIELD} max-h-[260px] resize-none [field-sizing:content] tablet:col-span-2`}
               />
 
               <label className='flex w-fit items-start gap-[12px] font-inter text-[16px] text-white tablet:col-span-2 tablet:text-[17px]'>
@@ -355,6 +355,7 @@ export const ServiceLeadForm = ({
                   I agree to the{' '}
                   <Link
                     href='/policy'
+                    prefetch={false}
                     target='_blank'
                     className='text-white/70 underline-offset-2 hover:text-white hover:underline'
                   >

@@ -4,12 +4,16 @@
   z-index: 50;
   align-items: center;
   justify-content: flex-end;
+  flex-shrink: 0;
   height: 61px;
-  width: 61px;
+  width: 40px;
+  /* A button centers its content, which would shift the two lines */
+  text-align: left;
 }
 
 .burger {
   display: block;
+  flex-shrink: 0;
   height: 5px;
   width: 40px;
   transform: scale(1);

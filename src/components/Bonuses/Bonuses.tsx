@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { BonusesForm } from '../Form/BonusesForm/BonusesForm';
 import { Container } from '../shared/Container/Container';
+import { ToastProvider } from '../ToastProvider';
 
 interface IBonuseProps {
   data: IBonuse[];
@@ -148,6 +149,7 @@ export const Bonuses = ({ data }: IBonuseProps) => {
               setIsEmailSended={(value) => setIsEmailSended(value)}
             />
           </Modal>
+          <ToastProvider />
         </>
       )}
     </div>
