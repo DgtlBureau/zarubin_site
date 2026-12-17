@@ -56,7 +56,7 @@ This is the step of going to each source and picking verifications from differen
 - Full name  
 - Date of birth  
 - Home address  
-- Government ID (e.g., passport or driving licence)  
+- Government ID (e.g., passport or driving license)  
 - Address verifications (e.g., utility bills, bank statements)  
 
 **How the verification is done:**  
@@ -64,7 +64,7 @@ This is the step of going to each source and picking verifications from differen
 - **Biometric verification:** Includes voice, face, or fingerprint verification.  
 
 **Why it matters:**  
-It is essential to prevent identity theft, fraud, and unauthorised access to customer accounts by verifying the right person as a human being.
+It is essential to prevent identity theft, fraud, and unauthorized access to customer accounts by verifying the right person as a human being.
 
 ---
 
@@ -84,13 +84,13 @@ Enables fintech companies to identify and remediate risks step-by-step, helping 
 ### Continuous Monitoring of Transactions for Anomalies and Compliance Breaches
 **What it means:**  
 Once a customer is onboarded, their transactions are monitored for:  
-- Anomalies or unusual behaviour.  
+- Anomalies or unusual behavior.  
 - Abnormal transaction amounts.  
 - High-risk transactions.  
 - Entities that appear flagged.  
 
 **How it works:**  
-- Real-time transaction data is analysed by automated systems.  
+- Real-time transaction data is analyzed by automated systems.  
 - These systems generate Suspicious Activity Reports (SARs), which are reviewed by compliance teams.  
 
 **Why it matters:**  
@@ -102,7 +102,7 @@ Maintains compliance in an evolving environment, increasing resilience to financ
 **Key features:**  
 - Intuitive navigation and clean interfaces to streamline the onboarding process.  
 - Clear instructions for uploading documents or completing verification steps.  
-- Mobile-optimised design to ensure seamless functionality on smaller screens.  
+- Mobile-optimized design to ensure seamless functionality on smaller screens.  
 
 ---
 
@@ -227,7 +227,7 @@ Manual KYC processes delay onboarding by days or weeks, leading to user frustrat
 Solutions like **Onfido** and **Jumio** use AI-powered identity verification to process customer data within minutes.  
 
 **Example:**  
-Onfido scans and verifies documents such as passports or driving licences and uses facial recognition to match documents with users, speeding up onboarding while maintaining accuracy.  
+Onfido scans and verifies documents such as passports or driving licenses and uses facial recognition to match documents with users, speeding up onboarding while maintaining accuracy.  
 
 **Profit:**  
 Improved customer experience and higher conversion rates.  

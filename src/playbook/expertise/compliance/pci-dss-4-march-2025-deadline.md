@@ -1,12 +1,12 @@
 ---
 title: 'PCI DSS 4.0: What Changed at the March 2025 Deadline'
-description: 'PCI DSS 4.0.1 went live 31 March 2025. MFA expansion, e-skimming controls 6.4.3 and 11.6.1, customised approach. What teams who missed it must fix.'
+description: 'PCI DSS 4.0.1 went live 31 March 2025. MFA expansion, e-skimming controls 6.4.3 and 11.6.1, customized approach. What teams who missed it must fix.'
 image: '/assets/images/info/rupixen-Q59HmzK38eQ-unsplash.webp'
 date: '01-05-2026'
 readingTime: '11 min'
 category: 'Expertise'
 subCategory: 'Compliance'
-tag: 'PCI DSS 4.0.1, PCI DSS, MFA, e-skimming, customised approach, payment security, fintech compliance, compliance, regulated industries, audit trail'
+tag: 'PCI DSS 4.0.1, PCI DSS, MFA, e-skimming, customized approach, payment security, fintech compliance, compliance, regulated industries, audit trail'
 authorName: 'Daniella Mitchell'
 authorImage: '/assets/images/author/daniella_mitchell.jpg'
 faq:
@@ -14,8 +14,8 @@ faq:
     answer: '4.0 was published in March 2022. 4.0.1 was published in June 2024 as a limited revision — clarifications and errata only, no new requirements. 4.0.1 supersedes 4.0. If your QSA is still scoping you against 4.0 unmodified, ask why.'
   - question: 'Who has to comply with requirements 6.4.3 and 11.6.1?'
     answer: 'Any merchant or service provider whose payment page is rendered in a customer browser. That is most e-commerce and a surprising number of "we use a redirect" merchants who still load analytics or chat widgets on the redirect target. Read the SAQ A and SAQ A-EP applicability notes carefully — the bar is lower than people assume.'
-  - question: 'Can I use the customised approach for SAQ A?'
-    answer: 'No. SAQ-eligible merchants must use the defined approach. Customised approach is reserved for entities undergoing full Report on Compliance (RoC) assessments with a QSA. If your acquirer accepts a SAQ from you, customised approach is off the table.'
+  - question: 'Can I use the customized approach for SAQ A?'
+    answer: 'No. SAQ-eligible merchants must use the defined approach. Customized approach is reserved for entities undergoing full Report on Compliance (RoC) assessments with a QSA. If your acquirer accepts a SAQ from you, customized approach is off the table.'
   - question: 'What are the fines for non-compliance after 31 March 2025?'
     answer: 'Card brands do not publish fine schedules. Public estimates put non-compliance fines at $5,000 to $100,000 per month, levied via your acquirer. The bigger cost is account data compromise — fines and forensic investigations that can run from $5,000 to over $500,000 per incident, plus card replacement at $3 to $5 per card. The British Airways £20M ICO fine after the 2018 Magecart attack is the case study most regulators reference now.'
   - question: 'Do all employees with CDE access need MFA now?'
@@ -25,7 +25,7 @@ faq:
 
 *A retail client called me in mid-April 2025 — about two weeks after the future-dated PCI DSS 4.0.1 requirements went live. They had just failed an interim review on requirement 6.4.3. The QSA asked for an inventory of every JavaScript file loaded on their checkout page. The team produced a list of seventeen scripts. The actual count, after we ran a fresh audit through the browser DevTools, was forty-one. The other twenty-four had been added by a tag manager that the marketing team owned and engineering had no visibility into.*
 
-*That is the version of this story I see most often. The new controls are not technically hard. They are organisationally hard.*
+*That is the version of this story I see most often. The new controls are not technically hard. They are organizationally hard.*
 
 The future-dated PCI DSS 4.0.1 requirements became mandatory on 31 March 2025. By the time you are reading this, the grandfathering window has been closed for roughly a year. The teams that prepared in 2024 are fine. The teams that did not are fielding awkward questions from their acquirers, dealing with QSA findings, and trying to retrofit controls under audit pressure. This article is for the latter group.
 
@@ -47,7 +47,7 @@ The list is long. These are the ones that show up in actual audit findings most 
 
 This is the requirement most teams fail. Marketing tag managers are usually outside engineering visibility. Customer support adds chat widgets without a security review. Analytics teams change vendors without telling anyone. The first audit run almost always finds 2-3x more scripts than engineering thinks are there.
 
-**Requirement 11.6.1 — change and tamper detection on payment pages.** A mechanism that detects unauthorised modification of HTTP headers or script content on payment pages, with alerting. Minimum frequency: weekly. The implication is that a static SRI hash plus a CSP report-uri is not enough on its own — you need active monitoring that catches changes between baselines, not just at request time.
+**Requirement 11.6.1 — change and tamper detection on payment pages.** A mechanism that detects unauthorized modification of HTTP headers or script content on payment pages, with alerting. Minimum frequency: weekly. The implication is that a static SRI hash plus a CSP report-uri is not enough on its own — you need active monitoring that catches changes between baselines, not just at request time.
 
 You can satisfy this with a self-built solution (headless browser snapshot + diff + alert pipeline, run weekly via cron, alert SOC on diff). For most teams, a SaaS — Feroot PaymentGuard, Akamai Page Integrity Manager, Jscrambler Webpage Integrity, HUMAN Code Defender — is the lower-friction path. Pick whichever your QSA has seen before. It will save weeks of "is this control acceptable" back and forth.
 
@@ -63,15 +63,15 @@ In practice, this often means putting an SSO with MFA in front of internal CDE a
 
 There is more — vulnerability management cadence, encryption inventory, role-based access reviews. But if you have these six locked down, you have addressed the bulk of the new audit risk.
 
-## The customised approach: when it helps and when it does not
+## The customized approach: when it helps and when it does not
 
-PCI DSS 4.0 introduced a second compliance pathway alongside the classic defined approach. The customised approach lets an entity describe how they meet a requirement's *Customised Approach Objective* through means other than the prescribed control, then validates that approach through a Targeted Risk Analysis and a QSA assessment.
+PCI DSS 4.0 introduced a second compliance pathway alongside the classic defined approach. The customized approach lets an entity describe how they meet a requirement's *Customized Approach Objective* through means other than the prescribed control, then validates that approach through a Targeted Risk Analysis and a QSA assessment.
 
-This is genuinely useful for entities with mature security programs that already have controls more sophisticated than what PCI prescribes. A bank that runs continuous attack surface monitoring with millisecond-grade detection does not need to do quarterly external ASV scans the same way a small SaaS does. The customised approach lets them document the equivalent control and pass.
+This is genuinely useful for entities with mature security programs that already have controls more sophisticated than what PCI prescribes. A bank that runs continuous attack surface monitoring with millisecond-grade detection does not need to do quarterly external ASV scans the same way a small SaaS does. The customized approach lets them document the equivalent control and pass.
 
-It is not useful, and not allowed, for SAQ-eligible merchants. If your acquirer accepts a self-assessment questionnaire from you, customised approach is off the table. The customised approach is exclusive to full Report on Compliance assessments. Most merchants reading this are SAQ-eligible. Plan for the defined approach.
+It is not useful, and not allowed, for SAQ-eligible merchants. If your acquirer accepts a self-assessment questionnaire from you, customized approach is off the table. The customized approach is exclusive to full Report on Compliance assessments. Most merchants reading this are SAQ-eligible. Plan for the defined approach.
 
-If you are doing a RoC and have a real argument for an alternative control, the customised approach is worth the engagement with your QSA. Budget for it — a customised approach validation typically adds 20-30% to the assessment effort because of the TRA review and the bespoke procedure design. The trade-off is paying once and avoiding awkward annual remediation against a control that does not fit your environment.
+If you are doing a RoC and have a real argument for an alternative control, the customized approach is worth the engagement with your QSA. Budget for it — a customized approach validation typically adds 20-30% to the assessment effort because of the TRA review and the bespoke procedure design. The trade-off is paying once and avoiding awkward annual remediation against a control that does not fit your environment.
 
 ## Closing 6.4.3 and 11.6.1 in 90 days
 
@@ -97,13 +97,13 @@ First, tougher line on script inventory completeness. QSAs that previously accep
 
 Second, tighter scrutiny on remote access MFA. The expansion to all non-console CDE access is being verified through walkthroughs — the QSA logs in as a hypothetical user and sees whether MFA prompts. Excuses about VPN coverage are not landing the way they did before.
 
-Behind the scenes, the [Verizon Data Breach Investigations Report 2024](https://www.verizon.com/business/resources/reports/dbir/) confirmed that web application attacks remain the top vector for retail breaches, and Magecart-style e-skimming continues to be a primary technique. The standard is responding to a real and current attack pattern. The compliance is not theatre. For the upstream story on how those attackers reach payment pages in the first place, see our breakdown of [supply chain attacks from XZ to npm and PyPI](/playbook/expertise/supply-chain-attacks-xz-npm-pypi).
+Behind the scenes, the [Verizon Data Breach Investigations Report 2024](https://www.verizon.com/business/resources/reports/dbir/) confirmed that web application attacks remain the top vector for retail breaches, and Magecart-style e-skimming continues to be a primary technique. The standard is responding to a real and current attack pattern. The compliance is not theater. For the upstream story on how those attackers reach payment pages in the first place, see our breakdown of [supply chain attacks from XZ to npm and PyPI](/playbook/expertise/supply-chain-attacks-xz-npm-pypi).
 
 ## The actual takeaway
 
-PCI DSS 4.0.1 is a more demanding standard than 4.0 was, and it is a much more demanding standard than 3.2.1. The controls that bite teams most are not the technically hard ones — they are the ones that require visibility across organisational boundaries. Engineering does not own the tag manager. Marketing does not own the SOC. Customer support does not own the chat widget vendor. The new requirements force someone to reconcile across all of them.
+PCI DSS 4.0.1 is a more demanding standard than 4.0 was, and it is a much more demanding standard than 3.2.1. The controls that bite teams most are not the technically hard ones — they are the ones that require visibility across organizational boundaries. Engineering does not own the tag manager. Marketing does not own the SOC. Customer support does not own the chat widget vendor. The new requirements force someone to reconcile across all of them.
 
-If you are in the *we missed the deadline* camp, do not panic and do not try to do everything at once. Run the script audit first. Fix MFA second. Add tamper detection third. Document a customised approach only if you are doing a full RoC and have a real argument.
+If you are in the *we missed the deadline* camp, do not panic and do not try to do everything at once. Run the script audit first. Fix MFA second. Add tamper detection third. Document a customized approach only if you are doing a full RoC and have a real argument.
 
 The retail client from the opening? They got the script inventory down from forty-one to eleven, applied SRI and a strict CSP, deployed a tamper monitoring SaaS, and passed their next assessment in August 2025. Three months of focused work. Not pleasant, but not existential either.
 

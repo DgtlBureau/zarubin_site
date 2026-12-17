@@ -1,6 +1,7 @@
 ---
 title: 'Why Browser Data Alone Will Not Catch Fraud: A Look Inside the 3DS Payload'
-description: 'The 3DS browser block looks like a fingerprint and behaves like a public dataset. Here is what each field tells you, what it does not, and why session-data fraud scoring is theatre.'
+seoTitle: "Why Browser Data Alone Will Not Catch Fraud"
+description: 'The 3DS browser block looks like a fingerprint and behaves like a public dataset. Here is what each field tells you, what it does not, and why session-data fraud scoring is theater.'
 image: '/assets/images/info/3ds-browser-data-fraud-detection.webp'
 date: '05-05-2026'
 readingTime: '12 min'
@@ -13,9 +14,9 @@ faq:
   - question: 'Is the 3DS browser block enough to score fraud risk?'
     answer: 'On its own, no. The browser block tells you device class, plausible region, and bot signals. It does not tell you whether the cardholder is real. Card-level signals (BIN, AVS, CVV, 3DS result, decline history, cross-merchant velocity) carry far more weight, and persistent device identity from a JS-SDK on checkout adds the layer that browser data cannot.'
   - question: 'Can antidetect browsers really bypass standard fraud checks?'
-    answer: 'Yes. Antidetect browsers like Multilogin, Dolphin, and Linken Sphere cost $80-150 per month and spoof user agent, canvas, WebGL, timezone, language, color depth, and screen size. Combined with residential proxies at $5-15 per GB, they neutralise four out of five session signals at well under $200 per month total.'
+    answer: 'Yes. Antidetect browsers like Multilogin, Dolphin, and Linken Sphere cost $80-150 per month and spoof user agent, canvas, WebGL, timezone, language, color depth, and screen size. Combined with residential proxies at $5-15 per GB, they neutralize four out of five session signals at well under $200 per month total.'
   - question: 'What should an acquirer send in the transaction payload?'
-    answer: 'At minimum: BIN and last4, AVS result code, CVV result code, full 3DS result (status, ECI, CAVV presence), issuer-side decline history for the past 24 hours, cross-merchant velocity, and a tokenised PAN hash for downstream velocity layers. Anything thinner forces your fraud system to score with one eye closed.'
+    answer: 'At minimum: BIN and last4, AVS result code, CVV result code, full 3DS result (status, ECI, CAVV presence), issuer-side decline history for the past 24 hours, cross-merchant velocity, and a tokenized PAN hash for downstream velocity layers. Anything thinner forces your fraud system to score with one eye closed.'
   - question: 'Why do geo cross-checks matter more than individual fields?'
     answer: 'Because attackers can fake any single field cheaply. Cross-correlating IP country, BIN country, timezone offset, and browser language exposes mismatches that no single field would surface. A real customer hits four-for-four. A carder running stolen UK credentials through a Czech proxy hits two-for-four, and that delta is the signal.'
 ---
@@ -23,9 +24,9 @@ faq:
 
 *We pulled the actual payload an acquirer ships per transaction, and read it field by field. Most of what is positioned as AI-powered fraud detection is built on a public dataset that costs $200 a month to defeat.*
 
-A casino client forwarded me a fraud-vendor pitch deck last month. Forty pages, "AI-powered behavioural analytics", three NHL team logos along the footer for reasons I never figured out. I asked one question before the call: what does the acquirer actually send you per transaction. They sent the JSON.
+A casino client forwarded me a fraud-vendor pitch deck last month. Forty pages, "AI-powered behavioral analytics", three NHL team logos along the footer for reasons I never figured out. I asked one question before the call: what does the acquirer actually send you per transaction. They sent the JSON.
 
-I cancelled the call.
+I canceled the call.
 
 ```json
 {
@@ -61,7 +62,7 @@ Every field in that block has a precise diagnostic ceiling. Past that ceiling, y
 | Field | What it tells you | What it does not |
 |-------|-------------------|-------------------|
 | User-agent | Device class, OS family, browser engine, automation flags (headless Chrome, PhantomJS, Selenium) | Anything an attacker has not already faked. Spoofing a UA is one HTTP header. Bot frameworks rotate them per request |
-| IP address | Country, ASN, datacenter or residential range, reputation against threat-intel feeds (Spamhaus, IP2Proxy, MaxMind), velocity if you cache it yourself | Real location. Half the inbound IPs from organised carders in 2026 are residential proxies in the merchant's target country |
+| IP address | Country, ASN, datacenter or residential range, reputation against threat-intel feeds (Spamhaus, IP2Proxy, MaxMind), velocity if you cache it yourself | Real location. Half the inbound IPs from organized carders in 2026 are residential proxies in the merchant's target country |
 | Accept-Language | Plausible region, plausible browser locale, mismatch signal vs IP and BIN | Identity. A Romanian carder targeting UK merchants ships en-GB by default. So does a real Brit |
 | Timezone offset | Cross-check signal against IP and language. Mismatch is informative. Match is neutral | Real timezone. Five seconds in DevTools, `Intl.DateTimeFormat().resolvedOptions().timeZone` returns whatever the script wants it to return |
 | Color depth + screen size | Bot detection (1024x768 default = headless), device class (mobile vs desktop) | Anything else useful. Real phones and real laptops produce thousands of identical fingerprints. The "uniqueness" arguments from 2014 EFF papers do not survive contact with mass adoption of common screen sizes |
@@ -73,7 +74,7 @@ That distinction matters more than most teams admit. Enrichment is "this transac
 
 ## The geo cross-check is the only real trick
 
-The one analytical move browser data supports better than most fraud teams realise is multi-axis geo correlation. You have four geo signals in the payload:
+The one analytical move browser data supports better than most fraud teams realize is multi-axis geo correlation. You have four geo signals in the payload:
 
 1. IP-derived country and ASN
 2. Card BIN country, which is the issuer's country, not necessarily the cardholder's
@@ -130,13 +131,13 @@ Print this list. Email it. If your acquirer hedges on three or more of these, sw
 5. Issuer-side decline history for the past 24 hours
 6. Network-level cross-merchant velocity, even bucketed (1, 2-5, 5+)
 7. Card-country vs IP-country flag, computed acquirer-side
-8. Tokenised PAN hash so you can build your own velocity layer downstream
+8. Tokenized PAN hash so you can build your own velocity layer downstream
 
 That is what a real fraud feed looks like. Anything thinner is a session-data wrapper.
 
 ## Bottom line
 
-Session fingerprinting is an enrichment layer. It is layer six of a real fraud stack, not the foundation. Vendors that position browser-data scoring as standalone "AI fraud detection" are selling theatre, and the theatre stops working the day a sophisticated attacker reads the same 3DS spec you read. Which they have. The spec is public.
+Session fingerprinting is an enrichment layer. It is layer six of a real fraud stack, not the foundation. Vendors that position browser-data scoring as standalone "AI fraud detection" are selling theater, and the theater stops working the day a sophisticated attacker reads the same 3DS spec you read. Which they have. The spec is public.
 
 If you want the rest of the stack, the ten layers that compound to a 90% catch rate at scale, I wrote that piece separately: [the seven layers of real fraud detection](/playbook/expertise/fraud-detection-7-layers-stack). If you are a high-risk merchant and your chargeback rate is climbing despite a fraud product you bought last quarter, the chargeback story is the one to read first: [chargeback prevention is not fraud prevention](/playbook/expertise/chargeback-prevention-vs-fraud-prevention).
 

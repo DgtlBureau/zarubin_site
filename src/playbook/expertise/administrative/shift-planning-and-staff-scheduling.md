@@ -1,5 +1,6 @@
 ---
 title: 'Best Shift Planning Software in 2026: Honest Comparison with Pricing'
+seoTitle: "Best Shift Planning Software in 2026: Features and Pricing"
 description: '7 shift planning tools compared by pricing, pros, cons, and team fit. Find the best employee scheduling software for your industry.'
 image: '/assets/images/expertise/it_service/shift_planning_new.webp'
 date: '30-03-2026'

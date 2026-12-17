@@ -1,5 +1,6 @@
 ---
 title: 'Fan Data Analytics: How Sports Clubs Turn CRM Data into Revenue'
+seoTitle: "Fan Data Analytics: How Clubs Turn CRM Data into Revenue"
 description: 'Build unified fan profiles, segment by behavior, and run targeted campaigns. Practical guide with Revanta, Salesforce, and SAP examples.'
 image: '/assets/images/expertise/sport/sports-crm-fan-data.webp'
 date: '30-03-2026'

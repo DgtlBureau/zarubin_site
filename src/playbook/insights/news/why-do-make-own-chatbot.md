@@ -54,7 +54,7 @@ They approached us because of the scale of the case when it comes to automating 
 2. **A chatbot is a native application in Telegram, it doesn't need to be downloaded**. Thus, more people are engaged during advertising. No extra effort is required to install the bot—installing an app on iOS or Android, waiting for updates, taking surveys, or giving ratings on third-party services. Our client significantly simplified life for their users because they used a scheme similar to a website where everything is in one place.
 3. **The audience is already there**. Telegram's user base reaches 700 million, so you don't even need to change the platform. Businesses can significantly boost sales by communicating with an always-online audience. Newsletters, warm-up letters like "Thank you for coming/choosing us," links to contacts, websites, exchanges, and virtually anything can be used.
 4. **Simple scenarios allow automating processes**. No need to worry about special skills or codes.
-5. **Constant updates with many features**. Essentially, all this is moving towards a marketplace for applications.
+5. **Constant updates with many features**. Essentially, all this is moving toward a marketplace for applications.
 
 The advantage of chatbots for business is speed, low cost, quick testing of business hypotheses, user experience, and immediate feedback.
 

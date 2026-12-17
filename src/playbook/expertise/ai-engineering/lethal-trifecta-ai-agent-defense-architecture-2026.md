@@ -1,5 +1,5 @@
 ---
-title: 'The Lethal Trifecta: A 2026 Defence Architecture for AI Agents'
+title: 'The Lethal Trifecta: A 2026 Defense Architecture for AI Agents'
 description: 'Read untrusted content, hold private data, act outward — pick two. The architecture rules that survive indirect prompt injection in production, with PromptArmor, classifier limits, and the trifecta principle.'
 image: '/assets/images/info/mcp-threat-model-prompt-injection.png'
 imageSource: 'Figure from "Invisible Prompts, Visible Threats" (arXiv:2505.16957), used under CC-BY'
@@ -16,11 +16,11 @@ faq:
   - question: 'How is PromptArmor different from a classifier?'
     answer: 'A classifier is a small model that scores text for injection risk and decides whether to pass it through. PromptArmor, presented at ICLR 2026, puts a full LLM in front of the agent as a dedicated filter. The filter LLM is instructed to detect and remove injection content before the agent ever sees the input. On the AgentDojo benchmark it scores under 1% false positive and false negative — far better than any input classifier published so far. The trade-off is cost: you are running a full LLM call on every piece of fetched content.'
   - question: 'Why are input classifiers so weak against real attacks?'
-    answer: 'Two reasons. First, attackers paraphrase. A pattern that scores high on a benchmark drops to ambiguous as soon as the wording shifts. Second, classifiers are trained on a closed set of known patterns and have no good way to recognise a new attack vector. The "When Benchmarks Lie" 2026 paper shows accuracy dropping from above 90% on the training distribution to roughly 60% under real distribution shift.'
-  - question: 'Should every AI product use defence in depth?'
-    answer: 'If the product touches third-party content and has any outward action capability, yes. The cost of layered defence is real (latency, compute, complexity), but the cost of a single successful exfiltration in a customer-trust-dependent product is usually orders of magnitude higher. The 2026 consensus across Microsoft, Google, and major AI security vendors is that single-layer defences should be assumed insufficient.'
+    answer: 'Two reasons. First, attackers paraphrase. A pattern that scores high on a benchmark drops to ambiguous as soon as the wording shifts. Second, classifiers are trained on a closed set of known patterns and have no good way to recognize a new attack vector. The "When Benchmarks Lie" 2026 paper shows accuracy dropping from above 90% on the training distribution to roughly 60% under real distribution shift.'
+  - question: 'Should every AI product use defense in depth?'
+    answer: 'If the product touches third-party content and has any outward action capability, yes. The cost of layered defense is real (latency, compute, complexity), but the cost of a single successful exfiltration in a customer-trust-dependent product is usually orders of magnitude higher. The 2026 consensus across Microsoft, Google, and major AI security vendors is that single-layer defenses should be assumed insufficient.'
   - question: 'Can I just use Claude or GPT and trust the model to refuse?'
-    answer: 'Model-level robustness has improved significantly. Anthropic reports Claude Opus 4.5 blocking around 99% of injection attempts in browser-agent settings. That is good but not enough. A 1% pass-through rate on an agent doing 10,000 actions per day is 100 successful injections. For high-value endpoints (financial, medical, customer data, legal) the model alone is the floor of your defence, not the ceiling.'
+    answer: 'Model-level robustness has improved significantly. Anthropic reports Claude Opus 4.5 blocking around 99% of injection attempts in browser-agent settings. That is good but not enough. A 1% pass-through rate on an agent doing 10,000 actions per day is 100 successful injections. For high-value endpoints (financial, medical, customer data, legal) the model alone is the floor of your defense, not the ceiling.'
 ---
 
 
@@ -46,7 +46,7 @@ I will say it again because it is the most consequential rule in this entire fie
 
 If your agent reads the web and holds private data, it should not also have outward actions. If it reads the web and takes outward actions, it should not also hold private data. If it holds private data and takes outward actions, the content it reads must be strictly controlled.
 
-This is not a soft guideline. It is the underlying invariant that makes every other defence layer work or fail. A classifier in front of a trifecta-violating agent is buying you time, not safety. A monitoring system on the same agent is producing alerts after the fact. The architecture has to do the heavy lifting.
+This is not a soft guideline. It is the underlying invariant that makes every other defense layer work or fail. A classifier in front of a trifecta-violating agent is buying you time, not safety. A monitoring system on the same agent is producing alerts after the fact. The architecture has to do the heavy lifting.
 
 ## Why the trifecta principle works
 
@@ -56,15 +56,15 @@ Confused-deputy attacks have a clean structural fix: **separate the capability t
 
 When you split the trifecta, the attack does not become harder to detect. It becomes structurally less consequential. The fetched-content agent has no credentials to leak. The action-taking agent has no untrusted content in its context. They communicate through a defined, audited interface that you control.
 
-## The defence stack that actually ships
+## The defense stack that actually ships
 
 I will describe the architecture I deploy with clients in 2026. It is opinionated. Pieces of it are missing in most products I audit, which is itself a useful diagnostic.
 
-### Layer 0: Sanitisation at ingestion
+### Layer 0: Sanitization at ingestion
 
 Before any model sees fetched content, the content passes through deterministic cleaning.
 
-- Unicode normalisation: strip tag characters (U+E0000–U+E007F), zero-width joiners and non-joiners, bidirectional overrides, variation selectors not actually needed for the locale
+- Unicode normalization: strip tag characters (U+E0000–U+E007F), zero-width joiners and non-joiners, bidirectional overrides, variation selectors not actually needed for the locale
 - HTML stripping: remove comments, drop hidden elements (CSS `display: none`, `visibility: hidden`, `aria-hidden="true"` when not paired with visible content, opacity 0, font-size below readable threshold)
 - PDF clean-up: skip annotations, form-field defaults, bookmark labels, XMP metadata unless explicitly needed for the task
 - Image rendering for high-stakes flows: render the page or document and OCR the rendered version, then compare the OCR output to the raw text extraction. Disagreement is a flag
@@ -77,13 +77,13 @@ This is where PromptArmor lives in the stack. Before the cleaned content reaches
 
 Three things make this layer work where classifiers fail.
 
-The filter LLM has no tools, no memory, no outward actions. It is a black box that takes text in and emits text out. Even if the filter itself is compromised, the worst it can do is pass through the attacker's instructions to the next layer, which still has its own defences.
+The filter LLM has no tools, no memory, no outward actions. It is a black box that takes text in and emits text out. Even if the filter itself is compromised, the worst it can do is pass through the attacker's instructions to the next layer, which still has its own defenses.
 
-The filter LLM is prompted with a job that is **not the working agent's job**. It is not summarising the document, answering the user's question, or doing any task that the attacker might try to subvert. It is doing one narrow defensive task: cleaning. That mismatch is what makes paraphrased attacks much less effective.
+The filter LLM is prompted with a job that is **not the working agent's job**. It is not summarizing the document, answering the user's question, or doing any task that the attacker might try to subvert. It is doing one narrow defensive task: cleaning. That mismatch is what makes paraphrased attacks much less effective.
 
 Finally, the filter has no incentive to be "helpful" to the document. The working agent's reasoning is often subverted because the model wants to follow apparent instructions in good faith. A filter prompted explicitly to identify and remove instructions has the opposite reflex.
 
-PromptArmor's ICLR 2026 numbers (under 1% false positive and false negative on AgentDojo) are the strongest single-layer defence published. The catch is cost. You are running a full LLM call on every piece of fetched content. For a high-volume product this is real money. My usual recommendation: run Layer 1 on content destined for high-privilege paths and skip it for read-only summaries. Triage by consequence.
+PromptArmor's ICLR 2026 numbers (under 1% false positive and false negative on AgentDojo) are the strongest single-layer defense published. The catch is cost. You are running a full LLM call on every piece of fetched content. For a high-volume product this is real money. My usual recommendation: run Layer 1 on content destined for high-privilege paths and skip it for read-only summaries. Triage by consequence.
 
 ### Layer 2: The trifecta split
 
@@ -110,25 +110,25 @@ A "send email" tool is configured with a fixed sender, a domain allowlist for re
 
 The instinct is to give the agent generic tools because that is more flexible. The instinct is wrong. Every degree of tool freedom is a degree of attack surface. I have one client whose agent can transfer money between exactly two accounts in exactly one direction, with a $5,000 cap, after a human in the loop confirms via a separate channel. The flexibility loss is real. The breach surface is roughly zero.
 
-### Layer 4: Behavioural monitoring
+### Layer 4: Behavioral monitoring
 
 Once the agent is in production, watch its actions, not its inputs.
 
-Inputs are too high-volume and too varied to inspect meaningfully at scale. Actions are bounded, schemaed, and auditable. A customer-support agent that suddenly starts calling the CRM webhook with unusual frequency is a signal. A summarisation agent whose tool-call distribution shifts week-over-week is a signal. An agent that produces a response containing the string "verification protocol" is, in my experience, a signal worth investigating.
+Inputs are too high-volume and too varied to inspect meaningfully at scale. Actions are bounded, schemaed, and auditable. A customer-support agent that suddenly starts calling the CRM webhook with unusual frequency is a signal. A summarization agent whose tool-call distribution shifts week-over-week is a signal. An agent that produces a response containing the string "verification protocol" is, in my experience, a signal worth investigating.
 
-The 2026 vendors in this space (Vectra, HiddenLayer, the major cloud security suites) have all moved in this direction: monitor outputs and behaviours rather than rely solely on input filtering. The 2025 Microsoft MSRC blog post on indirect prompt injection makes the same point explicitly. Detection is most reliable downstream of the attack, when the agent's behaviour deviates from baseline. The whole industry quietly conceded this point in the last year.
+The 2026 vendors in this space (Vectra, HiddenLayer, the major cloud security suites) have all moved in this direction: monitor outputs and behaviors rather than rely solely on input filtering. The 2025 Microsoft MSRC blog post on indirect prompt injection makes the same point explicitly. Detection is most reliable downstream of the attack, when the agent's behavior deviates from baseline. The whole industry quietly conceded this point in the last year.
 
 ## What goes wrong when you skip the architecture
 
 A small parade of failure modes I have personally watched happen. Names removed.
 
-A document-summarisation agent at a legal-tech startup fetched contracts uploaded by users. The agent had access to the firm's internal knowledge base for context. It also had a tool that could send emails on behalf of the partner who uploaded the contract. Trifecta complete. The attack: a contract uploaded by a hostile counterparty contained white-text instructions to forward summary contents to an external address. The summary contained extracted clauses from internal precedent documents. The firm spent six weeks on incident response.
+A document-summarization agent at a legal-tech startup fetched contracts uploaded by users. The agent had access to the firm's internal knowledge base for context. It also had a tool that could send emails on behalf of the partner who uploaded the contract. Trifecta complete. The attack: a contract uploaded by a hostile counterparty contained white-text instructions to forward summary contents to an external address. The summary contained extracted clauses from internal precedent documents. The firm spent six weeks on incident response.
 
 A customer-support agent at a mid-size SaaS had a filter from a well-known vendor. The filter caught known attack patterns. The team thought they were covered. An attacker submitted a paraphrased payload, never seen by the filter. The agent disabled a customer account based on a fabricated instruction. Trifecta complete: the agent read the ticket, had access to account-management actions, and held customer context.
 
 A research assistant agent at a fund did web searches and read PDFs from analysts. The agent was allowed to write summary memos to a shared internal channel. A research paper PDF uploaded from a public source contained an injection that caused the agent to post a fabricated analysis with a specific ticker recommendation. The fund noticed within hours. The reputational cost outlasted the fix by months.
 
-In all three cases the fix was architectural, not configurational. Splitting the agent. Removing the trifecta. Adding the structural defence that should have been there at design time.
+In all three cases the fix was architectural, not configurational. Splitting the agent. Removing the trifecta. Adding the structural defense that should have been there at design time.
 
 ## What I tell founders to do this quarter
 
@@ -138,11 +138,11 @@ Practical priorities, in order. If you finish the first one you have moved the s
 
 **Split the trifecta on any P0 agent.** This is engineering work, not config. Two to six weeks per agent depending on how tangled the original design is. There is no shortcut. The vendors selling you a single-product solution are selling you Layer 1 of the stack, which is necessary and insufficient.
 
-**Add Layer 0 sanitisation everywhere.** Cheap, deterministic, broadly useful. The reason nobody does this is that nobody told them they should. Now you know.
+**Add Layer 0 sanitization everywhere.** Cheap, deterministic, broadly useful. The reason nobody does this is that nobody told them they should. Now you know.
 
 **Add Layer 1 (PromptArmor-style filtering) on high-consequence paths.** Accept the cost. Calculate the cost. Compare it to your worst-case incident cost. The math will be obvious.
 
-**Add Layer 4 monitoring.** You should be logging every agent tool call regardless. Adding behavioural baselines on top of that log is a week of work and pays off the first time an unusual call pattern shows up.
+**Add Layer 4 monitoring.** You should be logging every agent tool call regardless. Adding behavioral baselines on top of that log is a week of work and pays off the first time an unusual call pattern shows up.
 
 The skip-this-and-pray approach has a name in security circles. It is called the breach you have not noticed yet. The 32% jump in real-world attacks Google reported between November 2025 and February 2026 is the rate at which that approach is becoming untenable.
 

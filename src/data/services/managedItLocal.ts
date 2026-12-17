@@ -10,6 +10,7 @@ import {
   IndustryPage,
   ManagedItLocalPage,
   PageLink,
+  ServiceFormContent,
   ServiceHeroContent,
 } from './types';
 
@@ -44,17 +45,19 @@ const PRICE_LINK = {
   label: 'See what the price includes',
 };
 
-const CITY_CTA = 'Get your monthly IT price';
-const CITY_NOTE =
-  'A free 30-minute call comes first. After we review your setup, we send a fixed monthly price.';
+const CITY_CTA = 'Get an exact price';
+const CITY_NOTE = 'The first step is a free 30-minute call.';
 
 const INDUSTRY_CTA = 'Book a free 30-minute call';
 const INDUSTRY_NOTE =
   'We talk about your IT and the systems you use. After we review your setup, we send a fixed monthly price.';
 
 const cityHero = (
-  content: Pick<ServiceHeroContent, 'eyebrow' | 'h1' | 'lead' | 'facts'>,
-): ServiceHeroContent => ({
+  content: Pick<
+    CityPage['hero'],
+    'eyebrow' | 'h1' | 'lead' | 'facts' | 'photo'
+  >,
+): CityPage['hero'] => ({
   ...content,
   cta: CITY_CTA,
   ctaNote: CITY_NOTE,
@@ -70,6 +73,14 @@ const industryHero = (
   secondary: PRICE_LINK,
 });
 
+const cityForm = (needPlaceholder: string): ServiceFormContent => ({
+  title: CITY_CTA,
+  subtitle:
+    'We will contact you to arrange a free 30-minute call. After we review your setup, we send a fixed monthly price.',
+  needPlaceholder,
+  submit: 'Send the request',
+});
+
 const link = (slug: LocalSlug, label: string) => ({
   href: localPagePath(slug),
   label,
@@ -82,7 +93,7 @@ export const managedItCityPages: CityPage[] = [
     name: 'Irvine',
     city: 'Irvine',
     teaser:
-      'IT support for professional firms, finance offices and wholesalers in the city where we are based.',
+      'Professional firms, finance offices and wholesalers in the city where we are based.',
     title: 'IT Support in Irvine, CA | The BrightByte',
     pageName: 'IT Support in Irvine, CA',
     description: `The BrightByte looks after computers, email and backups for Irvine companies. One help desk for your staff and a fixed monthly fee from ${price} per user.`,
@@ -98,47 +109,46 @@ export const managedItCityPages: CityPage[] = [
     hero: cityHero({
       eyebrow: 'Irvine, CA',
       h1: 'IT support for Irvine companies',
-      lead: `We look after the computers, email and backups of Irvine companies with 10 to 99 people. Your staff get one help desk, and you pay a fixed monthly fee that starts at ${price} per user. The BrightByte is based in Irvine, and our own developers can connect your business systems or build the software you cannot buy ready-made.`,
+      lead: `We look after computers, email and backups for companies with 10 to 99 people. Your staff get one help desk, and you pay a fixed monthly fee from ${price} per user.`,
       facts: [`From ${perUser}`, 'Based in Irvine', 'Software team since 2018'],
+      photo: {
+        src: '/assets/images/cities/irvine-spectrum.webp',
+        alt: 'Two glass office towers at Irvine Spectrum under a cloudy blue sky',
+        place: 'Irvine Spectrum',
+        author: 'Sewageboy',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Irvine_Spectrum_towers.jpg',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        position: '60% 65%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value: 'Managed IT services under a monthly contract',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Professional firms, finance offices and wholesalers with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      { label: 'Where we are', value: 'Irvine, California' },
-      {
-        label: 'How we work',
-        value: 'Remote help desk, and planned visits for work on site',
-      },
-      {
-        label: 'What else we do',
-        value: 'Custom software and integrations, built by our own team',
-      },
-    ],
+    flow: {
+      audience:
+        'Professional firms, finance offices and wholesalers with 10 to 99 people',
+      remote: 'Accounts, email, updates and everyday questions.',
+      visit: 'A new network, new workstations or an office move.',
+      software:
+        'Integrations and tools that standard programs lack. Quoted separately.',
+    },
+    priceNote:
+      'Support hours and response times are written into your contract as a service level agreement (SLA).',
     audience: {
       title: 'Who the service is for',
       intro:
-        'Professional firms such as law, engineering and consulting offices are the largest group of mid-sized employers in Irvine. Finance companies and wholesalers are large groups too.',
+        'Many mid-sized companies in Irvine are professional firms, finance offices and wholesalers.',
       cards: [
         {
           title: 'Law, engineering and consulting firms',
-          text: 'The work of these firms is in email and shared files. We manage accounts and access rights to client folders, protect email and test that the files can be restored from a backup.',
+          text: 'We manage accounts and access to client folders, protect email and test that files can be restored from a backup.',
         },
         {
           title: 'Finance and insurance offices',
-          text: 'When a bank, a carrier or a large client sends a security questionnaire, we fill in the technical part with you and fix the gaps it reveals.',
+          text: 'When a bank, an insurer or a large client sends a cybersecurity questionnaire, we help you fill in the technical part and quote any work it calls for.',
         },
         {
           title: 'Wholesalers and distributors',
-          text: 'We support the office and the warehouse, wherever it is in Orange County, and our developers connect incoming orders with your ERP.',
+          text: 'We support the office and the warehouse. Our developers can connect incoming orders with your ERP.',
           link: link(
             'wholesale-logistics',
             'IT support for distributors and logistics',
@@ -147,11 +157,9 @@ export const managedItCityPages: CityPage[] = [
       ],
     },
     coverage: {
-      title: 'Where and how we work',
+      title: 'Work at your office',
       text: [
-        'Irvine has two large business districts, the Irvine Business Complex next to John Wayne Airport and the Irvine Spectrum in the south of the city. We serve companies in both and in the rest of Irvine.',
-        'Your staff send requests to a remote help desk. We come to you for a network installation, a set of new workstations or a move to another building, and we agree on the date in advance.',
-        'We also build custom software. If two of your systems do not exchange data, our developers connect them as a separate project with a fixed price.',
+        'We come to your office to install a network, set up new workstations or help with a move. We agree on the date in advance.',
       ],
       listTitle: 'Parts of Irvine we cover',
       items: [
@@ -160,35 +168,30 @@ export const managedItCityPages: CityPage[] = [
         'The rest of the city',
       ],
     },
-    cta: {
-      title: 'Get a monthly price for your company',
-      text: 'Tell us how many people work at your company and which systems they use. We talk for 30 minutes free of charge, review your setup and send a fixed monthly price.',
-      button: CITY_CTA,
-    },
     faq: [
       {
         question: 'Is The BrightByte located in Irvine?',
         answer:
-          'Yes. The BrightByte is based in Irvine, California, and works with companies across Orange County. Part of the engineering team works from our offices in Europe.',
+          'Yes. The BrightByte is based in Irvine and works with companies across Orange County. Part of the engineering team works from our offices in Europe.',
       },
       {
         question: 'How much do managed IT services cost in Irvine?',
-        answer: `The BrightByte charges from ${perUser}, so a company with 25 people starts at ${monthly(25)} a month before software licenses. We name the exact price after we review your setup.`,
+        answer: `The price starts at ${perUser}, so a company with 25 people starts at ${monthly(25)} a month before software licenses. We name the exact price after we review your setup.`,
       },
       {
-        question: 'Do you come to the Irvine Spectrum and the airport area?',
+        question: 'How do we switch from our current IT provider?',
         answer:
-          'Yes. We plan on-site visits to the Irvine Spectrum, the Irvine Business Complex near John Wayne Airport and other parts of the city. Visits are billed separately from the monthly price.',
+          'We start with a free 30-minute call and review your accounts, devices, network and backups. After you accept the quote, we collect access and documentation from your current provider and tell your staff how to reach us.',
       },
       {
         question: 'Can you handle IT for new hires?',
         answer:
-          'Yes. Employee onboarding and offboarding are part of the monthly price. We create the accounts and access a new person needs and remove them when someone leaves.',
+          'Yes, this is part of the monthly price. We create the accounts a new person needs and close them when someone leaves.',
       },
       {
-        question: 'Can the same company support our IT and build software?',
+        question: 'Can one company support our IT and build software?',
         answer:
-          'Yes. The BrightByte has built custom software since 2018. IT support is paid monthly, and each development project gets its own fixed price before the work starts.',
+          'Yes. IT support is paid monthly, and each software project gets its own fixed price before the work starts. The BrightByte has built custom software since 2018.',
       },
     ],
     related: [
@@ -199,22 +202,16 @@ export const managedItCityPages: CityPage[] = [
       'wholesale-logistics',
     ],
     relatedTitle: 'Nearby cities and industries',
-    form: {
-      title: CITY_CTA,
-      subtitle:
-        'Tell us how many people work at your company and which systems they use every day. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 25 people in Irvine, Microsoft 365, two new hires a month',
-      submit: CITY_CTA,
-    },
+    form: cityForm(
+      'For example: 25 people in Irvine, Microsoft 365, two new hires a month',
+    ),
   },
   {
     kind: 'city',
     slug: 'anaheim',
     name: 'Anaheim',
     city: 'Anaheim',
-    teaser:
-      'IT support for manufacturers in Anaheim Canyon, contractors and distributors.',
+    teaser: 'Manufacturers in Anaheim Canyon, contractors and distributors.',
     title: 'IT Services in Anaheim, CA | The BrightByte',
     pageName: 'IT Services in Anaheim, CA',
     description: `Help desk, email, computer updates and backups for Anaheim companies with 10 to 99 people. The fixed monthly fee starts at ${price} per user.`,
@@ -229,47 +226,37 @@ export const managedItCityPages: CityPage[] = [
     hero: cityHero({
       eyebrow: 'Anaheim, CA',
       h1: 'IT services for Anaheim companies',
-      lead: 'We run the help desk, email, computer updates and backups for Anaheim companies with 10 to 99 people, for one fixed monthly fee. We also set up networks and security. Our team is based in Irvine, about 15 miles away. We solve most requests remotely and come to you when the work has to be done on site.',
-      facts: [
-        `From ${perUser}`,
-        'For companies with 10 to 99 people',
-        'Based in Irvine, 15 miles from Anaheim',
-      ],
+      lead: 'We run the help desk, email, computer updates and backups for companies with 10 to 99 people, for a fixed monthly fee. We are based in Irvine, about 15 miles away, and come to you when the work has to be done on site.',
+      facts: [`From ${perUser}`, 'Remote and on-site support'],
+      photo: {
+        src: '/assets/images/cities/anaheim-convention-center.webp',
+        alt: 'Glass front of the Anaheim Convention Center with palm trees and a fountain',
+        place: 'Anaheim Convention Center',
+        author: 'Troutfarm27',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Anaheim_convention_center_2021.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        position: '50% 45%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value: 'Managed IT services and IT support for a fixed monthly fee',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Anaheim companies with 10 to 99 people, with or without an IT person on staff',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      {
-        label: 'Where we are',
-        value: 'Irvine, about 15 miles by road from Anaheim',
-      },
-      {
-        label: 'How we work',
-        value: 'Remote help for most requests and on-site visits from Irvine',
-      },
-      {
-        label: 'What else we do',
-        value:
-          'Our own developers connect your business systems as fixed-price projects',
-      },
-    ],
+    flow: {
+      audience:
+        'Manufacturers, contractors and distributors with 10 to 99 people',
+      remote: 'Passwords, mailboxes, updates and backup alerts.',
+      visit: 'Warehouse Wi-Fi, network equipment and new workstations.',
+      software: 'Incoming orders connected with your ERP. Quoted separately.',
+    },
+    priceNote:
+      'New network equipment for a plant or a warehouse is quoted as a separate project. The service level agreement (SLA) in your contract sets a response time for each priority of request.',
     audience: {
       title: 'Who the service is for',
       intro:
-        'Contractors and manufacturers are the largest groups of mid-sized employers in Anaheim after restaurants and hotels, and wholesalers are close behind.',
+        'Many mid-sized companies in Anaheim are contractors, manufacturers and wholesalers.',
       cards: [
         {
           title: 'Manufacturers and machine shops',
-          text: "Most of the city's industrial space is in Anaheim Canyon. We support the office and the computers on the shop floor and keep the two on separate networks.",
+          text: 'We support the office and the computers on the shop floor, and keep the two on separate networks.',
           link: link('manufacturing', 'IT support for manufacturers'),
         },
         {
@@ -279,7 +266,7 @@ export const managedItCityPages: CityPage[] = [
         },
         {
           title: 'Wholesalers and distributors',
-          text: 'We keep warehouse Wi-Fi, scanners and label printers working, and our developers connect incoming orders with your ERP.',
+          text: 'We keep warehouse Wi-Fi, scanners and label printers working. Our developers can connect incoming orders with your ERP.',
           link: link(
             'wholesale-logistics',
             'IT support for distributors and logistics',
@@ -288,11 +275,10 @@ export const managedItCityPages: CityPage[] = [
       ],
     },
     coverage: {
-      title: 'Where and how we work',
+      title: 'Work at your office',
       text: [
-        'We are based in Irvine and support companies in Anaheim. Accounts, email, software updates, backups and security are handled remotely, so most requests do not need a visit.',
-        'New workstations, network equipment, Wi-Fi in a warehouse or a plant and office moves are done on site. We schedule these visits with you and come out from Irvine.',
-        'A company with an office in one building and production in another gets one team for both, and one list of every device and account.',
+        'We come to you for new workstations, network equipment, warehouse Wi-Fi and office moves. Each visit is scheduled with you.',
+        'If your office is in one building and production in another, one team looks after both and keeps one list of devices and accounts.',
       ],
       listTitle: 'Parts of Anaheim we cover',
       items: [
@@ -300,44 +286,30 @@ export const managedItCityPages: CityPage[] = [
         'Platinum Triangle',
         'Anaheim Resort area',
         'Anaheim Hills',
+        'The rest of the city',
       ],
-    },
-    cta: {
-      title: 'Find out what IT support would cost your company',
-      text: 'Tell us how many people you have and what is not working. A free 30-minute call comes first, and the fixed monthly price follows after we review your setup.',
-      button: CITY_CTA,
     },
     faq: [
       {
         question: 'Do you have an office in Anaheim?',
         answer:
-          'No. The BrightByte is based in Irvine, about 15 miles by road from Anaheim. Most support is remote, and we come to you for work that has to be done on site.',
+          'No. The BrightByte is based in Irvine, about 15 miles by road. We work remotely and come to you when a job has to be done on site.',
       },
       {
         question: 'How much does IT support cost for a company in Anaheim?',
-        answer: `The price starts at ${perUser}, so a company with 30 people starts at ${monthly(30)} a month before software licenses. We name the exact price after we review your setup and write it into the agreement.`,
+        answer: `The price starts at ${perUser}, so a company with 30 people starts at ${monthly(30)} a month before software licenses. We review your setup first and write the exact price into the agreement.`,
       },
       {
         question: 'Do you support the shop floor as well as the office?',
         answer:
-          'Yes. We support office computers and the computers used in production or in the warehouse. Before we change anything on the floor, we list the devices and agree with you which ones stay as they are.',
-      },
-      {
-        question: 'Which parts of Anaheim do you cover?',
-        answer:
-          'We cover the whole city, including Anaheim Canyon, the Platinum Triangle, the Anaheim Resort area and Anaheim Hills.',
+          'Yes. Before we change anything on the floor, we list the devices and agree with you which ones stay as they are.',
       },
     ],
     related: ['irvine', 'orange', 'fullerton', 'santa-ana', 'manufacturing'],
     relatedTitle: 'Nearby cities and industries',
-    form: {
-      title: CITY_CTA,
-      subtitle:
-        'Tell us how many people work at your company and what is not working. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 25 people in Anaheim, Microsoft 365, our IT person left',
-      submit: CITY_CTA,
-    },
+    form: cityForm(
+      'For example: 25 people in Anaheim, Microsoft 365, our IT person left',
+    ),
   },
   {
     kind: 'city',
@@ -345,7 +317,7 @@ export const managedItCityPages: CityPage[] = [
     name: 'Santa Ana',
     city: 'Santa Ana',
     teaser:
-      'IT support for manufacturers and professional offices in the city next to Irvine.',
+      'Manufacturers and professional offices in the city next to Irvine.',
     title: 'IT Services in Santa Ana, CA | The BrightByte',
     pageName: 'IT Services in Santa Ana, CA',
     description: `The BrightByte takes care of computers, email and backups for Santa Ana companies with 10 to 99 people. Based in Irvine, from ${price} per user per month.`,
@@ -360,56 +332,47 @@ export const managedItCityPages: CityPage[] = [
     hero: cityHero({
       eyebrow: 'Santa Ana, CA',
       h1: 'IT services for Santa Ana companies',
-      lead: 'The BrightByte is based in Irvine, about 7 miles from the Santa Ana Civic Center. For a fixed monthly fee we take care of computers, email and backups and run a help desk for your staff. When your business systems do not exchange data, our developers connect them.',
-      facts: [
-        `From ${perUser}`,
-        'Based in neighboring Irvine',
-        'Our own developers for integrations',
-      ],
+      lead: 'We take care of computers, email and backups and run a help desk for your staff, for a fixed monthly fee. We are based in Irvine, about 7 miles from the Santa Ana Civic Center.',
+      facts: [`From ${perUser}`, 'For companies with 10 to 99 people'],
+      photo: {
+        src: '/assets/images/cities/santa-ana-downtown.webp',
+        alt: 'Historic corner building with a clock tower in downtown Santa Ana',
+        place: 'Downtown Santa Ana',
+        author: 'Uzbekman24',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Downtown_Santa_Ana.jpg',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        position: '35% 12%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value: 'IT support under a monthly contract with a fixed fee',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Manufacturers, distributors and professional offices in Santa Ana with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      {
-        label: 'Where we are',
-        value: 'Irvine, about 7 miles by road from the Santa Ana Civic Center',
-      },
-      {
-        label: 'How we work',
-        value: 'Remotely for most requests, in your office when it is needed',
-      },
-      {
-        label: 'What else we do',
-        value:
-          'Integrations between accounting, ERP and other systems, built by our developers',
-      },
-    ],
+    flow: {
+      audience:
+        'Manufacturers, professional offices and distributors with 10 to 99 people',
+      remote: 'Mailboxes, access to folders, updates and backups.',
+      visit: 'A network installation, a server replacement or a move.',
+      software:
+        'Accounting, ERP and other systems connected. Quoted separately.',
+    },
+    priceNote:
+      'We agree on support hours with you before you sign, and they become part of the contract as a service level agreement (SLA).',
     audience: {
       title: 'Who the service is for',
       intro:
-        'Santa Ana is the county seat and has both plants and a large number of professional offices.',
+        'Santa Ana has manufacturers, distributors and many professional offices.',
       cards: [
         {
           title: 'Manufacturers',
-          text: 'Manufacturing is one of the largest groups of mid-sized employers in Santa Ana. We look after the office, the production computers and the network between them.',
+          text: 'We look after the office, the production computers and the network between them.',
           link: link('manufacturing', 'IT support for manufacturers'),
         },
         {
           title: 'Law, accounting and insurance offices',
-          text: 'An office that keeps client files needs protected email, sign-in with a second factor, controlled access to folders and backups that are tested.',
+          text: 'We protect email, set up two-step sign-in, control who can open client folders and test the backups.',
         },
         {
           title: 'Wholesalers and distributors',
-          text: 'We support the office and the warehouse, and connect orders, shipping and accounting so that staff stop retyping them.',
+          text: 'We support the office and the warehouse. Our developers can connect orders, shipping and accounting.',
           link: link(
             'wholesale-logistics',
             'IT support for distributors and logistics',
@@ -418,11 +381,10 @@ export const managedItCityPages: CityPage[] = [
       ],
     },
     coverage: {
-      title: 'Where and how we work',
+      title: 'Work at your office',
       text: [
-        'Santa Ana is about 7 miles by road from Irvine. We still handle most requests remotely, because resetting a password or fixing a mailbox is faster that way.',
-        'For a new office network, a server that has to be replaced or a move to another address, we come to Santa Ana from Irvine and do the work on site.',
-        'If you already have an IT person, we can take the routine requests or one area such as security or backups, and leave the rest with them.',
+        'We come to you to install a network, replace a server or help with a move.',
+        'If you already have an IT person, we can take the routine requests or one area, such as security or backups, and leave the rest to them.',
       ],
       listTitle: 'Parts of Santa Ana we cover',
       items: [
@@ -430,18 +392,14 @@ export const managedItCityPages: CityPage[] = [
         'Midtown',
         'Metro East',
         'South Coast Metro',
+        'The rest of the city',
       ],
-    },
-    cta: {
-      title: 'Ask what support would cost your company',
-      text: 'Send us the number of people and a few words about your setup. We start with a free 30-minute call and send a fixed monthly price after we review what you have.',
-      button: CITY_CTA,
     },
     faq: [
       {
         question: 'Where is your team located?',
         answer:
-          'The BrightByte is based in Irvine, the city next to Santa Ana. The road distance between the two civic centers is about 7 miles.',
+          'The BrightByte is based in Irvine, the city next to Santa Ana. Part of the engineering team works from our offices in Europe.',
       },
       {
         question:
@@ -454,21 +412,16 @@ export const managedItCityPages: CityPage[] = [
           'Yes. Our developers build these connections, and we quote each one as a fixed-price project before the work starts.',
       },
       {
-        question: 'Do you work with law and accounting offices?',
+        question: 'Can you support a law or accounting office?',
         answer:
-          'Yes. For an office that keeps client files we set up protected email, sign-in with a second factor, access rights to folders and backups with test restores.',
+          'Yes. For an office that keeps client files we set up protected email, two-step sign-in, access rights to folders and backups with test restores.',
       },
     ],
     related: ['irvine', 'orange', 'anaheim', 'fullerton', 'manufacturing'],
     relatedTitle: 'Nearby cities and industries',
-    form: {
-      title: CITY_CTA,
-      subtitle:
-        'Tell us whether you already have an IT person and what you want to hand over. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 20 people in Santa Ana, Google Workspace, no backups',
-      submit: CITY_CTA,
-    },
+    form: cityForm(
+      'For example: 20 people in Santa Ana, Google Workspace, no backups',
+    ),
   },
   {
     kind: 'city',
@@ -476,7 +429,7 @@ export const managedItCityPages: CityPage[] = [
     name: 'Orange',
     city: 'Orange',
     teaser:
-      'IT support for contractors, professional offices and manufacturers in the city of Orange.',
+      'Contractors, professional offices and manufacturers in the city of Orange.',
     title: 'Managed IT Services in Orange, CA | The BrightByte',
     pageName: 'Managed IT Services in Orange, CA',
     description: `Managed IT for companies in the city of Orange, California: accounts, email, computers and backups for a fixed monthly fee from ${price} per user.`,
@@ -490,66 +443,56 @@ export const managedItCityPages: CityPage[] = [
     hero: cityHero({
       eyebrow: 'Orange, CA',
       h1: 'Managed IT for companies in Orange, California',
-      lead: 'We manage accounts, email, computers and backups for companies in the city of Orange, for a fixed monthly fee. The BrightByte is based in Irvine, about 10 miles away by road, and comes out by appointment when the work has to be done in your office. Our developers also connect estimating, project and accounting software, so job data is entered once.',
-      facts: [
-        `From ${perUser}`,
-        'For companies with 10 to 99 people',
-        'Based in Irvine',
-      ],
+      lead: 'We manage accounts, email, computers and backups for companies in the city of Orange, for a fixed monthly fee. We are based in Irvine, about 10 miles away, and visit by appointment.',
+      facts: [`From ${perUser}`, 'For companies with 10 to 99 people'],
+      photo: {
+        src: '/assets/images/cities/orange-old-towne.webp',
+        alt: 'Historic corner building with blue awnings on the plaza in Old Towne Orange',
+        place: 'Old Towne Orange',
+        author: 'Jerrye & Roy Klotz, M.D.',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:THE_PLAZA_HISTORIC_DISTRICT,_ORANGE_ORANGE_COUNTY_CA.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        position: '40% 45%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value: 'Managed IT services: we run your IT for a fixed monthly fee',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Contractors, professional offices and manufacturers in Orange with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      {
-        label: 'Where we are',
-        value: 'Irvine, about 10 miles by road from Orange',
-      },
-      {
-        label: 'How we work',
-        value: 'Most requests remotely, on-site work by appointment',
-      },
-      {
-        label: 'What else we do',
-        value:
-          'Our developers connect estimating, project and accounting software',
-      },
-    ],
+    flow: {
+      audience:
+        'Contractors, professional offices and manufacturers with 10 to 99 people',
+      remote: 'Accounts, email, and the phones and tablets of your crews.',
+      visit: 'Work in your office, by appointment.',
+      software:
+        'Estimating, project and accounting programs connected. Quoted separately.',
+    },
+    priceNote:
+      'Response times are set in the service level agreement (SLA), which is part of your contract.',
     audience: {
       title: 'Who the service is for',
       intro:
-        'Contractors are one of the largest groups of mid-sized employers in the city, next to professional offices and manufacturers.',
+        'Many mid-sized companies in the city are contractors, professional offices and manufacturers.',
       cards: [
         {
           title: 'Contractors with crews in the field',
-          text: 'People in the office and people on job sites use the same plans, schedules and email. We keep their accounts, phones and tablets working.',
+          text: 'We keep accounts, phones and tablets working for the office and for crews on job sites.',
           link: link('construction', 'IT support for construction companies'),
         },
         {
           title: 'Professional offices',
-          text: 'Engineering, accounting and law offices get one place to send every IT request, and a named list of who has access to what.',
+          text: 'We answer requests from your staff and keep a list of who has access to each system.',
         },
         {
           title: 'Manufacturers',
-          text: 'We support the office and the production computers and plan the replacement of old equipment before it stops the work.',
+          text: 'We support office and production computers and plan when to replace old equipment.',
           link: link('manufacturing', 'IT support for manufacturers'),
         },
       ],
     },
     coverage: {
-      title: 'Where and how we work',
+      title: 'Work at your office',
       text: [
-        'Orange, the city, is one of the Orange County cities we serve from Irvine. A request from your staff comes to us by email or phone, and most of them are closed remotely.',
-        'For work that has to be done in your office, we agree on a time and come out from Irvine. On-site visits are billed separately from the monthly price.',
-        'Requests from Orange go to the same team in Irvine that answers the phone number on this page.',
+        'Your staff send requests by email or phone, and we handle accounts, email and updates remotely. For work in your office, we agree on a time and come out from Irvine.',
+        'Our developers can also connect estimating, project and accounting software, so that job data is entered once.',
       ],
       listTitle: 'Parts of Orange we cover',
       items: [
@@ -557,12 +500,8 @@ export const managedItCityPages: CityPage[] = [
         'The area around Chapman University',
         'The City Drive',
         'The industrial area along Batavia Street and Katella Avenue',
+        'The rest of the city',
       ],
-    },
-    cta: {
-      title: 'Get a monthly price for your office',
-      text: 'Tell us the size of the company and what bothers you most. We set up a free 30-minute call, review your setup and send a fixed monthly price.',
-      button: CITY_CTA,
     },
     faq: [
       {
@@ -571,31 +510,26 @@ export const managedItCityPages: CityPage[] = [
           'It is about the city of Orange, California. The BrightByte serves the rest of Orange County as well, and our main managed IT services page describes the service for the whole county.',
       },
       {
-        question: 'Do you provide on-site IT support in Orange?',
-        answer:
-          'Yes. We come out from Irvine, about 10 miles by road, for work that has to be done in your office. On-site visits are billed separately from the monthly price.',
-      },
-      {
         question:
           'How much would IT support cost a 15-person company in Orange?',
         answer: `The price starts at ${perUser}, which is ${monthly(15)} a month for 15 people before software licenses. We confirm the exact price after we review your setup.`,
       },
       {
+        question: 'Do you provide on-site IT support in Orange?',
+        answer:
+          'Yes. We come out from Irvine for work that has to be done in your office. On-site visits are billed separately from the monthly price.',
+      },
+      {
         question: 'Do you support crews that work on job sites?',
         answer:
-          'Yes. We set up and manage their phones, tablets and accounts remotely, so a foreman does not have to drive to the office to get something fixed.',
+          'Yes. We set up and manage their phones, tablets and accounts remotely.',
       },
     ],
     related: ['irvine', 'anaheim', 'santa-ana', 'fullerton', 'construction'],
     relatedTitle: 'Nearby cities and industries',
-    form: {
-      title: CITY_CTA,
-      subtitle:
-        'Tell us how many people work in the office and on job sites and what bothers you most. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 15 people in Orange, 6 of them on job sites, shared mailbox problems',
-      submit: CITY_CTA,
-    },
+    form: cityForm(
+      'For example: 15 people in Orange, 6 of them on job sites, shared mailbox problems',
+    ),
   },
   {
     kind: 'city',
@@ -603,7 +537,7 @@ export const managedItCityPages: CityPage[] = [
     name: 'Fullerton',
     city: 'Fullerton',
     teaser:
-      'IT support for distributors, contractors and manufacturers in north Orange County.',
+      'Distributors, contractors and manufacturers in north Orange County.',
     title: 'IT Support in Fullerton, CA | The BrightByte',
     pageName: 'IT Support in Fullerton, CA',
     description:
@@ -619,48 +553,37 @@ export const managedItCityPages: CityPage[] = [
     hero: cityHero({
       eyebrow: 'Fullerton, CA',
       h1: 'IT support for Fullerton companies',
-      lead: 'Fullerton companies with 10 to 99 people can hand us their help desk, email, computer updates and backups for a fixed monthly fee. We solve most requests remotely. Work that has to be done on site is grouped into planned visits from Irvine, about 18 miles away by road.',
-      facts: [
-        `From ${perUser}`,
-        'For companies with 10 to 99 people',
-        'On-site visits from Irvine',
-      ],
+      lead: 'We run your help desk and look after email, computers and backups for a fixed monthly fee. We are based in Irvine, about 18 miles away by road, so we plan the visits to your office in advance.',
+      facts: [`From ${perUser}`, 'Support for the office and the warehouse'],
+      photo: {
+        src: '/assets/images/cities/fullerton-station.webp',
+        alt: 'White Spanish-style train station in Fullerton with red tile roofs and arches',
+        place: 'Fullerton station',
+        author: 'Loco Steve',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:The_Fullerton_Transportation_Center_is_a_passenger_rail_and_bus_station_located_in_Fullerton,_California,_United_States._It_is_served_by_Amtrak%27s_Pacific_Surfliner_and_Southwest_Chief_trains,_and_Metrolink%27s_91_Line_plus_-_panoramio_(2).jpg',
+        license: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        position: '60% 40%',
+      },
     }),
-    glanceTitle: 'At a glance',
-    glance: [
-      {
-        label: 'Service',
-        value: 'Managed IT services and IT support with a fixed monthly fee',
-      },
-      {
-        label: 'Who it is for',
-        value:
-          'Distributors, contractors and manufacturers in Fullerton with 10 to 99 people',
-      },
-      { label: 'Price', value: `From ${perUser}` },
-      {
-        label: 'Where we are',
-        value: 'Irvine, about 18 miles by road from Fullerton',
-      },
-      {
-        label: 'How we work',
-        value:
-          'Remote help for most requests, with on-site visits planned in advance',
-      },
-      {
-        label: 'What else we do',
-        value:
-          'Our developers connect the ERP with orders, shipping and accounting',
-      },
-    ],
+    flow: {
+      audience:
+        'Distributors, contractors and manufacturers with 10 to 99 people',
+      remote: 'Email, accounts and alerts about full disks or failed backups.',
+      visit: 'On-site tasks collected and done in one visit.',
+      software: 'Orders, shipping and accounting connected. Quoted separately.',
+    },
+    priceNote:
+      'Visits from Irvine are billed separately. Support hours and response times are in the service level agreement (SLA), which is part of your contract.',
     audience: {
       title: 'Who the service is for',
       intro:
-        'Wholesalers, contractors and manufacturers are among the largest groups of mid-sized employers in Fullerton.',
+        'Many mid-sized companies in Fullerton are wholesalers, contractors and manufacturers.',
       cards: [
         {
           title: 'Wholesalers and distributors',
-          text: 'A stopped scanner or label printer holds up shipping, so we monitor the warehouse network and keep the settings of every device on file.',
+          text: 'We look after the warehouse network, scanners and label printers, and keep a record of their settings.',
           link: link(
             'wholesale-logistics',
             'IT support for distributors and logistics',
@@ -668,22 +591,21 @@ export const managedItCityPages: CityPage[] = [
         },
         {
           title: 'Contractors',
-          text: 'We give every new hire working accounts and a device that is set up, and we close the access of people who have left.',
+          text: 'We set up accounts and devices for new hires and close access when someone leaves.',
           link: link('construction', 'IT support for construction companies'),
         },
         {
           title: 'Manufacturers',
-          text: 'We write down every computer on the floor and in the office, who uses it and what it depends on, and then keep that list current.',
+          text: 'We keep an up-to-date list of the computers in the office and on the shop floor, and support them all.',
           link: link('manufacturing', 'IT support for manufacturers'),
         },
       ],
     },
     coverage: {
-      title: 'Where and how we work',
+      title: 'Work at your office',
       text: [
-        'Fullerton is the farthest from Irvine of the cities we serve, so we build the service around remote work. Monitoring alerts us to a full disk or a failed backup.',
-        'Work in your office is planned: we collect the tasks that need hands on site, agree on a day and do them in one visit from Irvine.',
-        'The first visit is the inventory. We list the devices, the network equipment and the accounts, and you get a copy of that list.',
+        'We monitor computers and backups remotely and get an alert when a disk is full or a backup fails.',
+        'On the first visit we list your devices, network equipment and accounts, and you get a copy of that list.',
       ],
       listTitle: 'Parts of Fullerton we cover',
       items: [
@@ -691,29 +613,18 @@ export const managedItCityPages: CityPage[] = [
         'Amerige Heights',
         'Sunny Hills',
         'The area around Fullerton Municipal Airport',
+        'The rest of the city',
       ],
-    },
-    cta: {
-      title: 'See what your company would pay each month',
-      text: 'Write how many people and locations you have. After a free 30-minute call and a review of your setup, we send a fixed monthly price.',
-      button: CITY_CTA,
     },
     faq: [
       {
-        question:
-          'You are based in Irvine. How do you support a company in Fullerton?',
-        answer:
-          'The BrightByte handles most requests remotely: accounts, email, updates, security and backups. For work in your office we plan a visit from Irvine, about 18 miles by road.',
+        question: 'How much does IT support cost for a company in Fullerton?',
+        answer: `The price starts at ${perUser}, so a company with 40 people starts at ${monthly(40)} a month before software licenses. We name the exact price after we review your setup.`,
       },
       {
         question: 'Will we be charged for an on-site visit?',
         answer:
           'Yes. On-site visits are billed separately from the monthly price.',
-      },
-      {
-        question: 'Do you serve other cities in north Orange County?',
-        answer:
-          'Yes. Besides Fullerton, The BrightByte serves Anaheim, Orange and the rest of Orange County from Irvine.',
       },
       {
         question: 'Do you support warehouses as well as offices?',
@@ -723,7 +634,12 @@ export const managedItCityPages: CityPage[] = [
       {
         question: 'Can you take over IT that nobody has documented?',
         answer:
-          'Yes. We start with an inventory of accounts, devices, network equipment, backups and licenses, write it down and give you a copy.',
+          'Yes. We start with a list of your accounts, devices, network equipment, backups and licenses, and you get a copy.',
+      },
+      {
+        question: 'Do you serve other cities in north Orange County?',
+        answer:
+          'Yes. Besides Fullerton, The BrightByte serves Anaheim, Orange and the rest of Orange County.',
       },
     ],
     related: [
@@ -734,14 +650,9 @@ export const managedItCityPages: CityPage[] = [
       'wholesale-logistics',
     ],
     relatedTitle: 'Nearby cities and industries',
-    form: {
-      title: CITY_CTA,
-      subtitle:
-        'Tell us how many people and locations you have and what you want fixed. We will call or write back to set up a free 30-minute call, and after we review your setup you get a fixed monthly price.',
-      needPlaceholder:
-        'For example: 40 people in Fullerton, office and warehouse, scanners lose Wi-Fi',
-      submit: CITY_CTA,
-    },
+    form: cityForm(
+      'For example: 40 people in Fullerton, office and warehouse, scanners lose Wi-Fi',
+    ),
   },
 ];
 
@@ -764,8 +675,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     slug: 'construction',
     name: 'Construction',
     audienceName: 'Construction companies and contractors',
-    teaser:
-      'IT support for the office, the job-site trailer and the crews of a contractor.',
+    teaser: 'The office, the job-site trailer and the crews of a contractor.',
     title: 'IT Support for Contractors in Orange County',
     pageName: 'IT Support for Construction Companies in Orange County',
     description:
@@ -951,8 +861,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     slug: 'wholesale-logistics',
     name: 'Wholesale and logistics',
     audienceName: 'Wholesale distributors and logistics companies',
-    teaser:
-      'IT support for the office and the warehouse, with orders connected to your ERP.',
+    teaser: 'The office and the warehouse, with orders connected to your ERP.',
     title: 'IT Support for Distributors in Orange County',
     pageName: 'IT Support for Distributors and Logistics in Orange County',
     description:
@@ -1136,7 +1045,7 @@ export const managedItIndustryPages: IndustryPage[] = [
     name: 'Manufacturing',
     audienceName: 'Manufacturers',
     teaser:
-      'IT support for the office and the shop floor of machine shops, electronics and medical device makers.',
+      'The office and the shop floor of machine shops, electronics and medical device makers.',
     title: 'IT Support for Manufacturers in Orange County',
     pageName: 'IT Support for Manufacturers in Orange County',
     description:

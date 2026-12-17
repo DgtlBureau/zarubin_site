@@ -19,7 +19,7 @@ In today’s competitive ride-hailing landscape, developing a **robust** taxi ap
 While **off-the-shelf**, no-code solutions may seem appealing, they often fall short in terms of **performance**, **scalability**, and **user experience**. That's why **custom development** is key—giving you the flexibility and power to grow. Here's what we bring to the table:
 
 - **Driver and Passenger Apps**: We design two distinct apps—one for **drivers** and one for **passengers**—each with its own tailored features like order management, route optimization, and billing integration.
-- **Admin System for Fleet and Call Centre Management**: A robust back-end system is essential for smooth operations. We provide real-time fleet tracking, a dashboard for managing driver performance, and operator tools for handling customer service requests.
+- **Admin System for Fleet and Call Center Management**: A robust back-end system is essential for smooth operations. We provide real-time fleet tracking, a dashboard for managing driver performance, and operator tools for handling customer service requests.
 
 ## Building Business Processes into the Application
 

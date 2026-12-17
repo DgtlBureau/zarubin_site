@@ -1,5 +1,6 @@
 ---
 title: "Organizing Football Events: Why It’s Harder Than You Think (and What Nobody Tells You)"
+seoTitle: "Organizing Football Events: Why It's Harder Than You Think"
 description: "You’ve got 16 teams, a knockout bracket, and a dream. But here’s why organizing an amateur football tournament is more chaos than it looks—and how tech, formats, and fair play shape the experience."
 image: '/assets/images/expertise/it_service/sport-banner.webp'
 date: '21-07-2025'

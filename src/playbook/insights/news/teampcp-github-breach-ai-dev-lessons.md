@@ -1,5 +1,6 @@
 ---
 title: 'TeamPCP Pulled 3,800 Repos Out of GitHub Through a VS Code Extension. What AI-Dev Teams Should Do This Week'
+seoTitle: "TeamPCP Pulled 3,800 GitHub Repos via a VS Code Extension"
 description: 'A backdoored Nx Console extension gave attackers a foothold inside GitHub on May 19. Worm-style spread, CI/CD credentials, 11-minute detection window. The boring hygiene fixes every Copilot/Cursor team owes itself.'
 image: '/assets/images/info/ai-audit-trail-architecture.webp'
 imageSource: 'The BrightByte, based on GitHub disclosure (May 20, 2026)'

@@ -1,5 +1,6 @@
 import { COMPANY } from '@/src/data/company';
 import {
+  HeroPhoto,
   LocalFact,
   PageLink,
   ServiceCard,
@@ -30,10 +31,50 @@ export const LABEL =
 export const TEXT_LINK =
   'font-inter text-[16px] font-semibold text-main-blue underline-offset-4 hover:underline';
 /** White button on the dark blue gradient: hero and call-to-action band. */
-const BUTTON_ON_DARK =
+export const BUTTON_ON_DARK =
   'w-fit rounded-[8px] bg-white px-[28px] py-[14px] font-inter text-[16px] font-semibold text-gray-900 transition-colors duration-200 hover:bg-white/90 tablet:text-[17px]';
 const PILL =
   'w-fit rounded-full border border-white/20 bg-white/10 px-[16px] py-[7px] font-inter text-[13px] font-medium text-white/90 tablet:text-[15px]';
+
+/**
+ * City photo of the first screen: a strip above the text on small screens, the
+ * right half on wide ones, fading into the dark blue on the side of the text.
+ */
+const HeroPicture = ({ photo }: { photo: HeroPhoto }) => (
+  <figure className='relative order-first h-[150px] tablet:h-[220px] laptop:absolute laptop:inset-y-0 laptop:right-0 laptop:h-auto laptop:w-[52%]'>
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      fill
+      priority
+      fetchPriority='high'
+      style={{ objectPosition: photo.position }}
+      sizes='(min-width: 1200px) 52vw, 100vw'
+      className='object-cover [mask-image:linear-gradient(to_bottom,#000_60%,transparent)] laptop:[mask-image:linear-gradient(to_right,transparent,#000_45%)]'
+    />
+    <figcaption className='absolute bottom-[6px] right-[10px] rounded-[6px] bg-main-bg/70 px-[8px] py-[3px] font-inter text-[11px] leading-[1.4] text-white/85 laptop:bottom-[16px] laptop:right-[20px] laptop:text-[12px]'>
+      {photo.place}. Photo:{' '}
+      <a
+        href={photo.sourceUrl}
+        target='_blank'
+        rel='noopener noreferrer'
+        className='underline underline-offset-2'
+      >
+        {photo.author}
+      </a>
+      ,{' '}
+      <a
+        href={photo.licenseUrl}
+        target='_blank'
+        rel='license noopener noreferrer'
+        className='underline underline-offset-2'
+      >
+        {photo.license}
+      </a>
+      , cropped
+    </figcaption>
+  </figure>
+);
 
 interface HeroProps {
   content: ServiceHeroContent;
@@ -43,7 +84,7 @@ interface HeroProps {
 
 export const ServiceHero = ({ content, parent }: HeroProps) => (
   <section
-    className='relative overflow-hidden'
+    className='relative flex flex-col overflow-hidden'
     style={{
       background: 'linear-gradient(160deg,#12296b 0%,#0c1f5a 45%,#00030c 100%)',
     }}
@@ -56,7 +97,14 @@ export const ServiceHero = ({ content, parent }: HeroProps) => (
           'radial-gradient(50% 70% at 85% 20%, rgba(90,130,230,0.28), transparent 70%)',
       }}
     />
-    <Container className='relative py-[56px] tablet:py-[88px] desktop:py-[112px]'>
+    {/* The text layer covers the photo, so only its own elements take clicks */}
+    <Container
+      className={cn(
+        'relative w-full py-[56px] tablet:py-[88px] desktop:py-[112px]',
+        content.photo &&
+          'z-[1] pt-[16px] tablet:pt-[24px] laptop:pointer-events-none laptop:pt-[88px] laptop:[&>*]:pointer-events-auto laptop:[&>*]:max-w-[620px]',
+      )}
+    >
       {parent ? (
         <nav aria-label='Breadcrumb' className={PILL}>
           <ol className='flex flex-wrap items-center gap-x-[8px]'>
@@ -122,6 +170,8 @@ export const ServiceHero = ({ content, parent }: HeroProps) => (
         </a>
       )}
     </Container>
+    {/* After the text for keyboard users; on small screens shown above it */}
+    {content.photo && <HeroPicture photo={content.photo} />}
   </section>
 );
 
@@ -275,9 +325,12 @@ export const KeyFacts = ({ facts }: { facts: LocalFact[] }) => (
 export const LinkCards = ({
   links,
   onTint,
+  namesOnly,
 }: {
   links: PageLink[];
   onTint?: boolean;
+  /** City pages link to each other by name, without the same teasers. */
+  namesOnly?: boolean;
 }) => (
   <ul
     className={cn(
@@ -299,9 +352,11 @@ export const LinkCards = ({
           <span className='font-inter text-[18px] font-semibold leading-[1.3] text-text-dark group-hover:text-main-blue'>
             {link.name} <span aria-hidden='true'>&rarr;</span>
           </span>
-          <span className='mt-[8px] font-inter text-[15px] leading-[1.5] text-text-dark/65'>
-            {link.teaser}
-          </span>
+          {!namesOnly && (
+            <span className='mt-[8px] font-inter text-[15px] leading-[1.5] text-text-dark/65'>
+              {link.teaser}
+            </span>
+          )}
         </Link>
       </li>
     ))}

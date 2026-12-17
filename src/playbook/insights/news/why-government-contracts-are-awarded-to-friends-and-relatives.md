@@ -1,5 +1,6 @@
 ---
 title: '§ 4. Why Government Contracts Are Awarded to Friends and Relatives'
+seoTitle: "Why Government Contracts Go to Friends and Relatives"
 description: 'We are all familiar with situations where a large company is serviced by a smaller one, headed by a friend or relative.'
 image: ''
 date: '14-03-2024'

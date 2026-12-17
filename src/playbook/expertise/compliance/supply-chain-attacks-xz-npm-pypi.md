@@ -15,7 +15,7 @@ faq:
   - question: 'Was the XZ Utils backdoor exploited in production?'
     answer: 'No confirmed exploitation. The malicious versions reached Debian sid, Fedora 40 Beta and 41, openSUSE Tumbleweed, Kali Linux snapshots, and Arch Linux. Stable Debian, Ubuntu LTS, and RHEL never shipped them. We got lucky — and we got lucky because one engineer was paying attention to a benchmark.'
   - question: 'Does npm audit detect malicious packages?'
-    answer: 'Only known CVEs. It is useless for zero-day malware, which is what most supply chain attacks are. For behavioural detection you need Socket.dev, Snyk, or OSV-Scanner. For artifact integrity, npm audit signatures (npm 9.5+) verifies sigstore-signed packages. Run both.'
+    answer: 'Only known CVEs. It is useless for zero-day malware, which is what most supply chain attacks are. For behavioral detection you need Socket.dev, Snyk, or OSV-Scanner. For artifact integrity, npm audit signatures (npm 9.5+) verifies sigstore-signed packages. Run both.'
   - question: 'What is SLSA?'
     answer: 'Supply-chain Levels for Software Artifacts. A graduated framework from the OpenSSF defining four levels of build integrity, from "we have a build" (L1) to "hermetic, two-party reviewed, signed provenance" (L4). Most production teams sit at L1 or L2 and aim for L3.'
   - question: 'What is the difference between typosquatting and dependency confusion?'
@@ -27,7 +27,7 @@ faq:
 
 *[He found a backdoor that had taken nearly two years to plant.](https://www.openwall.com/lists/oss-security/2024/03/29/4)*
 
-That story has been told a thousand times now, and I am not going to retell it for the thousandth. What I want to talk about is the part of the story that most engineering teams still have not internalised — that the attack worked because every single defence-in-depth control we tell ourselves we have was useless against it. SBOMs would not have flagged it. `npm audit` equivalents would not have flagged it. Code review would not have flagged it. The only thing that flagged it was one person noticing a 500ms anomaly.
+That story has been told a thousand times now, and I am not going to retell it for the thousandth. What I want to talk about is the part of the story that most engineering teams still have not internalized — that the attack worked because every single defense-in-depth control we tell ourselves we have was useless against it. SBOMs would not have flagged it. `npm audit` equivalents would not have flagged it. Code review would not have flagged it. The only thing that flagged it was one person noticing a 500ms anomaly.
 
 We do not get to plan around that. So let us talk about what we *can* plan around, with three concrete cases from 2024-2025 and the controls that actually move the needle.
 
@@ -39,7 +39,7 @@ That is the technical part. The non-technical part is what should haunt every en
 
 Two years of trust building. Sock-puppet accounts in the mailing list pressuring Lasse to hand over more responsibility. Test files in the source tree that contained the encrypted payload — disguised as binary test data, which tooling routinely ignores. Every layer of the open source contribution model was used as a vector. There was no signature failure, no CVE in a dependency, no malicious typosquat. There was just a maintainer who became a different person somewhere along the way.
 
-The lesson is not "audit your maintainers." Nobody can audit maintainers at scale. The lesson is that trust in the supply chain has a shape, and you have to assume that shape will eventually be exploited at the slowest, most patient layer — the human one. That shifts what defence looks like.
+The lesson is not "audit your maintainers." Nobody can audit maintainers at scale. The lesson is that trust in the supply chain has a shape, and you have to assume that shape will eventually be exploited at the slowest, most patient layer — the human one. That shifts what defense looks like.
 
 ## npm in 2024-2025: three patterns, three lessons
 
@@ -63,9 +63,9 @@ Python's package ecosystem has a different shape of problem. PyPI does not requi
 
 **Typosquatting.** Checkmarx and Phylum reported throughout 2024 that PyPI removed hundreds of malicious typosquats per month — `requets` for `requests`, `colorama-py` for `colorama`, `selemium` for `selenium`. The payload pattern is consistent: `setup.py` runs at install time, exfiltrates environment variables and SSH keys, sometimes drops a persistence mechanism. Most enterprises catch zero of these because their scanners look for known CVEs, and a five-day-old malicious package has none.
 
-**Dependency confusion.** The classic example is the December 2022 [pytorch-nightly compromise](https://pytorch.org/blog/compromised-nightly-dependency/). PyTorch had an internal package called `torchtriton` that shipped via their custom index. Someone published a package with the same name on public PyPI. pip's default behaviour is to resolve from any configured index and prefer the higher version. The public package was rev'd higher. People who installed pytorch-nightly with the wrong index priority got the malicious one. The payload exfiltrated `/etc/passwd`, SSH keys, environment variables — the usual.
+**Dependency confusion.** The classic example is the December 2022 [pytorch-nightly compromise](https://pytorch.org/blog/compromised-nightly-dependency/). PyTorch had an internal package called `torchtriton` that shipped via their custom index. Someone published a package with the same name on public PyPI. pip's default behavior is to resolve from any configured index and prefer the higher version. The public package was rev'd higher. People who installed pytorch-nightly with the wrong index priority got the malicious one. The payload exfiltrated `/etc/passwd`, SSH keys, environment variables — the usual.
 
-The fix for typosquatting is behavioural analysis at install time (Socket.dev, Snyk, JFrog Curation) plus an internal proxy that quarantines new packages for a cooling period. The fix for dependency confusion is namespace ownership — register every internal package name on public PyPI as a stub, force the resolver to use a single index, set explicit version pins. Neither is technically hard. Both require somebody to actually own dependency hygiene as a job, which is the part most teams skip.
+The fix for typosquatting is behavioral analysis at install time (Socket.dev, Snyk, JFrog Curation) plus an internal proxy that quarantines new packages for a cooling period. The fix for dependency confusion is namespace ownership — register every internal package name on public PyPI as a stub, force the resolver to use a single index, set explicit version pins. Neither is technically hard. Both require somebody to actually own dependency hygiene as a job, which is the part most teams skip.
 
 ## Why traditional SCA tools missed these attacks
 
@@ -75,9 +75,9 @@ SCA tools are CVE matchers. They look at your `package.json` or `requirements.tx
 
 This is not a knock on SCA. It is the only practical answer to a different question — *do my dependencies have known vulnerabilities?* It is just the wrong tool for *is this package what it claims to be?*
 
-The right tool for the second question is a combination of three things: artifact provenance (SLSA + Sigstore), behavioural analysis (Socket, Phylum), and runtime control (eBPF-based egress monitoring, network segmentation for build agents). None of these are new. All of them are underused. [Sonatype's State of the Software Supply Chain 2024](https://www.sonatype.com/state-of-the-software-supply-chain/introduction) reports more than 700,000 malicious packages found across npm, PyPI, and Maven since 2019, with a 156% year-over-year jump in 2024. The attacks scale faster than the average team's tooling.
+The right tool for the second question is a combination of three things: artifact provenance (SLSA + Sigstore), behavioral analysis (Socket, Phylum), and runtime control (eBPF-based egress monitoring, network segmentation for build agents). None of these are new. All of them are underused. [Sonatype's State of the Software Supply Chain 2024](https://www.sonatype.com/state-of-the-software-supply-chain/introduction) reports more than 700,000 malicious packages found across npm, PyPI, and Maven since 2019, with a 156% year-over-year jump in 2024. The attacks scale faster than the average team's tooling.
 
-## A realistic defence stack
+## A realistic defense stack
 
 I am going to keep this list ordered by what to do first, not by what is most fashionable.
 
@@ -86,7 +86,7 @@ I am going to keep this list ordered by what to do first, not by what is most fa
 3. **Verify npm package signatures.** `npm audit signatures` since npm 9.5. Catches a class of attacks that nothing else catches. Add it as a CI gate.
 4. **Restrict postinstall scripts in CI base images.** `npm config set ignore-scripts true` for build agents. Yes, it breaks some packages. The packages that need install-time arbitrary code execution are exactly the ones you should review by hand anyway.
 5. **Run an internal package proxy.** Verdaccio, JFrog, or Sonatype Nexus. Allowlist mode. Quarantine new versions for a cooling period — even seven days catches most flash-malicious-publish events.
-6. **Behavioural scanning.** Socket.dev for npm and PyPI, OSV-Scanner for cross-ecosystem CVE matching, Phylum if you have the budget. These look at install scripts, network calls, filesystem access — the things SCA does not.
+6. **Behavioral scanning.** Socket.dev for npm and PyPI, OSV-Scanner for cross-ecosystem CVE matching, Phylum if you have the budget. These look at install scripts, network calls, filesystem access — the things SCA does not.
 7. **Adopt SLSA Level 3 for production builds.** Hermetic builds, two-party review, signed provenance. The OpenSSF [SLSA framework](https://slsa.dev) gives you the rubric. GitHub Actions has native support via the artifact attestations beta. The EU is about to make most of this list mandatory under the [EU Cyber Resilience Act in 2027](/playbook/expertise/eu-cyber-resilience-act-2027).
 8. **Sign everything you ship with Sigstore/cosign.** Keyless signing via OIDC. No long-lived keys to leak. Verify on deploy.
 9. **Treat your maintainer accounts like production credentials.** Hardware-backed 2FA, scoped tokens per package, named ownership, rotation on departure. The Lottie and Solana attacks both rode on stolen credentials. Stop making it easy.
@@ -98,7 +98,7 @@ There is a version of this article that ends with a tidy summary about how SBOMs
 
 The honest takeaway is that the open source supply chain is held together by individual humans who notice things. Andres Freund and his 500ms benchmark. The crypto dev who saw a weird Lottie transaction. The Sansec engineer who spotted the polyfill.io rewrite. Every win in this article was *somebody paying attention*.
 
-Tools narrow the attack surface. They do not eliminate it. The thing engineering leaders should actually invest in is a team that has time to be curious about anomalies. That is the unfashionable, unscalable, and only durable defence we have.
+Tools narrow the attack surface. They do not eliminate it. The thing engineering leaders should actually invest in is a team that has time to be curious about anomalies. That is the unfashionable, unscalable, and only durable defense we have.
 
 Patch your dependencies. Sign your artifacts. And give your senior engineers a slack budget for "weird stuff in the build."
 

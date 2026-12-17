@@ -40,7 +40,7 @@ Here is where things stand as of April 15, 2026:
 | Actor | Position | Proposed new deadline |
 |-------|----------|-----------------------|
 | European Commission | Proposed delay | Left flexible |
-| Council (13 March 2026) | Favours fixed deadlines | December 2, 2027 for Annex III systems |
+| Council (13 March 2026) | Favors fixed deadlines | December 2, 2027 for Annex III systems |
 | Parliament (26 March 2026) | Aligned with Council | December 2, 2027 (and removed Commission's ability to bring it forward) |
 | Current status | Trilogues underway | Second trilogue scheduled for April 28, 2026 |
 
@@ -97,7 +97,7 @@ Nine mandatory sections, drawn up before the system goes to market. This is the 
 4. Performance metrics (appropriateness for the specific system)
 5. Risk management system (per Article 9)
 6. Lifecycle changes (every modification documented)
-7. Applied standards (harmonised standards or alternative solutions)
+7. Applied standards (harmonized standards or alternative solutions)
 8. EU Declaration of Conformity (per Article 47)
 9. Post-market monitoring plan (per Article 72)
 
@@ -197,7 +197,7 @@ The compliance industry loves vague language around costs. Here are real numbers
 
 | Cost item | Range | Notes |
 |-----------|-------|-------|
-| Self-assessment conformity (via harmonised standards) | EUR 30,000-70,000 per system | The minimum path |
+| Self-assessment conformity (via harmonized standards) | EUR 30,000-70,000 per system | The minimum path |
 | Third-party conformity assessment | EUR 50,000-150,000 per system | Required for certain Annex III categories |
 | Full high-risk system deployment | EUR 200,000-500,000 initial | Plus EUR 80,000-150,000/year ongoing |
 | Post-market monitoring | EUR 40,000-80,000/year | Data collection, bias detection, incident reporting |
@@ -256,7 +256,7 @@ Here is the condensed checklist for teams building or deploying high-risk AI age
 **Monitoring and maintenance**
 - [ ] Establish a post-market monitoring plan (Art. 72)
 - [ ] Budget EUR 40,000-80,000/year for ongoing monitoring per system
-- [ ] Track emerging harmonised standards (ISO/IEC 42001, prEN 18229-1, ISO/IEC DIS 24970)
+- [ ] Track emerging harmonized standards (ISO/IEC 42001, prEN 18229-1, ISO/IEC DIS 24970)
 
 ---
 

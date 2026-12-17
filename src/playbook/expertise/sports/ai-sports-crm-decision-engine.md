@@ -23,7 +23,7 @@ faq:
 ---
 
 
-_On a Tuesday morning in March 2026, a marketing director at an NBA franchise opens her CRM. There are no campaigns to approve. No segments to build. Overnight, the system sent 47,000 different emails — each one written for a specific season ticket holder, each one citing a different stat from that fan's last visit. The same system flagged 312 accounts at risk of cancelling, called the top 50 itself, and rescheduled the rest for the sales team. Her job today is to set goals for next week. That is the entire morning._
+_On a Tuesday morning in March 2026, a marketing director at an NBA franchise opens her CRM. There are no campaigns to approve. No segments to build. Overnight, the system sent 47,000 different emails — each one written for a specific season ticket holder, each one citing a different stat from that fan's last visit. The same system flagged 312 accounts at risk of canceling, called the top 50 itself, and rescheduled the rest for the sales team. Her job today is to set goals for next week. That is the entire morning._
 
 This is not a hypothetical scenario. Indiana Pacers run it daily on Salesforce Agentforce.
 
@@ -109,7 +109,7 @@ F1 brought 100+ data sources into Salesforce Data Cloud — app, website, fantas
 
 The same architecture powers Marketing Cloud. F1 now sends up to 5 million personalized push notifications inside a 90-second window during a race. Each fan gets a message contextual to their favorite team, driver, fantasy lineup, and current bet. The 2022 CRM stack could have segmented this audience into ten variants. The 2026 stack writes five million.
 
-The collapse of service, marketing, and sales into a single agent layer is the actual innovation. Three teams used to maintain three sets of tools, three data models, three workflows. F1 maintains one. Salesforce has signalled that the same architecture is being rolled out to NFL, MLB, and Bundesliga clients through 2026 and 2027.
+The collapse of service, marketing, and sales into a single agent layer is the actual innovation. Three teams used to maintain three sets of tools, three data models, three workflows. F1 maintains one. Salesforce has signaled that the same architecture is being rolled out to NFL, MLB, and Bundesliga clients through 2026 and 2027.
 
 ---
 

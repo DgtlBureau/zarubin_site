@@ -1,5 +1,6 @@
 ---
 title: 'A Sports Club Ordered a Website. Two Years Later, They Met in Court.'
+seoTitle: "A Sports Club Ordered a Website and Ended Up in Court"
 description: 'No requirements document. Endless design changes. A development team that kept saying yes. This project was doomed before the first line of code was written.'
 image: '/assets/images/info/sports-club-disaster.webp'
 date: '22-01-2026'

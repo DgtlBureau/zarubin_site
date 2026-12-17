@@ -24,7 +24,7 @@ While automating complex codes may be the use case for AI that appeals to the ev
 
 ### Claude: AI-Powered Assistant for Developers
 
-**Created** by Anthropic, **Claude** has been billed to be the ethical alternative to Chat GPT. And it’s not hard to see why: In addition to generating clean and optimised code, it is also built on a responsible LLM model.
+**Created** by Anthropic, **Claude** has been billed to be the ethical alternative to Chat GPT. And it’s not hard to see why: In addition to generating clean and optimized code, it is also built on a responsible LLM model.
 It consists of a chatbot and AI assistant that helps developers with natural language understanding and coding assistance. One area where Claude AI stands aloof from other AI-powered assistants in it its generation of clean code, as well as being able to **connect via API tokens**, allowing developers to easily integrate its capabilities into their own software environments.
 
 - **Token-based access**:
@@ -85,7 +85,7 @@ This intelligence is the driving force behind its ability to generate entire fun
 ### Tabnine: AI-Driven Autocomplete for Developers
 
 **Tabnine** is yet another AI-powered code completion tool that a developer should have in their stack.
-It has a **predictive code completion** functionality that allows developers to write faster with fewer errors. It provides real-time, context-aware code completion that can provide high-quallity code snippets, thereby freeing up developers’ time for more valuable work.
+It has a **predictive code completion** functionality that allows developers to write faster with fewer errors. It provides real-time, context-aware code completion that can provide high-quality code snippets, thereby freeing up developers’ time for more valuable work.
 Here are some of its standout features:
 **AI-powered code suggestions** based on learned patterns
 **Fast and efficient autocompletion**

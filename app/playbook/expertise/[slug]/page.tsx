@@ -106,7 +106,7 @@ export async function generateMetadata(props: {
     };
   }
 
-  const cleanTitle = cleanMetaTitle(post.data.title);
+  const cleanTitle = cleanMetaTitle(post.data.seoTitle ?? post.data.title);
   const slug = params.slug || '';
   const { image } = post.data;
 

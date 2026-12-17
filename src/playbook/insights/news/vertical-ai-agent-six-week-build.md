@@ -1,5 +1,6 @@
 ---
 title: 'AI SDR at $80K vs Human at $120K: The Six-Week Vertical Agent Build'
+seoTitle: "AI SDR vs Human SDR: The Six-Week Vertical Agent Build"
 description: 'CFOs are asking why a custom vertical AI agent costs less than a human SDR. Here is the six-week build, the math behind FTE-replacement pricing, and where it breaks.'
 image: '/assets/images/info/ai-audit-trail-architecture.webp'
 date: '18-05-2026'

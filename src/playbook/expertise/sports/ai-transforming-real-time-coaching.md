@@ -1,5 +1,6 @@
 ---
 title: 'AI Real-Time Coaching: How Smart Tools Transform Sports Training'
+seoTitle: "AI Real-Time Coaching: Smart Tools for Sports Training"
 description: 'AI coaching tools analyze player performance in real time. How teams use live data to make better tactical decisions during games.'
 image: '/assets/images/info/nelson-ndongala-56CA6rgfZNo-unsplash.webp'
 date: '17-01-2026'

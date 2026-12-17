@@ -1,5 +1,6 @@
 ---
 title: 'Feature Creep Kills Products: Lessons from Google Wave, Evernote, and More'
+seoTitle: "Feature Creep Kills Products: Lessons from Google Wave"
 description: 'Why adding features destroys products. Real cases from Google Wave, Evernote, and Clippy — plus how to prevent scope creep in your team.'
 image: ''
 date: '30-03-2026'

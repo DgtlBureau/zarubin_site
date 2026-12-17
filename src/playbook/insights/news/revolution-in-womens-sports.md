@@ -1,5 +1,6 @@
 ---
 title: "Revolution in Women's Sports with the Help of Artificial Intelligence"
+seoTitle: "How AI Is Changing Women's Sports"
 description: "On July 20, 2023, the 9th Women's World Football Championship kicked off. It's no secret that women's sports are on the path to a historic breakthrough."
 image: '/assets/images/post/womens_sport.webp'
 date: '04-08-2023'

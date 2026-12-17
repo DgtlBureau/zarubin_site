@@ -17,7 +17,7 @@ faq:
   - question: 'What are the CRA fines?'
     answer: 'Up to €15M or 2.5% of global annual turnover, whichever is higher, for breaches of Annex I essential requirements or vulnerability handling. The same ceiling as GDPR — applied to product cybersecurity for the first time in EU law.'
   - question: 'Does CRA apply to open source?'
-    answer: 'Individual contributors and non-commercial FOSS projects are out of scope. Foundations like Apache or Linux Foundation may qualify as "open source software stewards" — a lighter regime with no administrative fines. The moment you commercialise — paid support, SaaS-on-top, enterprise editions — full obligations apply.'
+    answer: 'Individual contributors and non-commercial FOSS projects are out of scope. Foundations like Apache or Linux Foundation may qualify as "open source software stewards" — a lighter regime with no administrative fines. The moment you commercialize — paid support, SaaS-on-top, enterprise editions — full obligations apply.'
   - question: 'Is an SBOM mandatory under the CRA?'
     answer: 'Yes. Manufacturers must produce a machine-readable SBOM covering at least top-level dependencies (Annex I, §2). CycloneDX or SPDX both satisfy the format requirement. Auditors will ask to see one before they ask anything else.'
 ---
@@ -61,7 +61,7 @@ Not every product faces the same conformity assessment. The regulation splits PD
 
 **Default class** (~90% of products): self-assessment. You declare conformity, sign the CE declaration, ship.
 
-**Important Class I** (Annex III): password managers, VPNs, network management software, browsers, smart home assistants, identity management systems. Self-assessment is allowed *if* you apply a harmonised standard. Otherwise you need third-party assessment. The harmonised standards are still being drafted by ENISA and the European standardisation bodies — that is the part of the timeline most teams underestimate. If the standard does not land in time, third-party assessment becomes the only path.
+**Important Class I** (Annex III): password managers, VPNs, network management software, browsers, smart home assistants, identity management systems. Self-assessment is allowed *if* you apply a harmonized standard. Otherwise you need third-party assessment. The harmonized standards are still being drafted by ENISA and the European standardization bodies — that is the part of the timeline most teams underestimate. If the standard does not land in time, third-party assessment becomes the only path.
 
 **Important Class II** (Annex III): hypervisors, firewalls, tamper-resistant microprocessors, intrusion detection systems. Third-party conformity assessment is mandatory. No self-assessment route.
 
@@ -79,7 +79,7 @@ Under the surface of all the legal text, there are exactly four things engineeri
 
 **3. CE marking and Declaration of Conformity.** The administrative half. You write a technical file (security risk assessment, design choices, applied standards), you sign the EU Declaration of Conformity, you affix the CE mark. For self-assessed products this is paperwork. For third-party assessed products, this is paperwork *plus* a notified body engagement that itself takes months.
 
-**4. Secure-by-default and security-by-design.** The squishiest of the four, because it is a set of essential requirements (Annex I, Part I). The list is long but not surprising — confidentiality, integrity, availability, minimised attack surface, no known exploitable vulnerabilities at shipping, secure update mechanism, default-on encryption. The trick is documenting how each design choice maps to which essential requirement. Auditors love a traceability matrix.
+**4. Secure-by-default and security-by-design.** The squishiest of the four, because it is a set of essential requirements (Annex I, Part I). The list is long but not surprising — confidentiality, integrity, availability, minimized attack surface, no known exploitable vulnerabilities at shipping, secure update mechanism, default-on encryption. The trick is documenting how each design choice maps to which essential requirement. Auditors love a traceability matrix.
 
 There is a fifth thing, which is not technically a deliverable but functions like one: the **5-year support period**. Default obligation is to provide security updates for the entire support period, which is at least five years from placing on market unless the product's expected lifetime is shorter. You ship in 2027? You owe security patches until 2032 at minimum. Plan capacity accordingly.
 

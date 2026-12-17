@@ -1,5 +1,6 @@
 ---
 title: 'Workflow Capture: How to Get Your Best Employee''s Brain Into an Agent'
+seoTitle: "Workflow Capture: From Your Best Employee to an AI Agent"
 description: 'Your best person makes decisions nobody documented. Workflow capture is the new discipline that gets that expertise into an AI agent — before they leave.'
 image: '/assets/images/info/ai-audit-trail-architecture.webp'
 date: '18-05-2026'

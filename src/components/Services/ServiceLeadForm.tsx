@@ -10,7 +10,9 @@ import {
 import { trackLead } from '@/src/utils/analytics';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
+import { cn } from '@/src/lib/utils';
+import { Container } from '../shared/Container/Container';
 import { PhoneLink } from './PhoneLink';
 
 // Lead form of the service pages and the home page: name, company, email,
@@ -34,10 +36,13 @@ interface HomePageProps {
   subPage?: undefined;
 }
 
-type Props = { content: ServiceFormContent } & (
-  | ServicePageProps
-  | HomePageProps
-);
+type Props = {
+  content: ServiceFormContent;
+  /** Left column instead of the title and the phone, e.g. a calculator. */
+  aside?: ReactNode;
+  /** One more line for the lead message, e.g. the chosen team size. */
+  note?: string;
+} & (ServicePageProps | HomePageProps);
 
 const FIELD =
   'w-full rounded-none border-b border-white/25 bg-transparent pb-3 font-inter text-base text-white outline-none transition-colors placeholder:text-white/50 focus:border-white mobile-big:text-xl';
@@ -50,6 +55,8 @@ export const ServiceLeadForm = ({
   content,
   subPage,
   choices,
+  aside,
+  note,
 }: Props) => {
   const router = useRouter();
   const [values, setValues] = useState(initial);
@@ -110,6 +117,7 @@ export const ServiceLeadForm = ({
         `Email: ${values.email}`,
         `Phone: ${values.phone || '-'}`,
         `Need: ${values.need || '-'}`,
+        ...(note ? [note] : []),
         `Page: ${window.location.href}`,
       ].join('\n');
 
@@ -146,30 +154,52 @@ export const ServiceLeadForm = ({
           className='absolute top-0 scroll-mt-[100px]'
         />
       ))}
-      <div className='mx-auto w-full max-w-[1480px] px-[16px] py-[56px] tablet:px-[40px] tablet:py-[80px]'>
+      <Container
+        className={cn(
+          'w-full',
+          aside
+            ? 'pb-[36px] tablet:pb-[44px]'
+            : 'max-w-[1480px] px-[16px] py-[56px] tablet:max-w-[1480px] tablet:px-[40px] tablet:py-[80px] desktop:px-[40px]',
+        )}
+      >
         <div
-          className='relative w-full overflow-hidden rounded-[24px] shadow-[0_30px_80px_-50px_rgba(1,18,57,0.6)] desktop:mx-auto desktop:max-w-[1400px]'
+          className={cn(
+            'relative w-full overflow-hidden rounded-[24px]',
+            !aside &&
+              'shadow-[0_30px_80px_-50px_rgba(1,18,57,0.6)] desktop:mx-auto desktop:max-w-[1400px]',
+          )}
           style={{
             background:
               'linear-gradient(160deg,#12296b 0%,#0c1f5a 55%,#081640 100%)',
           }}
         >
-          <div className='relative grid grid-cols-1 gap-[40px] px-[20px] py-[40px] mobile-big:px-[40px] tablet:px-[48px] tablet:py-[56px] laptop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] laptop:gap-[64px] desktop:px-[72px] desktop:py-[72px]'>
-            <div>
-              <h2 className='font-inter text-[27px] font-light leading-[1.2] text-white tablet:text-[36px] desktop:text-[44px] desktop:leading-[1.15]'>
-                {content.title}
-              </h2>
-              <p className='mt-[14px] font-inter text-[17px] leading-[1.5] text-white/70 tablet:text-[19px]'>
-                {content.subtitle}
-              </p>
-              <p className='mt-[28px] font-inter text-[15px] text-white/60'>
-                Or call us
-              </p>
-              <PhoneLink
-                place='form'
-                className='mt-[6px] block w-fit font-inter text-[24px] font-semibold text-white underline-offset-4 hover:underline tablet:text-[28px]'
-              />
-            </div>
+          <div
+            className={cn(
+              'relative grid grid-cols-1 gap-[40px] px-[20px] py-[40px] mobile-big:px-[40px] tablet:px-[48px]',
+              aside
+                ? 'laptop:grid-cols-2 laptop:gap-[80px]'
+                : 'tablet:py-[56px] laptop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] laptop:gap-[64px] desktop:px-[72px] desktop:py-[72px]',
+            )}
+          >
+            {aside ? (
+              <div>{aside}</div>
+            ) : (
+              <div>
+                <h2 className='font-inter text-[27px] font-light leading-[1.2] text-white tablet:text-[36px] desktop:text-[44px] desktop:leading-[1.15]'>
+                  {content.title}
+                </h2>
+                <p className='mt-[14px] font-inter text-[17px] leading-[1.5] text-white/70 tablet:text-[19px]'>
+                  {content.subtitle}
+                </p>
+                <p className='mt-[28px] font-inter text-[15px] text-white/60'>
+                  Or call us
+                </p>
+                <PhoneLink
+                  place='form'
+                  className='mt-[6px] block w-fit font-inter text-[24px] font-semibold text-white underline-offset-4 hover:underline tablet:text-[28px]'
+                />
+              </div>
+            )}
 
             {/* method=post: a submit before hydration must not put the fields into the URL */}
             <form
@@ -177,6 +207,16 @@ export const ServiceLeadForm = ({
               onSubmit={handleSubmit}
               className='grid grid-cols-1 gap-x-[40px] gap-y-[28px] tablet:grid-cols-2'
             >
+              {aside && (
+                <div className='tablet:col-span-2'>
+                  <h2 className='font-inter text-[22px] font-semibold leading-[1.25] text-white tablet:text-[26px]'>
+                    {content.title}
+                  </h2>
+                  <p className='mt-[8px] font-inter text-[16px] leading-[1.5] text-white/75'>
+                    {content.subtitle}
+                  </p>
+                </div>
+              )}
               <div
                 className='absolute left-[-9999px] top-auto h-px w-px overflow-hidden'
                 aria-hidden='true'
@@ -328,23 +368,35 @@ export const ServiceLeadForm = ({
                 <button
                   type='submit'
                   disabled={!privacy || sending}
-                  className='w-fit rounded-full bg-white px-[40px] py-[14px] font-inter text-[16px] font-semibold text-[#0c1f5a] transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50'
+                  className='w-fit shrink-0 rounded-full bg-white px-[40px] py-[14px] font-inter text-[16px] font-semibold text-[#0c1f5a] transition-colors hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50 tablet:whitespace-nowrap'
                 >
                   {sending ? 'Sending…' : content.submit}
                 </button>
-                <p aria-live='polite' className='font-inter text-[15px]'>
-                  {state === 'error' && (
-                    <span className='text-[#ffb4a8]'>
-                      Could not send the form. Please call us or email{' '}
-                      {COMPANY.email}.
-                    </span>
-                  )}
-                </p>
+                {aside && (
+                  <span className='font-inter text-[16px] text-white/70'>
+                    or call{' '}
+                    <PhoneLink
+                      place='form'
+                      className='font-semibold text-white underline-offset-4 hover:underline'
+                    />
+                  </span>
+                )}
               </div>
+              <p
+                aria-live='polite'
+                className='-mt-[12px] font-inter text-[15px] tablet:col-span-2'
+              >
+                {state === 'error' && (
+                  <span className='text-[#ffb4a8]'>
+                    Could not send the form. Please call us or email{' '}
+                    {COMPANY.email}.
+                  </span>
+                )}
+              </p>
             </form>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

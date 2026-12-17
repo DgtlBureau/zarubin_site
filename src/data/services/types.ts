@@ -34,6 +34,20 @@ export interface ServiceMeta {
   keywords: string[];
 }
 
+/** Photo of the place in the first screen, with the credit its license asks for. */
+export interface HeroPhoto {
+  src: string;
+  alt: string;
+  /** What is in the photo, shown before the credit. */
+  place: string;
+  author: string;
+  sourceUrl: string;
+  license: string;
+  licenseUrl: string;
+  /** CSS object-position that keeps the subject in both crops. */
+  position: string;
+}
+
 export interface ServiceHeroContent {
   eyebrow: string;
   h1: string;
@@ -44,6 +58,7 @@ export interface ServiceHeroContent {
   ctaNote?: string;
   /** Text link under the facts, to a block of the same page. */
   secondary?: { href: string; label: string };
+  photo?: HeroPhoto;
 }
 
 /** One option of the "What do you need?" question in the home page form. */
@@ -103,11 +118,6 @@ interface LocalPageBase {
   description: string;
   keywords: string[];
   hero: ServiceHeroContent;
-  /** Short facts under the hero, written so each line answers a question. */
-  glanceTitle: string;
-  glance: LocalFact[];
-  /** Call to action in the middle of the page. */
-  cta: { title: string; text: string; button: string };
   faq: ServiceFaq[];
   /** Slugs of other local pages to link from this one. */
   related: LocalSlug[];
@@ -117,16 +127,26 @@ interface LocalPageBase {
 
 export interface CityPage extends LocalPageBase {
   kind: 'city';
+  hero: ServiceHeroContent & { photo: HeroPhoto };
   /** City name for JSON-LD `areaServed`. */
   city: string;
   /** Which companies in the city the service is for. */
   audience: CardsContent;
   /** Districts we cover and how on-site work is arranged. */
   coverage: SplitContent;
+  /** Captions of the service diagram: who asks and the three outcomes. */
+  flow: { audience: string; remote: string; visit: string; software: string };
+  /** Terms under the price lists that matter in this city. */
+  priceNote: string;
 }
 
 export interface IndustryPage extends LocalPageBase {
   kind: 'industry';
+  /** Call to action in the middle of the page. */
+  cta: { title: string; text: string; button: string };
+  /** Short facts under the hero, written so each line answers a question. */
+  glanceTitle: string;
+  glance: LocalFact[];
   /** Who the page is for, for JSON-LD `audience`. */
   audienceName: string;
   /** Where IT fails in this kind of company. */

@@ -1,5 +1,6 @@
 ---
 title: 'Hidden Prompt Injections Are Live in the Wild — Here Is What Q1 2026 Research Shows'
+seoTitle: "Hidden Prompt Injections in the Wild: Q1 2026 Research"
 description: 'Google saw a 32% jump in malicious indirect prompt injection between Nov 2025 and Feb 2026. White-text payloads, font-mapping tricks, and the lethal trifecta — the short version.'
 image: '/assets/images/info/ipi-attack-kill-chain.webp'
 imageSource: 'Source: Forcepoint / Google research, via Help Net Security (Apr 2026)'
@@ -48,13 +49,13 @@ The honest picture from 2026 research:
 | Embedding-based detection (Random Forest, XGBoost) | Solid on known patterns. Drops to ~60% accuracy under real distribution shift. | "When Benchmarks Lie", arXiv 2602.14161 |
 | PromptArmor (LLM-as-filter, ICLR 2026) | Under 1% false positive *and* false negative on AgentDojo. Strongest single-layer result published. Expensive — you are spending a full LLM call per piece of fetched content. |
 | Model-level training (Claude Opus 4.5 specifically) | Anthropic reports blocking around 99% of injection attempts in browser-agent settings. Sounds great until your agent runs 10,000 actions a day. | PYMNTS, Anthropic blog |
-| Defence in depth | Boring. Effective. The 2026 consensus, even though every vendor wants to sell you a single product instead. | Microsoft MSRC, July 2025 |
+| Defense in depth | Boring. Effective. The 2026 consensus, even though every vendor wants to sell you a single product instead. | Microsoft MSRC, July 2025 |
 
 Three things bother me about the way these numbers get sold to founders.
 
 One, the "99%" block rate is calculated against the attacker patterns the lab knows about. The "When Benchmarks Lie" paper this year is, in my opinion, the most underrated 2026 prompt-injection research precisely because it shows the accuracy cliff under paraphrase. Classifier scores 94% on the training set, then drops to 61% the moment somebody rewords the payload. Which attackers do. Constantly. That is the whole job.
 
-Two, model-level robustness is a floor, not a ceiling. Anyone selling you the model as the defence is hoping you do not run the multiplication. A 1% pass-through across 10k daily actions equals 100 successful injections per day. That math drives me crazy at vendor demos.
+Two, model-level robustness is a floor, not a ceiling. Anyone selling you the model as the defense is hoping you do not run the multiplication. A 1% pass-through across 10k daily actions equals 100 successful injections per day. That math drives me crazy at vendor demos.
 
 Three, PromptArmor is the real news of the year and almost nobody is shipping it yet. Because money. Running a separate LLM call on every retrieved document doubles your inference bill, minimum. Worth it for the consequential paths. Skip it for the read-only summary. Triage by blast radius.
 
@@ -74,7 +75,7 @@ Then strip the obvious junk before any model sees content. Unicode tag character
 
 If you operate a high-value endpoint (financial, medical, customer data, legal), add a filter LLM in front of the agent for content destined for that path. PromptArmor-style. Yes it costs money. Yes the math works out the first time you avoid an incident.
 
-Log every tool call your agent makes. If you cannot answer the question "what did our agent send to which API in the last hour" inside thirty seconds, you are flying blind. Behavioural monitoring on those logs is the only defence that actually catches the attacks the upstream layers missed.
+Log every tool call your agent makes. If you cannot answer the question "what did our agent send to which API in the last hour" inside thirty seconds, you are flying blind. Behavioral monitoring on those logs is the only defense that actually catches the attacks the upstream layers missed.
 
 That is the whole list. There is more — multi-agent attack chains are their own can of worms, image-embedded text against vision models is its own gnarly subfield, and the cross-agent trust propagation question is still unsettled enough that I would rather not write about it in May 2026 and look like an idiot in August. Whole other piece.
 
@@ -82,7 +83,7 @@ That is the whole list. There is more — multi-agent attack chains are their ow
 
 The 32% number Google reported is the rate at which the wait-and-see approach is becoming untenable. The frontier moved while half the industry was busy arguing about whether GPT-5 was actually smarter than GPT-4. Builders who treat retrieved content as adversarial right now will look paranoid for a quarter, then look prescient by Q4. The other ones will be writing post-mortems.
 
-If you got value from this, the two follow-up expertise pieces on this site go into attack anatomy and defence architecture respectively. The architecture one is the more useful of the two. Read that one second, after you have done the trifecta audit on your own product. Which you should do today.
+If you got value from this, the two follow-up expertise pieces on this site go into attack anatomy and defense architecture respectively. The architecture one is the more useful of the two. Read that one second, after you have done the trifecta audit on your own product. Which you should do today.
 
 ## Sources
 

@@ -1,5 +1,6 @@
 ---
 title: 'Youth Sports: Why the Obsession with Trophies Is Injuring Our Kids, and How to Raise a Champion, Not a Patient'
+seoTitle: "Youth Sports: How the Obsession with Trophies Injures Kids"
 description: 'Shocking statistics on youth sports injuries. Learn how the "relative age effect" and overload from parental ambitions are derailing children''s careers. We break down what bio-banding is and how to actually raise champions, not patients.'
 image: '/assets/images/expertise/sport/junior_sport_injuries.png'
 date: '09-07-2025'

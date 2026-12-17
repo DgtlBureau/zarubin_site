@@ -1326,7 +1326,7 @@ const ecom: RevantaPageContent = {
     items: [
       {
         title: 'A new product with a size matrix',
-        text: 'A position is created once: the basics, SKU and VAT rate, category and images. Sizes and colours are not entered one by one — variants are generated from a matrix, each with its own price and stock.',
+        text: 'A position is created once: the basics, SKU and VAT rate, category and images. Sizes and colors are not entered one by one — variants are generated from a matrix, each with its own price and stock.',
         video: 'ecom-product',
         tag: 'Catalog',
         icon: 'tag',

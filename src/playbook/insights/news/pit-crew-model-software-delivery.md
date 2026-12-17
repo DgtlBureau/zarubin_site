@@ -1,5 +1,6 @@
 ---
 title: 'The Pit Crew Model: How One Senior Engineer Runs Three Parallel Workstreams'
+seoTitle: "The Pit Crew Model: One Engineer, Three Workstreams"
 description: 'Pair programming was two humans at one workstation. The pit crew model is one senior engineer running multiple parallel workstreams with scoped tooling — and a named human reviewer on every merge.'
 image: '/assets/images/info/fraud-detection-7-layers-stack.webp'
 date: '18-05-2026'

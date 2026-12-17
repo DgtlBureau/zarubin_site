@@ -1,5 +1,6 @@
 ---
 title: '5 challenges in sports recognition systems that I wish I knew about before I started'
+seoTitle: "5 Challenges in Sports Recognition Systems"
 description: 'Discover the key challenges in developing sports recognition systems, from data tracking and event detection to automated decision-making for real-time analysis.'
 image: '/assets/images/expertise/it_service/sport-banner.webp'
 date: '28-10-2024'

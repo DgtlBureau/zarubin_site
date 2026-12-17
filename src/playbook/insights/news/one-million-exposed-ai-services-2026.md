@@ -1,5 +1,6 @@
 ---
 title: 'A Million Exposed AI Services, and a Third of Ollama Has No Password'
+seoTitle: "A Million Exposed AI Services, Many Without a Password"
 description: 'Intruder scanned a million AI services in May 2026. 31% of Ollama servers answered with no auth, plus open agent workflows in finance and government.'
 image: '/assets/images/info/exposed-ai-services-server-room.webp'
 imageSource: 'Photo: Unsplash. Reporting: Intruder research, via The Hacker News (May 2026)'

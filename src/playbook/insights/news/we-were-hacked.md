@@ -12,7 +12,7 @@ authorImage: '/assets/images/author/avatar.png'
 ---
 
 
-We were working on an exciting **web-based gaming project**. Our infrastructure was cloud-based, a carefully integrated setup of **CMS**, **Firebase** and a **web application** that fed data into a larger mobile application. The exchange of data between all these components was serious. Every move, every user action - everything had to be synchronised in real time to give our users the best possible gaming experience.
+We were working on an exciting **web-based gaming project**. Our infrastructure was cloud-based, a carefully integrated setup of **CMS**, **Firebase** and a **web application** that fed data into a larger mobile application. The exchange of data between all these components was serious. Every move, every user action - everything had to be synchronized in real time to give our users the best possible gaming experience.
 
 Everything went well. The system was running smoothly, with data flowing between the **Firebase backend**, our **CMS** and the **mobile app**. We were excited to see the progress as users began to interact with the game.
 
@@ -59,16 +59,16 @@ With the **Redis** and **Sail** ports open, the attackers found a way in, exploi
 
 We went into **emergency recovery mode**. The first priority was to **secure the system**. Here's what we did:
 
-1. \*\*Changed all passwords: Every password, from service accounts to containers, was updated to use complex, strong passwords.
-2. \*\*Shut down external access: We immediately shut down all external access to the Redis and Sail containers. No more exposed ports. Everything locked down.
-3. \*\*Set up automatic backups: We set up daily backups with a 5 day retention. That way, even if we were attacked again, we wouldn't lose everything.
-4. **Migrated to a new server: We didn't want to take any chances with a possible backdoor. We migrated everything to a **new server\*\* with an updated, hardened configuration.
+1. **Changed all passwords:** Every password, from service accounts to containers, was updated to use complex, strong passwords.
+2. **Shut down external access:** We immediately shut down all external access to the Redis and Sail containers. No more exposed ports. Everything locked down.
+3. **Set up automatic backups:** We set up daily backups with a 5 day retention. That way, even if we were attacked again, we wouldn't lose everything.
+4. **Migrated to a new server:** We didn't want to take any chances with a possible backdoor. We migrated everything to a **new server** with an updated, hardened configuration.
 
 ## Lessons learned: Protecting ourselves going forward
 
 The incident was a wake-up call. It wasn't just about rebooting the server. We had to rethink our entire security infrastructure.
 
-- Continuous monitoring: We set up continuous monitoring of server and container activity to catch any suspicious behaviour early.
+- Continuous monitoring: We set up continuous monitoring of server and container activity to catch any suspicious behavior early.
 - Logs and dumps: We configured logs and database dumps to be automatically backed up to external, secure storage to avoid losing logs if attackers delete them.
 - Redis and Sail: Redis was now protected by strong passwords and we closed the previously exposed ports. No more vulnerabilities in our container setup.
 - Security Policies: We enforced strict security policies across the board, including password management via Vaultwarden and SSH key-based authentication.
@@ -77,6 +77,6 @@ The incident was a wake-up call. It wasn't just about rebooting the server. We h
 
 This was a close call. Without **Firebase** and quick thinking, we could have lost even more. Our product and data were at risk, but we've come out stronger, more secure and with a renewed focus on **data protection**.
 
-It's not just about having great features and a smooth user experience - security is everything. We learnt our lesson the hard way, but now we're better prepared.
+It's not just about having great features and a smooth user experience - security is everything. We learned our lesson the hard way, but now we're better prepared.
 
 Backups, patching and access control are now part of our [managed IT services for businesses in Orange County](/managed-it).

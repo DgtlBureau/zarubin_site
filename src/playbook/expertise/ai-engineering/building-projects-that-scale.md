@@ -1,5 +1,6 @@
 ---
 title: 'Building Projects That Scale: Why 90% of Startups Hit Technical Walls'
+seoTitle: "Building Projects That Scale: Why Startups Hit Limits"
 description: 'Most startups rebuild their product at least once. Here is how to architect for scale from day one and avoid the $200K rewrite.'
 image: '/assets/images/info/anthony-fomin-PlIA9qZZx54-unsplash.webp'
 date: '18-01-2026'

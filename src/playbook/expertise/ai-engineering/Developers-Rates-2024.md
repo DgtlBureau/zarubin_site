@@ -18,13 +18,13 @@ In the world of software development, the temptation to go for cheaper solutions
 
 ## The Iron Triangle: Cost, Quality and Speed
 
-The concept of the **Iron Triangle** is a well-known principle in project management, which states that there are three primary constraints in any project: **cost, quality and speed**. You can only realistically optimise for two of these factors at a time:
+The concept of the **Iron Triangle** is a well-known principle in project management, which states that there are three primary constraints in any project: **cost, quality and speed**. You can only realistically optimize for two of these factors at a time:
 
 - If you want **high quality** and **speed**, it's going to be **expensive**.
 - If you want **quality** at **low cost**, it's going to be **slow**.
 - If you want **speed** and **low cost**, expect a compromise in **quality**.
 
-This concept is crucial to understanding why **cheap developers often lead to project failure**. When companies prioritise low cost above all else, they often sacrifice either quality or speed, and sometimes both. In software development, compromising on quality can mean missed deadlines, technical debt and even the potential need to redo entire projects.
+This concept is crucial to understanding why **cheap developers often lead to project failure**. When companies prioritize low cost above all else, they often sacrifice either quality or speed, and sometimes both. In software development, compromising on quality can mean missed deadlines, technical debt and even the potential need to redo entire projects.
 
 ## Delivery is delayed or over budget
 
@@ -144,4 +144,4 @@ In software development, it’s tempting to go for the lowest bid. However, as t
 
 A focus on quality, expertise, and reliability will always yield better results than trying to cut corners on cost. The next time you’re faced with the decision of hiring a development team, remember: **investing in experience saves money in the long run.**
 
-[The BrightByte](https://thebrightbyte.com) is a company of modern developers and architects, recognised for our excellence in IT and with extensive experience in enterprise systems. We specialise in creating robust, scalable business processes through automation. Let us guide you through the complexities of automation services such as UIPath and Zapier to ensure your workflows are efficient, scalable and tailored to your specific needs.
+[The BrightByte](https://thebrightbyte.com) is a company of modern developers and architects, recognized for our excellence in IT and with extensive experience in enterprise systems. We specialize in creating robust, scalable business processes through automation. Let us guide you through the complexities of automation services such as UIPath and Zapier to ensure your workflows are efficient, scalable and tailored to your specific needs.

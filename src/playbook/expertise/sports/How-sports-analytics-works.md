@@ -1,6 +1,7 @@
 ---
 title: 'How sports analytics and data collection systems work in schools and colleges'
-description: 'Discover how sports analytics and data collection systems are transforming sports programmes in schools and colleges, improving performance and strategy through data-driven insights.'
+seoTitle: "How Sports Analytics Works in Schools and Colleges"
+description: 'Discover how sports analytics and data collection systems are transforming sports programs in schools and colleges, improving performance and strategy through data-driven insights.'
 image: '/assets/images/expertise/it_service/sport-banner.webp'
 date: '28-10-2024'
 readingTime: ''

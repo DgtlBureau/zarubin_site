@@ -1,5 +1,6 @@
 ---
 title: 'When Your AI Agent Framework Runs calc.exe: The Spring 2026 RCE Wave'
+seoTitle: "When AI Agent Frameworks Run calc.exe: The 2026 RCE Wave"
 description: 'Semantic Kernel, CrewAI, and Claude Code shipped bugs this spring that turn prompt injection into remote code execution. The framework is the attack surface.'
 image: '/assets/images/info/agent-framework-rce-shell.webp'
 imageSource: 'Photo: Unsplash. Reporting: Microsoft Security / CERT/CC, via SecurityWeek (May 2026)'
