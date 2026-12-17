@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import redirectsData from '@/src/data/redirects.json';
 
@@ -17,11 +16,17 @@ const REDIRECT_MAP: Record<string, string> = REDIRECTS.reduce(
   {} as Record<string, string>,
 );
 
+const PAGES = [
+  { href: '/', label: 'Home' },
+  { href: '/managed-it', label: 'Managed IT services' },
+  {
+    href: '/custom-software-development',
+    label: 'Custom software development',
+  },
+  { href: '/cases', label: 'Cases' },
+];
+
 export const NotFound = () => {
-  const router = useRouter();
-
-  const pathname = usePathname();
-
   // GitHub Pages serves 404.html for any unknown path. Static stubs from
   // scripts/generate-redirect-stubs.mjs handle most redirects server-side; this
   // hook catches edge cases (trailing-slash variants, propagation gaps).
@@ -35,30 +40,32 @@ export const NotFound = () => {
     }
   }, []);
 
-  const handleBack = () => {
-    router.back();
-  };
   return (
-    <div className='flex flex-col items-center justify-center gap-[10px] p-[0_10px] tablet:p-[0_20px] desktop:p-[0_40px]'>
-      <h2 className='font-unbound text-[100px] font-bold tablet:text-[120px] desktop:text-[150px]'>
+    <div className='mx-auto flex max-w-[760px] flex-col items-center px-[20px] py-[72px] text-center font-inter tablet:py-[112px]'>
+      <p className='font-unbound text-[72px] font-bold leading-none tablet:text-[110px]'>
         404
-      </h2>
-      <h3 className='font-inter text-[18px] tablet:text-[24px] desktop:text-[28px]'>
-        The page <span className='text-main-blue'>{pathname}</span> does not
-        exist!
-      </h3>
-      <p className='text-[18px] tablet:text-[24px] desktop:text-[28px]'>
-        Go to{' '}
-        <button className='underline hover:text-main-blue' onClick={handleBack}>
-          back
-        </button>
       </p>
-      <p className='text-[18px] tablet:text-[24px] desktop:text-[28px]'>
-        Go to{' '}
-        <Link className='underline hover:text-main-blue' href={'/'}>
-          main page
-        </Link>
+      <h1 className='mt-[24px] text-[28px] font-semibold leading-[1.2] tablet:text-[36px]'>
+        Page not found
+      </h1>
+      <p className='mt-[12px] text-[17px] leading-[1.5] text-white/75 tablet:text-[19px]'>
+        This page was moved or never existed. You can continue from one of these
+        pages.
       </p>
+      <nav aria-label='Main pages' className='mt-[32px] w-full'>
+        <ul className='grid grid-cols-1 gap-[12px] text-left tablet:grid-cols-2'>
+          {PAGES.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className='block rounded-[12px] border border-white/20 px-[20px] py-[16px] text-[17px] font-medium transition-colors hover:border-white'
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 };
